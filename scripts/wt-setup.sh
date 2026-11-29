@@ -125,6 +125,10 @@ set_env_var secrets/.env POSTGRES_MAINTENANCE_DB "$DB_NAME"
 set_env_var secrets/.env POSTGRES_TEST_DB "resslab_hub_test_$SLUG"
 if [ "$DB_NAME" = "$SHARED_DB" ]; then set_env_var secrets/.env DATABASE_UPGRADE false
 else set_env_var secrets/.env DATABASE_UPGRADE true; fi
+#    Every absolute URL the backend prints (the agent guide, the sign-in mail,
+#    the OAuth callbacks) comes from PUBLIC_BASE_URL. The value seeded from the
+#    main checkout points at 5173, so set this worktree's frontend port.
+set_env_var secrets/.env PUBLIC_BASE_URL "http://127.0.0.1:$FRONTEND_PORT"
 
 # 3c. Local submissions go to the test fork, never the real data repo (#382):
 #     every test pull request on the real one had to be closed by hand. The App

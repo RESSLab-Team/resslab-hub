@@ -13,6 +13,7 @@ from resslab_hub.agent import guide
 from resslab_hub.config import settings
 from resslab_hub.data.uploader import README_DATABASES, Type, upload_one
 from resslab_hub.models.database.brace import Brace
+from resslab_hub.models.database.eccentric_braced_frame import EccentricBracedFrame
 from resslab_hub.routers import agent
 from resslab_hub.utils.rate_limit import limiter
 from tests.conftest import write_main_csv
@@ -159,6 +160,39 @@ async def test_database_page_has_everything(client, tmp_path):
     assert "Shape \\| family" in page
     assert "`HSS`, `Wide Flange`" in page
     assert "`B1`" not in page  # ids are never listed
+    assert "next free" not in page  # only for integer ids
+
+
+async def test_big_text_column_shows_the_most_frequent_values(client, tmp_path):
+    # 40 sizes: size S0 on 41 rows, S1 on 40, ... so the order is known.
+    rows = []
+    for size in range(40):
+        for _ in range(41 - size):
+            rows.append(
+                {
+                    "id": f"B{len(rows)}",
+                    "cross_section_size": f"W{size}x9",
+                    "configuration": f"{'long note ' * 8}{size}",
+                }
+            )
+    data = tmp_path / "steel_braces.csv"
+    write_main_csv(data, Brace, rows)
+    upload_one(Type.BRACE, str(data))
+
+    page = (await client.get("/agent/guide/braces")).text
+    listed = ", ".join(f"`W{size}x9`" for size in range(guide.TOP_VALUES))
+    assert f"more than 30 values, the most frequent: {listed} |" in page
+    assert f"`W{guide.TOP_VALUES}x9`" not in page
+    # Long values are notes, even in a big column: nothing listed.
+    assert "long note" not in page
+
+
+async def test_integer_ids_give_the_next_free_id(client, tmp_path):
+    data = tmp_path / "eccentric_braced_frames.csv"
+    write_main_csv(data, EccentricBracedFrame, [{"id": str(i)} for i in (1, 2, 5, 12)])
+    upload_one(Type.ECCENTRIC_BRACED_FRAME, str(data))
+    page = (await client.get("/agent/guide/ebf")).text
+    assert "integers, 1 to 12. The next free `id` is `13`" in page
 
 
 async def test_database_page_works_without_readme_and_data(client):

@@ -55,9 +55,13 @@ DATABASE_TYPES: Dict[str, Type] = {
 
 METHOD = Template((Path(__file__).parent / "guide.md").read_text(encoding="utf-8"))
 
-#: A text column with more distinct values than this is free text (names,
-#: references): listing them would not help to map a vocabulary.
+#: A text column with up to this many distinct values is listed in full.
 MAX_LISTED_VALUES = 30
+#: A text column with more values (section sizes, names) shows only its most
+#: frequent ones, as examples of how the hub writes them.
+TOP_VALUES = 8
+#: An id made of digits only (EBF): the guide prints the next free one.
+_INTEGER_ID = re.compile(r"^\d+$")
 #: Longer values are notes, not a vocabulary.
 MAX_LISTED_LENGTH = 60
 #: Missing markers, and the words some old rows use for them: never a value
@@ -137,9 +141,10 @@ def existing_values(database: str) -> Dict[str, str]:
     """Column -> what the hub already holds, as Markdown for one table cell.
 
     Numbers: the range the validator compares a new value with (same query,
-    same 20-value minimum). Text: the values in use, most frequent first, when
-    there are few of them. Empty when the database can't be reached: the
-    guide still works without it.
+    same 20-value minimum). Text: the values in use, most frequent first, all
+    of them when there are few, the ``TOP_VALUES`` most frequent otherwise.
+    ``id``: the next free one, when every id is an integer. Empty when the
+    database can't be reached: the guide still works without it.
     """
     model = layout(database).model
     found: Dict[str, str] = {}
@@ -167,19 +172,42 @@ def existing_values(database: str) -> Dict[str, str]:
                     .limit(MAX_LISTED_VALUES + 1)
                 ).all()
                 values = list(dict.fromkeys(str(value).strip() for value, _ in rows))
+                many = len(values) > MAX_LISTED_VALUES
+                if many:
+                    values = values[:TOP_VALUES]
                 if (
                     not values
-                    or len(values) > MAX_LISTED_VALUES
                     or any(len(value) > MAX_LISTED_LENGTH for value in values)
                     # A text column that holds numbers (some gusset plate
                     # lengths): its values are no vocabulary.
                     or any(_NUMBER.match(value) for value in values)
                 ):
                     continue
-                found[column.key] = ", ".join(f"`{value}`" for value in values)
+                listed = ", ".join(f"`{value}`" for value in values)
+                if many:
+                    listed = (
+                        f"more than {MAX_LISTED_VALUES} values, the most "
+                        f"frequent: {listed}"
+                    )
+                found[column.key] = listed
+            next_id = _next_free_id(session, model)
+            if next_id:
+                found["id"] = next_id
     except Exception:
         exception(f"Agent guide: existing values of {database} skipped")
     return found
+
+
+def _next_free_id(session: Session, model: Any) -> Optional[str]:
+    """For a database whose ids are integers (EBF): the range and the next one."""
+    ids = [str(value).strip() for value in session.scalars(select(model.id))]
+    if not ids or not all(_INTEGER_ID.match(value) for value in ids):
+        return None
+    numbers = [int(value) for value in ids]
+    return (
+        f"integers, {min(numbers)} to {max(numbers)}. "
+        f"The next free `id` is `{max(numbers) + 1}`"
+    )
 
 
 class ExistingValuesCache:
@@ -357,7 +385,9 @@ def _dictionary_section(columns: Sequence[Any], values: Dict[str, str]) -> str:
             '`NR` there gives an error or a warning. "In the hub now" gives, '
             "for numbers, the range of the tests already in the hub (a value "
             "far outside it gets a warning) and, for text, the values already "
-            "in use, most frequent first.",
+            "in use, most frequent first. For a text column with many values, only "
+            "the most frequent are shown, as examples of how the hub writes "
+            "them.",
             "| Column | Description | Unit | Type | Required | Example "
             "| In the hub now |\n"
             "| --- | --- | --- | --- | --- | --- | --- |\n" + "\n".join(rows),
