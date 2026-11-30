@@ -29,7 +29,7 @@ If the researcher can't answer during your work, don't stop: write `NR` where an
 - Write every value in the unit of the data dictionary. Convert the researcher's values, and list each conversion in the report.
 - Each test has an `id`. The contributor guide of the database gives the rule to build it. The `id` is also the name of the response files, so no spaces and no `/` in it.
 - An `id` that already exists in the hub is an error. Ask the researcher how to name the tests, with the rule of the contributor guide.
-- For text columns, map the researcher's words to a value the hub already has when it means the same thing ("In the hub now" in the data dictionary), and show this in the mapping table. Then the new tests show up in the same filters. Keep the researcher's own text only when no value fits, and say so in the report. If you are not sure, ask.
+- For text columns, map the researcher's words to a value the hub already has when it means the same thing ("In the hub now" in the data dictionary), and show this in the mapping table. Then the new tests show up in the same filters. Keep the researcher's own text only when no value fits, and say so in the report. If you are not sure, ask. When the cell says "the most frequent", the list is only a sample: write a new value the way the hub writes the ones shown (same naming, same units, same case), for example a section as `W360x91`, not `W14x61`.
 - `NR` in a required column:
   - for a text column, it passes the check with a warning, but a curator will ask for the value;
   - for a number column, it is an error, and the hub refuses the folder.

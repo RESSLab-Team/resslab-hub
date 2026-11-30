@@ -110,9 +110,11 @@ guide. Everything else is in `backend/resslab_hub/routers/agent.py`, behind
   `get_args_all` and `validate_one_file`, the README and the dictionary from
   the database. A new column or a renamed header shows up with no edit.
 - "In the hub now" in the dictionary table: for numbers, the range the range
-  warning compares with; for text, the values in use (30 at most, no numbers,
-  no `NA`/`NR` words), so the agent reuses the same vocabulary. Kept in memory
-  per data version, like the response cache.
+  warning compares with; for text, the values in use (no numbers, no
+  `NA`/`NR` words), so the agent reuses the same vocabulary: all of them up to
+  30, else the 8 most frequent, as examples of how the hub writes them. When
+  every `id` is an integer (EBF), the `id` row gives the next free one. Kept in
+  memory per data version, like the response cache.
 - `/agent/validate` is open to anybody, so it is smaller than `/validate`:
   10 MB, 10 a minute per address, one check at a time for the whole process
   (a second caller gets a `429` with `Retry-After`), the check in a thread,

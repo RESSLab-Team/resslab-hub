@@ -11,6 +11,7 @@ wt create feat/123-thing origin/dev
        │        sample-data/ batch folders (the contribution flow uses them)
        ├─ hashes <repo>/<branch> → .env.worktree  (BACKEND_PORT 18xxx, FRONTEND_PORT 19xxx, DB, test DB, data dir)
        ├─ points this frontend at this backend, this backend at the right DB with migrations OFF
+       ├─ sets PUBLIC_BASE_URL in secrets/.env to this frontend port (URLs in the agent guide, sign-in mail)
        ├─ points contributions at the test fork (DATA_REPO + its App installation id, when DATA_REPO is unset)
        ├─ writes .claude/settings.local.json     (sandbox + ask/deny rules for the Claude session)
        ├─ make install && make hooks
