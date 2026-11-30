@@ -54,7 +54,7 @@
     "@types/jsdom": "^21.1.0",
     "@types/lodash": "^4.17.27",
     "@types/node": "^20.0.0",
-    "@vitejs/plugin-vue": "^5.0.0",
+    "@vitejs/plugin-vue": "^6.0.11",
     "@vitest/coverage-v8": "^4.1.12",
     "@vue/eslint-config-prettier": "^7.1.0",
     "@vue/eslint-config-typescript": "^11.0.2",
