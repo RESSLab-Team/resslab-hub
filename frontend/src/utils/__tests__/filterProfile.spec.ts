@@ -185,6 +185,11 @@ describe('filterProfile: numeric histograms', () => {
     expect(descriptor.missing).toBe(1)
   })
 
+  it('says when every value is a whole number, so the brush steps by 1', () => {
+    expect(profileOne('date', 'SmallInteger', [1977, 1995, 2011]).integer).toBe(true)
+    expect(profileOne('triax', 'DecimalFloat', [-0.02, 0.33, 1.47]).integer).toBe(false)
+  })
+
   it('hides a constant numeric column — nothing to filter on', () => {
     const descriptor = profileOne('t_w', 'DecimalFloat', [7, 7, 7, 7])
     expect(descriptor.kind).toBe('hidden')

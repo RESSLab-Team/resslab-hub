@@ -52,6 +52,9 @@ export interface FilterDescriptor {
   max?: number
   bins?: BinData[]
   binEdges?: number[]
+  /** numeric: every value is a whole number (a year, a count), so the brush
+   *  never steps under 1 (see rangeStep in utils/brushStep.ts). */
+  integer?: boolean
   /** date: ISO bounds. */
   dateMin?: string
   dateMax?: string
@@ -237,7 +240,7 @@ function histogram(
   rows: Row[],
   field: string,
   values: Map<string, number>
-): Pick<FilterDescriptor, 'min' | 'max' | 'bins' | 'binEdges'> {
+): Pick<FilterDescriptor, 'min' | 'max' | 'bins' | 'binEdges' | 'integer'> {
   const counts: Count[] = []
   for (const [value, count] of values) {
     const numeric = Number(value)
@@ -252,7 +255,8 @@ function histogram(
   const bins = toBins([''], counts)[0].data
   // Boundaries [e0…eN]: the first bin's left edge then every bin's right edge.
   const binEdges = bins.length ? [bins[0][2], ...bins.map((bin) => bin[3])] : undefined
-  return { min, max, bins, binEdges }
+  const integer = counts.every((count) => Number.isInteger(count.value))
+  return { min, max, bins, binEdges, integer }
 }
 
 /**

@@ -18,6 +18,7 @@
 import { initOptions, stackBrushSeries } from '@/components/commons/charts/utils'
 import { isBrushDragging } from '@/composables/interactionState'
 import { echartsTheme } from '@/plugins/echarts-theme'
+import { ceilToStep, cleanNumber, dragStep, floorToStep, snapToStep } from '@/utils/brushStep'
 import { blendHex } from '@/utils/palette'
 import type { EChartsOption } from 'echarts'
 import { BarChart, LineChart } from 'echarts/charts'
@@ -45,6 +46,8 @@ const props = withDefaults(
     // The distribution as one or more stacked series, each carrying the exact
     // colour of the matching main-chart series (sorted by value, shared x).
     series?: BrushSeries[]
+    // Resolution of the typed fields (see rangeStep in utils/brushStep.ts). A
+    // drag snaps to a coarser multiple of it, at least one pixel wide.
     step?: number
     type?: 'bar' | 'line'
     // Bin boundaries [e0…eN] for bar histograms. When given, the brush positions
@@ -100,8 +103,8 @@ onUnmounted(() => {
   if (dragMode.value) isBrushDragging.value = false
 })
 
-const actualMin = computed<number>(() => props.min - (props.min % props.step))
-const actualMax = computed<number>(() => Math.ceil(props.max / props.step) * props.step)
+const actualMin = computed<number>(() => floorToStep(props.min, props.step))
+const actualMax = computed<number>(() => ceilToStep(props.max, props.step))
 
 // Bar histograms position in *bin-index* space so they match the main chart's
 // (equal-width) category axis; everything else uses a plain value axis. `hasBins`
@@ -366,12 +369,18 @@ function setLocal(value: [number, number]): void {
   localRange.value = next
 }
 
-// Fractional steps (0.001 for a ratio column) would otherwise surface float
-// noise like 0.30000000000000004 in the chip and the URL: round to the step's
-// own decimals.
-const stepDecimals = computed<number>(() => Math.max(0, -Math.floor(Math.log10(props.step))))
+// The step of the current drag, set on pointer-down from the plot width: the
+// fine step can be several values per pixel (0.001 on a ratio), and a drag on
+// it can't stop on a round value like 0.33.
+let dragSnap = 1
+// A value under the pointer, on the drag grid. Within half a step of an end it
+// is the end itself: the extent (the bin edges) is not always on the grid, and
+// "fully open" must stay reachable. snapToStep writes the step's own decimals,
+// so the chip and the URL never show float noise like 0.30000000000000004.
 function snap(v: number): number {
-  return Number((Math.round(v / props.step) * props.step).toFixed(stepDecimals.value))
+  if (v <= realLo.value + dragSnap / 2) return realLo.value
+  if (v >= realHi.value - dragSnap / 2) return realHi.value
+  return snapToStep(v, dragSnap)
 }
 // Pointer x → real value (through axis space, so binned charts invert the bin
 // mapping back to a real value).
@@ -403,20 +412,21 @@ function updateDrag(clientX: number, rect: DOMRect): void {
   } else if (dragMode.value === 'hi') {
     setLocal([startLo, Math.max(Math.min(snap(valueAt(clientX, rect)), realHi.value), startLo)])
   } else {
-    // Move in axis space so the window keeps its pixel width regardless of the
-    // (possibly non-uniform) bin widths, then convert the ends back to real.
+    // No move yet (the pointer-down itself): keep the window as it is, even off
+    // the drag grid (a typed 0.333 stays 0.333).
+    if (clientX === dragStartX) return setLocal([startLo, startHi])
+    // Move in axis space so the window follows the pointer whatever the bin
+    // widths, then snap the low end and keep the width of the window: snapping
+    // both ends alone could change it while it moves.
+    const width = startHi - startLo
     const aWidth = toAxis(startHi) - toAxis(startLo)
-    let a = toAxis(startLo) + ((clientX - dragStartX) / rect.width) * axisSpan.value
-    let b = a + aWidth
-    if (a < axisLo.value) {
-      a = axisLo.value
-      b = a + aWidth
+    const a = toAxis(startLo) + ((clientX - dragStartX) / rect.width) * axisSpan.value
+    if (a + aWidth >= axisHi.value) {
+      setLocal([Math.max(realLo.value, cleanNumber(realHi.value - width)), realHi.value])
+      return
     }
-    if (b > axisHi.value) {
-      b = axisHi.value
-      a = b - aWidth
-    }
-    setLocal([snap(toReal(a)), snap(toReal(b))])
+    const lo = a <= axisLo.value ? realLo.value : snap(toReal(a))
+    setLocal([lo, Math.min(realHi.value, cleanNumber(lo + width))])
   }
 }
 
@@ -440,6 +450,7 @@ function scheduleDrag(clientX: number): void {
 function onPointerDown(event: PointerEvent): void {
   const el = event.currentTarget as HTMLElement
   dragRect = el.getBoundingClientRect()
+  dragSnap = dragStep(props.step, (realHi.value - realLo.value) / dragRect.width)
   dragMode.value = zoneAt(event.clientX, dragRect)
   if (dragMode.value) isBrushDragging.value = true
   dragStartX = event.clientX
@@ -488,11 +499,18 @@ const overlayCursor = computed(() =>
 )
 
 const fieldClass = 'mt-0 pt-0'
+// A typed value is not snapped: the fields are the way to an exact value. An
+// empty field opens that side (Number('') would be 0).
+function typedValue(event: Event, open: number): number {
+  const raw = (event.target as HTMLInputElement).value.trim()
+  const value = Number(raw)
+  return raw === '' || isNaN(value) ? open : value
+}
 function onMinChanged(event: Event): void {
-  commitRange([Number((event.target as HTMLInputElement).value), range.value[1]])
+  commitRange([typedValue(event, realLo.value), range.value[1]])
 }
 function onMaxChanged(event: Event): void {
-  commitRange([range.value[0], Number((event.target as HTMLInputElement).value)])
+  commitRange([range.value[0], typedValue(event, realHi.value)])
 }
 const displayMin = computed(() =>
   props.formatter ? props.formatter(range.value[0]) : range.value[0]
@@ -514,6 +532,7 @@ const displayMax = computed(() =>
       :max="actualMax"
       :min="actualMin"
       :model-value="range[0]"
+      :step="step"
       single-line
       type="number"
       variant="underlined"
@@ -547,6 +566,7 @@ const displayMax = computed(() =>
       :max="actualMax"
       :min="actualMin"
       :model-value="range[1]"
+      :step="step"
       single-line
       type="number"
       variant="underlined"

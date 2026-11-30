@@ -14,10 +14,12 @@ import DateDistributionBrush from '@/components/commons/sliders/DateDistribution
 import DistributionBrush, {
   type BrushSeries
 } from '@/components/commons/sliders/DistributionBrush.vue'
+import { parseRangeClause } from '@/composables/chart'
 import { publishLive, publishSettle } from '@/composables/crossfilterBus'
 import { dashboardQueryKey, withFieldClause } from '@/composables/dashboard'
 import { isBrushDragging } from '@/composables/interactionState'
 import { filterCountsKey } from '@/composables/useAutoFilters'
+import { rangeStep } from '@/utils/brushStep'
 import type { Value } from '@/utils/common'
 import { mapDateToNumber } from '@/utils/date'
 import { staticCounts, type LiveCounts, type LiveOption } from '@/utils/filterCounts'
@@ -153,27 +155,24 @@ const numericExtent = computed<[number, number]>(() => {
 })
 
 /**
- * Drag resolution: a power of ten giving a few hundred steps across the column,
- * so a ratio spanning 0–0.6 brushes in thousandths while a span of thousands
- * snaps to whole units (a fixed step of 1 could only pick 0 or 1 on the ratio).
+ * Brush resolution: a power of ten giving about 200 steps across the column, so
+ * a ratio spanning 0–0.6 brushes in thousandths while a span of thousands snaps
+ * to whole units, and a year never goes under 1. The same rule as the charts.
  */
-const numericStep = computed<number>(() => {
-  const [lo, hi] = numericExtent.value
-  const span = hi - lo
-  return span > 0 ? 10 ** Math.floor(Math.log10(span / 200)) : 1
-})
+const numericStep = computed<number>(() =>
+  rangeStep(numericExtent.value[0], numericExtent.value[1], props.filter.integer)
+)
 
 /** Live window during a drag; the parent only hears about the settled value. */
 const liveRange = ref<[number, number] | undefined>()
 
 const numericRange = computed<[number, number]>(() => {
   if (liveRange.value) return liveRange.value
+  // `5<<` must not show the window [5, 0]: a clause that is no window shows the
+  // brush fully open (see parseRangeClause).
   const value = props.value
-  if (typeof value === 'string' && value.includes('<<')) {
-    const [lo, hi] = value.split('<<', 2)
-    return [Number(lo), Number(hi)]
-  }
-  return numericExtent.value
+  const window = typeof value === 'string' ? parseRangeClause(value).number : undefined
+  return window ?? numericExtent.value
 })
 
 /** The clause for a window, or undefined when the handles sit at both ends —
