@@ -248,7 +248,8 @@ Two things in `contributions/github.py`:
   its data each night ([Run the pipeline](run-the-pipeline.md)).
   `/upload` expires the response cache of the backend at once, but a browser
   keeps its copy for up to an hour (`CACHE_MAX_AGE`). The nightly rebuild
-  cannot expire the cache: restart the backend if its data must show at once.
+  cannot expire the cache: restart the backend if its data must show at once
+  ([why](dashboard-architecture.md#per-process-on-purpose)).
 
 ## Trying it locally
 
