@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.7.1](https://github.com/RESSLab-Team/resslab-hub/compare/v2.7.0...v2.7.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **deps:** bump the npm-minor-patch group across 1 directory with 2 updates ([#492](https://github.com/RESSLab-Team/resslab-hub/issues/492)) ([e3b06e2](https://github.com/RESSLab-Team/resslab-hub/commit/e3b06e28a3d593ef1a58a59bb851a397404e8dd7))
+* **deps:** bump the python-minor-patch group across 1 directory with 2 updates ([#495](https://github.com/RESSLab-Team/resslab-hub/issues/495)) ([73faa9c](https://github.com/RESSLab-Team/resslab-hub/commit/73faa9c52513f0c2ae917a82d8d81ebebcf45143))
+
 ## [2.7.0](https://github.com/RESSLab-Team/resslab-hub/compare/v2.6.0...v2.7.0) (2026-11-27)
 
 
