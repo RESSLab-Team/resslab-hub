@@ -19,7 +19,7 @@ dependencies = [
   "alembic>=1.7.5,<2",
   "psycopg[binary]>=3.3,<4",
   "uvicorn[standard]>=0.52.4,<1",
-  "chardet>=5.2.0,<6",
+  "chardet>=7.7.0,<8",
   "python-multipart>=0.0.30,<0.1",
   "requests>=2.32.3,<3",
   "google-auth>=2.35.0,<3",
@@ -49,7 +49,7 @@ dev = [
   "watchfiles>=1.2.0",
 ]
 sem = [
-  "opencv-python-headless>=4.8,<5",
+  "opencv-python-headless>=5.1,<6",
   "scikit-image>=0.22,<1",
   "Pillow>=13,<14",
   "exifread>=3.0,<4",
