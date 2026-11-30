@@ -147,7 +147,13 @@ function compileClause(clause: string, fieldTypes: FieldTypes): RowPredicate {
     const [dividend, divisor] = key.split('/', 2)
     if (fieldTypes[dividend] !== undefined && fieldTypes[divisor] !== undefined) {
       const predicate = compilePredicate(expression, 'number')
-      return (row) => predicate(Number(row[dividend]) / Number(row[divisor]))
+      // An empty side has no ratio (null / 5 would be 0, and pass `0<<1`).
+      return (row) =>
+        predicate(
+          isEmpty(row[dividend]) || isEmpty(row[divisor])
+            ? NaN
+            : Number(row[dividend]) / Number(row[divisor])
+        )
     }
   }
   const predicate = compilePredicate(expression, fieldTypes[key] ?? 'string')
@@ -204,18 +210,21 @@ function compilePredicate(expression: string, type: FieldType): ValuePredicate {
     }
     const lo = Number(min)
     const hi = Number(max)
+    // An empty cell is out of every range, like NULL in SQL: Number(null) is 0,
+    // so `-0.2<<1` would otherwise keep every row with no value.
     return (value) => {
+      if (isEmpty(value)) return false
       const numeric = Number(value)
       return numeric >= lo && numeric <= hi
     }
   }
   if (expression.startsWith('<')) {
     const bound = Number(expression.slice(1))
-    return (value) => Number(value) < bound
+    return (value) => !isEmpty(value) && Number(value) < bound
   }
   if (expression.startsWith('>')) {
     const bound = Number(expression.slice(1))
-    return (value) => Number(value) > bound
+    return (value) => !isEmpty(value) && Number(value) > bound
   }
   switch (type) {
     case 'number': {
@@ -259,6 +268,11 @@ export function formatValue(value: unknown): string {
   if (typeof value === 'number') return Number.isNaN(value) ? 'NR' : String(value)
   if (typeof value === 'boolean') return value ? 'True' : 'False'
   return String(value)
+}
+
+/** No value in the cell: what SQL compares as NULL. */
+function isEmpty(value: unknown): boolean {
+  return value === null || value === undefined || value === ''
 }
 
 function toText(value: unknown): string {

@@ -207,15 +207,14 @@ const unsubscribe = subscribeCrossfilter({
 })
 onUnmounted(unsubscribe)
 
+// A click filters on exactly the raw value of the tile (`=value`, like the
+// rail), not on the default substring match: `RBS` must not also keep `RBS-b`,
+// `0` on a number column must not also keep the empty cells, and a value with
+// a comma must not turn into a set of two. The raw value comes from the tile's
+// data (rawCategory), so two raw values with the same label stay apart.
 function click(params: CallbackDataParams): void {
   if (params.seriesId) {
-    const displayedName = params.name as string
-    const mappedName = props.mapping.get(displayedName)
-    const originalName = reverseMapping.value.get(params.name)
-
-    const valueToEmit = originalName || mappedName || displayedName
-
-    emit('change:searches', params.seriesId as string, valueToEmit)
+    emit('change:searches', params.seriesId as string, `=${rawCategory(params)}`)
   }
 }
 

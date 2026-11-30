@@ -6,9 +6,16 @@ import DateDistributionBrush from '@/components/commons/sliders/DateDistribution
 import DistributionBrush, {
   type BrushSeries
 } from '@/components/commons/sliders/DistributionBrush.vue'
-import { invertMapping, type DoubleField, type DoubleFields } from '@/composables/chart'
+import {
+  getSearchValueFromQuery,
+  invertMapping,
+  parseRangeClause,
+  type DoubleField,
+  type DoubleFields
+} from '@/composables/chart'
 import { NAME, SANS } from '@/plugins/echarts-theme'
 import i18n from '@/plugins/i18n'
+import { rangeStep } from '@/utils/brushStep'
 import { categoryColorScale, categoryDomain, type ColorScale } from '@/utils/categoryColors'
 import { type Value } from '@/utils/common'
 import { mapDateToNumber } from '@/utils/date'
@@ -292,6 +299,20 @@ const numberExtent = computed<[number, number]>(() => {
   const { min, max } = numberBins.value
   return min !== undefined && max !== undefined ? [min, max] : [roundedMin.value, roundedMax.value]
 })
+// Every x value is a whole number (a year, a count): the brush never steps
+// under 1, or it would stop on 1995.3.
+const numberIsInteger = computed<boolean>(() =>
+  props.allCounts.every((count) => {
+    const value = Number(count.names[0])
+    return isNaN(value) || Number.isInteger(value)
+  })
+)
+// The brush resolution: about 200 steps across the extent, the same rule as
+// the filter rail (utils/brushStep.ts). A fixed step of 1 could only pick -0.2,
+// 0, 1 or 1.6 on triaxiality.
+const numberStep = computed<number>(() =>
+  rangeStep(numberExtent.value[0], numberExtent.value[1], numberIsInteger.value)
+)
 
 // Ceiling for the pinned axis: the value the *unfiltered* distribution would
 // reach, computed the same way each chart type stacks so it never clips. Any
@@ -519,7 +540,7 @@ function numberSearchValue(value?: [number, number]): string | undefined {
   // A window covering the full extent (bin edges) means "no filter".
   if (props.numberMin !== undefined && props.numberMax !== undefined) {
     const [min, max] = numberExtent.value
-    if (value[0] === min && value[1] === max) return undefined
+    if (value[0] <= min && value[1] >= max) return undefined
   }
   return `${value[0]}<<${value[1]}`
 }
@@ -531,13 +552,29 @@ function dateSearchValue(value?: [string, string]): string | undefined {
   return `${value[0]}<<${value[1]}`
 }
 
+// Whether a brush value changes the committed filter. The window also moves
+// when the clause changes (a URL, a chip, the rail): that is an echo, not an
+// edit. And a clause that is no window (`=5`, `>5`, a set, see
+// parseRangeClause) shows the brush fully open: that must not remove it.
+function changesClause(searchValue: string | undefined): boolean {
+  const current = getSearchValueFromQuery(query.value, props.fields[0])
+  if (current === searchValue) return false
+  if (current === undefined) return searchValue !== undefined
+  const window = parseRangeClause(current)
+  if (searchValue === undefined) return Boolean(window.number || window.date)
+  const next = parseRangeClause(searchValue)
+  const same = (a?: [unknown, unknown], b?: [unknown, unknown]) =>
+    a !== undefined && b !== undefined && a[0] === b[0] && a[1] === b[1]
+  return !same(window.number, next.number) && !same(window.date, next.date)
+}
+
 // During a crossfilter drag, publish the live query to the bus (no commit → the
 // table stays put). Otherwise (server mode, number-field edits) commit reactively.
 watch(actualNumberRange, (value) => {
   const searchValue = numberSearchValue(value)
   if (isBrushDragging.value && props.liveCounts) {
     publishLive(liveFrame(props.fields[0], searchValue))
-  } else {
+  } else if (changesClause(searchValue)) {
     emit('change:searches', props.fields[0], searchValue)
   }
 })
@@ -545,7 +582,7 @@ watch(actualDateRange, (value) => {
   const searchValue = dateSearchValue(value)
   if (isBrushDragging.value && props.liveCounts) {
     publishLive(liveFrame(props.fields[0], searchValue))
-  } else {
+  } else if (changesClause(searchValue)) {
     emit('change:searches', props.fields[0], searchValue)
   }
 })
@@ -614,16 +651,19 @@ function getSerie(
     }))
   }
 }
+// A click filters on exactly the value clicked (`=value`, like the rail), not
+// on the default substring match: `RBS` must not also keep `RBS-b`, and a
+// value with a comma must not turn into a set of two.
 function click(params: CallbackDataParams): void {
   if (props.type === 'bar') {
     if (isHistogram.value) {
       const data = params.data as BinData
       emit('change:searches', props.fields[0], `${data[2]}<<${data[3]}`)
     } else {
-      emit('change:searches', props.fields[0], params.name)
+      emit('change:searches', props.fields[0], `=${params.name}`)
     }
   }
-  emit('change:searches', secondField.value, params.seriesId)
+  emit('change:searches', secondField.value, `=${params.seriesId}`)
 }
 // The legend is a filter control, like clicking a bar of that series, not
 // ECharts' default show/hide switch. ECharts has already toggled the entry by
@@ -633,7 +673,7 @@ function click(params: CallbackDataParams): void {
 // event, so there is no re-entry.
 function legendSelectChanged(params: LegendSelectChangedParams): void {
   getInstance()?.dispatchAction({ type: 'legendSelect', name: params.name })
-  emit('change:searches', secondField.value, unmapSecondName.value(params.name))
+  emit('change:searches', secondField.value, `=${unmapSecondName.value(params.name)}`)
 }
 </script>
 
@@ -643,11 +683,11 @@ function legendSelectChanged(params: LegendSelectChangedParams): void {
          filter ticks repaint the canvas without a Vue re-render of this tile. -->
     <div ref="chartEl" class="double-chart__canvas" />
     <distribution-brush
-      v-if="numberMin && numberMax"
+      v-if="numberMin !== undefined && numberMax !== undefined"
       v-model="actualNumberRange"
       class="chart-brush"
       :series="numberSeries"
-      :step="1"
+      :step="numberStep"
       :min="roundedMin"
       :max="roundedMax"
       :bin-edges="numberBins.edges"

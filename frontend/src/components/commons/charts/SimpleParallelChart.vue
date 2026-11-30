@@ -3,7 +3,9 @@ import { isDivision, type ParallelField, type ParallelSelection } from '@/compos
 import { useEChart } from '@/composables/useEChart'
 import i18n from '@/plugins/i18n'
 import { AXIS, EXISTING, NAME, RED, SANS, TICK } from '@/plugins/echarts-theme'
+import { cleanNumber, dragStep, rangeStep, snapToStep } from '@/utils/brushStep'
 import type { Value } from '@/utils/common'
+import { NOT_APPLICABLE, NOT_REPORTED } from '@/utils/missing'
 import type { ZRFontWeight } from '@/utils/echarts'
 import type { EChartsOption } from 'echarts'
 import { ParallelChart } from 'echarts/charts'
@@ -217,6 +219,10 @@ const pinnedRows = computed<(string | number)[][]>(() => {
 // stops them but the chart edge, so they get a fixed width (cut with an
 // ellipsis) and the grid keeps that much room on the right.
 const lastLabelWidth = 64
+// Room above and below the axes, inside the frame (the axis names sit on top).
+const PARALLEL_TOP = 44
+const PARALLEL_BOTTOM = 16
+
 const lastAxisIsCategory = computed<boolean>(() => {
   const last = props.fields[props.fields.length - 1]
   return !!last && !!axisMeta.value.get(axisIdOf(last))?.categories
@@ -226,9 +232,9 @@ const option = computed<EChartsOption>(() => ({
   animation: props.animate,
   parallel: {
     left: 66,
-    top: 44,
+    top: PARALLEL_TOP,
     right: lastAxisIsCategory.value ? lastLabelWidth + 8 : 48,
-    bottom: 16,
+    bottom: PARALLEL_BOTTOM,
     axisExpandable: true,
     // The brush band style must also live here: ECharts reads areaSelectStyle
     // from the coordinate system's axis defaults, not the per-axis option.
@@ -366,8 +372,6 @@ const bands = new Map<string, number[][]>()
 const gestureMode = new Map<string, 'move' | 'edge'>()
 const moveWidth = new Map<string, number>()
 
-const trimNumber = (value: number): string => String(Number(value.toPrecision(6)))
-
 // Axis data extents, cached from the `rendered` hook. They can NOT be read
 // during a brush event: the parallel coordinate system re-nices its scales
 // after the event fires, so mid-event the scale still holds a stale [0, 1].
@@ -418,6 +422,33 @@ function clampMovedBand(axisId: string, incoming: number[]): number[] {
   return [anchoredLo, anchoredHi]
 }
 
+// A band of a value axis, on the axis' drag grid: the fine step of its extent
+// (the same rule as the histogram brushes, utils/brushStep.ts), coarsened so a
+// step is at least one pixel of the axis. Within half a step of an axis end,
+// the end itself. So the clause reads `0.33<<0.5`, not `0.329871<<0.501234`.
+function snapInterval(axisId: string, interval: number[]): [number, number] {
+  const lo = Math.min(...interval)
+  const hi = Math.max(...interval)
+  const extent = axisExtents.get(axisId)
+  if (!extent) return [cleanNumber(lo), cleanNumber(hi)]
+  const [axisLo, axisHi] = extent.map(cleanNumber)
+  const pixels = Math.max(1, chartHeight.value - PARALLEL_TOP - PARALLEL_BOTTOM)
+  const step = dragStep(rangeStep(axisLo, axisHi), (axisHi - axisLo) / pixels)
+  const snap = (value: number): number => {
+    if (value <= axisLo + step / 2) return axisLo
+    if (value >= axisHi - step / 2) return axisHi
+    return snapToStep(value, step)
+  }
+  return [snap(lo), snap(hi)]
+}
+
+// Whether a band is written as a `lo<<hi` clause (a plain or a ratio value
+// axis), so it is snapped. Category and computed axes are left as drawn.
+function isRangeAxis(axisId: string): boolean {
+  const meta = axisMeta.value.get(axisId)
+  return Boolean(meta?.filterKey && !meta.categories)
+}
+
 // Translate the current bands into what to commit: one query clause per brushed
 // axis (`min<<max` range for numeric and division axes, a value set for
 // categories). Only a computed axis (arbitrary compute fn) or a multi-band axis
@@ -432,13 +463,20 @@ function selectionPayload(): ParallelSelection {
     if (meta.categories) {
       const from = Math.max(0, Math.ceil(lo))
       const to = Math.min(meta.categories.length - 1, Math.floor(hi))
+      // An empty cell is a null category here, but `NA` or `NR` in the query
+      // (#427): `=null` would match nothing.
       const values = meta.categories
         .slice(from, to + 1)
-        .map((display) => meta.reverse?.get(display) ?? display)
+        .flatMap((display) =>
+          display == null ? [NOT_APPLICABLE, NOT_REPORTED] : [meta.reverse?.get(display) ?? display]
+        )
       if (!values.length) return { ids: selectedIds.value }
-      clauses[meta.filterKey] = values.join(',')
+      // One value is an exact match (`=value`): a bare value would be the
+      // default substring match. Two or more are a set, which is exact already.
+      clauses[meta.filterKey] = values.length === 1 ? `=${values[0]}` : values.join(',')
     } else {
-      clauses[meta.filterKey] = `${trimNumber(lo)}<<${trimNumber(hi)}`
+      const [from, to] = snapInterval(axisId, intervals[0])
+      clauses[meta.filterKey] = `${from}<<${to}`
     }
   }
   return { clauses }
@@ -471,8 +509,14 @@ function onPointerUp(): void {
     if (brushChanged) {
       brushChanged = false
       // Re-assert the (possibly clamp-corrected) bands so a window that shrank
-      // against an axis end snaps back to its full width, then repaint + commit.
-      for (const [axisId, intervals] of bands) {
+      // against an axis end snaps back to its full width, and a value band
+      // lands on the values its clause commits, then repaint + commit. The
+      // bands stay raw during the gesture: clampMovedBand compares the raw
+      // edges to tell a move from an edge resize.
+      for (const [axisId, current] of [...bands]) {
+        const intervals =
+          isRangeAxis(axisId) && current.length === 1 ? [snapInterval(axisId, current[0])] : current
+        bands.set(axisId, intervals)
         getInstance()?.dispatchAction({ type: 'axisAreaSelect', parallelAxisId: axisId, intervals })
       }
       skippedRender = false

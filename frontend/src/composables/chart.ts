@@ -34,7 +34,10 @@ export interface DatasetSource<F extends string = string> {
   dateFields?: Record<string, string>
 }
 
-function getSearchValueFromQuery(query: string | undefined, field: string): string | undefined {
+export function getSearchValueFromQuery(
+  query: string | undefined,
+  field: string
+): string | undefined {
   if (!query) {
     return undefined
   }
@@ -44,8 +47,37 @@ function getSearchValueFromQuery(query: string | undefined, field: string): stri
   if (!entry) {
     return undefined
   }
-  const [, value] = entry.split(queryKeyValueSeparator, 2)
-  return value
+  // Everything after the first separator: a value can hold one (a time).
+  return entry.slice(field.length + queryKeyValueSeparator.length)
+}
+
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}/
+
+/**
+ * The window a range brush shows for a filter value. `lo<<hi` with two numbers
+ * is a number range, with two ISO dates a date range. A number alone is the
+ * window of that one value. Anything else (`=5`, `>5`, a value set, an open
+ * `5<<`) is not a window: the brush shows fully open and leaves the clause
+ * alone. `Number('')` is 0, so an empty side must not be read as a number.
+ */
+export function parseRangeClause(value: string | undefined): {
+  number?: [number, number]
+  date?: [string, string]
+} {
+  const text = value?.trim()
+  if (!text) return {}
+  if (!text.includes('<<')) {
+    const number = Number(text)
+    return isNaN(number) ? {} : { number: [number, number] }
+  }
+  const sides = text.split('<<')
+  if (sides.length !== 2) return {}
+  const [lo, hi] = sides.map((side) => side.trim())
+  if (!lo || !hi) return {}
+  const numbers = [Number(lo), Number(hi)]
+  if (!isNaN(numbers[0]) && !isNaN(numbers[1])) return { number: [numbers[0], numbers[1]] }
+  if (ISO_DATE.test(lo) && ISO_DATE.test(hi)) return { date: [lo, hi] }
+  return {}
 }
 
 /** Replace (or drop, when `value` is undefined) a field's clause in a query string. */
@@ -170,20 +202,12 @@ export function useDoubleChart<F extends string, NF extends string, DF extends s
   const numberMax = ref<number>()
   const numberRange = ref<[number, number]>()
 
+  // The brush window of the first field, from its clause. A clause that is no
+  // window (see parseRangeClause) leaves both brushes fully open.
   function fetchQuery(query: string | undefined) {
-    const value = getSearchValueFromQuery(query, fields[0])
-    if (!value) {
-      numberRange.value = undefined
-      dateRange.value = undefined
-    } else {
-      const minMax = value.split('<<', 2) as [string, string]
-      const [numberMin, numberMax] = minMax.map((v) => Number(v))
-      if (!isNaN(numberMin) && !isNaN(numberMax)) {
-        numberRange.value = [numberMin, numberMax]
-      } else {
-        dateRange.value = minMax
-      }
-    }
+    const { number, date } = parseRangeClause(getSearchValueFromQuery(query, fields[0]))
+    numberRange.value = number
+    dateRange.value = date
   }
 
   watch(query, fetchQuery, { immediate: true })

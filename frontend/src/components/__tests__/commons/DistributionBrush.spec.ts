@@ -1,7 +1,7 @@
 import DistributionBrush from '@/components/commons/sliders/DistributionBrush.vue'
 import { blendHex } from '@/utils/palette'
 import { mount } from '@vue/test-utils'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 // The component imports VChart directly (script setup resolves it at compile
 // time), so `global.stubs` can't reach it, mock the module instead. The stub
@@ -88,5 +88,100 @@ describe('DistributionBrush stacking', () => {
     expect(series[0].areaStyle).toEqual({ color: blendHex('#009E73', '#FFFFFF', 0.3), opacity: 1 })
     expect(series[3].data).toEqual([])
     expect(series[3].markArea.data).toHaveLength(2) // left and right of the window
+  })
+})
+
+/**
+ * Triaxiality on prod: 9 bins of 0.2 from -0.2 to 1.6, so the fine step is
+ * 0.001 (utils/brushStep.ts). On a 400 px plot one pixel is 0.0045, so a drag
+ * snaps to 0.005: it can stop on 0.33 or 0.5, not on 0.328 or 0.3291.
+ */
+const TRIAX_EDGES = [-0.2, 0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6]
+
+describe('DistributionBrush drag', () => {
+  beforeEach(() => {
+    // One frame per pointer move, run at once.
+    vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
+      callback(0)
+      return 1
+    })
+    HTMLElement.prototype.setPointerCapture = () => undefined
+    HTMLElement.prototype.releasePointerCapture = () => undefined
+  })
+  afterEach(() => vi.unstubAllGlobals())
+
+  function mountTriax(modelValue: [number, number]) {
+    const wrapper = mount(DistributionBrush, {
+      props: { min: -0.2, max: 1.6, binEdges: TRIAX_EDGES, step: 0.001, modelValue },
+      global: { stubs: { VTextField: VTextFieldStub } }
+    })
+    const overlay = wrapper.find('.dist-brush__overlay')
+    overlay.element.getBoundingClientRect = () =>
+      ({ left: 0, top: 0, width: 400, height: 40, right: 400, bottom: 40 } as DOMRect)
+    return { wrapper, overlay }
+  }
+
+  /** The pixel of a value on the 400 px plot: 9 equal bins of 0.2. */
+  const pixelOf = (value: number) => ((value + 0.2) / 0.2) * (400 / 9)
+
+  function lastEmitted(wrapper: ReturnType<typeof mountTriax>['wrapper']) {
+    const events = wrapper.emitted('update:modelValue') ?? []
+    return events[events.length - 1]?.[0]
+  }
+
+  it('stops the low handle on 0.33, not on the pixel value 0.328', async () => {
+    const { wrapper, overlay } = mountTriax([-0.2, 1.6])
+    const x = pixelOf(0.328)
+    await overlay.trigger('pointerdown', { clientX: x, pointerId: 1 })
+    await overlay.trigger('pointerup', { clientX: x, pointerId: 1 })
+    expect(lastEmitted(wrapper)).toEqual([0.33, 1.6])
+    expect(wrapper.emitted('dragend')).toHaveLength(1)
+  })
+
+  it('stops the high handle on 0.5', async () => {
+    const { wrapper, overlay } = mountTriax([-0.2, 0.6])
+    const x = pixelOf(0.5012)
+    await overlay.trigger('pointerdown', { clientX: x, pointerId: 1 })
+    await overlay.trigger('pointerup', { clientX: x, pointerId: 1 })
+    expect(lastEmitted(wrapper)).toEqual([-0.2, 0.5])
+  })
+
+  it('reaches the exact end past the plot, so the window can open fully', async () => {
+    const { wrapper, overlay } = mountTriax([0.33, 1.6])
+    await overlay.trigger('pointerdown', { clientX: pixelOf(0.33), pointerId: 1 })
+    await overlay.trigger('pointermove', { clientX: -30, pointerId: 1 })
+    await overlay.trigger('pointerup', { clientX: -30, pointerId: 1 })
+    expect(lastEmitted(wrapper)).toEqual([-0.2, 1.6])
+  })
+
+  it('keeps the width of the window when it moves', async () => {
+    const { wrapper, overlay } = mountTriax([0.333, 0.6])
+    // The middle third of the window grabs the whole window.
+    const middle = (pixelOf(0.333) + pixelOf(0.6)) / 2
+    await overlay.trigger('pointerdown', { clientX: middle, pointerId: 1 })
+    await overlay.trigger('pointermove', { clientX: middle + 20, pointerId: 1 })
+    await overlay.trigger('pointerup', { clientX: middle + 20, pointerId: 1 })
+    const [lo, hi] = lastEmitted(wrapper) as [number, number]
+    expect(lo).toBe(0.425) // 0.423 under the pointer, snapped
+    expect(hi).toBe(0.692) // the same width, 0.267, with no float noise
+  })
+
+  it('leaves the window alone on a click in its middle', async () => {
+    const { wrapper, overlay } = mountTriax([0.333, 0.6])
+    const middle = (pixelOf(0.333) + pixelOf(0.6)) / 2
+    await overlay.trigger('pointerdown', { clientX: middle, pointerId: 1 })
+    await overlay.trigger('pointerup', { clientX: middle, pointerId: 1 })
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+  })
+
+  it('takes a typed value as it is, and opens the side of an empty field', async () => {
+    const { wrapper } = mountTriax([0.33, 0.5])
+    const [min, max] = wrapper.findAll('input[type="number"]')
+    ;(min.element as HTMLInputElement).value = '0.333'
+    await min.trigger('change')
+    expect(lastEmitted(wrapper)).toEqual([0.333, 0.5])
+    ;(max.element as HTMLInputElement).value = ''
+    await max.trigger('change')
+    expect(lastEmitted(wrapper)).toEqual([0.333, 1.6])
   })
 })
