@@ -69,6 +69,17 @@ def _seed_guide(tmp_path):
     upload_one(Type.BRACE, str(data))
 
 
+def _seed_dictionary(tmp_path, file_name, columns):
+    """Upload a dictionary with these columns: the guide table lists only them."""
+    dictionary = tmp_path / file_name
+    dictionary.write_text(
+        "column_name,description,symbol,unit,type,example_value,nullable,group\n"
+        + "".join(f"{name},{name},,-,String,x,False,Other\n" for name in columns),
+        encoding="utf-8",
+    )
+    upload_one(Type.DICTIONARY, str(dictionary))
+
+
 def _archive(tmp_path, rows, arcname="braces/steel_braces.csv") -> bytes:
     csv_path = tmp_path / "upload.csv"
     write_main_csv(csv_path, Brace, rows)
@@ -178,6 +189,11 @@ async def test_big_text_column_shows_the_most_frequent_values(client, tmp_path):
     data = tmp_path / "steel_braces.csv"
     write_main_csv(data, Brace, rows)
     upload_one(Type.BRACE, str(data))
+    _seed_dictionary(
+        tmp_path,
+        "steel_braces_data_dictionary.csv",
+        ["id", "cross_section_size", "configuration"],
+    )
 
     page = (await client.get("/agent/guide/braces")).text
     listed = ", ".join(f"`W{size}x9`" for size in range(guide.TOP_VALUES))
@@ -191,6 +207,7 @@ async def test_integer_ids_give_the_next_free_id(client, tmp_path):
     data = tmp_path / "eccentric_braced_frames.csv"
     write_main_csv(data, EccentricBracedFrame, [{"id": str(i)} for i in (1, 2, 5, 12)])
     upload_one(Type.ECCENTRIC_BRACED_FRAME, str(data))
+    _seed_dictionary(tmp_path, "eccentric_braced_frames_data_dictionary.csv", ["id"])
     page = (await client.get("/agent/guide/ebf")).text
     assert "integers, 1 to 12. The next free `id` is `13`" in page
 
