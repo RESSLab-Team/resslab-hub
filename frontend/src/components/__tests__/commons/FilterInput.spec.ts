@@ -54,7 +54,7 @@ const numeric: FilterDescriptor = {
 
 /** Stand-in for the brush that records the props it was handed. */
 const DistributionBrushStub = {
-  props: ['fields', 'modelValue', 'min', 'max', 'series'],
+  props: ['fields', 'modelValue', 'min', 'max', 'series', 'step'],
   template: '<div class="brush-stub" :data-fields="fields" />'
 }
 
@@ -99,6 +99,20 @@ describe('FilterInput', () => {
     expect(meta).toMatch(/2\s+not reported/)
     expect(meta).toMatch(/1\s+not applicable/)
     expect(mountInput(categorical, { meta: false }).find('.afr-meta').exists()).toBe(false)
+  })
+
+  it('gives the brush the shared step, never under 1 for whole numbers', () => {
+    const brush = (filter: FilterDescriptor) =>
+      mountInput(filter).findComponent(DistributionBrushStub)
+    expect(brush(numeric).props('step')).toBe(0.1)
+    expect(brush({ ...numeric, integer: true }).props('step')).toBe(1)
+    const ratio = { ...numeric, min: -0.02, max: 1.47, binEdges: [-0.2, 0.6, 1.6] }
+    expect(brush(ratio).props('step')).toBe(0.001)
+  })
+
+  it('shows an open clause as the full window, not [5, 0]', () => {
+    const brush = mountInput(numeric, { value: '5<<' }).findComponent(DistributionBrushStub)
+    expect(brush.props('modelValue')).toEqual([0, 100])
   })
 
   it('hands the field layout to the numeric brush', () => {

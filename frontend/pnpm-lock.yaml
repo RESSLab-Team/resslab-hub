@@ -65,8 +65,8 @@ importers:
         specifier: ^8.3.2
         version: 8.3.2(echarts@6.1.0)(vue@3.5.46(typescript@5.9.3))
       vue-gtag:
-        specifier: ^2.0.1
-        version: 2.1.2(vue@3.5.46(typescript@5.9.3))
+        specifier: ^3.7.1
+        version: 3.7.1(vue-router@4.6.4(vue@3.5.46(typescript@5.9.3)))(vue@3.5.46(typescript@5.9.3))
       vue-i18n:
         specifier: ^11.4.23
         version: 11.4.23(vue@3.5.46(typescript@5.9.3))
@@ -3843,10 +3843,14 @@ packages:
     peerDependencies:
       eslint: '>=6.0.0'
 
-  vue-gtag@2.1.2:
-    resolution: {integrity: sha512-9eTGfIApQ3XpsxJjLNiRP51x0v3c93YJxVO8rKWSLJwbUuICwTMGGfB7x0RLEijFoK3lakgFvR5pR+JF5la2KA==}
+  vue-gtag@3.7.1:
+    resolution: {integrity: sha512-V4S+ks1p/VdfTrxZrgrAjwdcBp3rGjuR4Ts/9KmNOeGlcATOsLZRjIxkrIDWW6oHy7HM4zcviYDEb2QOR9+AKQ==}
     peerDependencies:
-      vue: ^3.0.0
+      vue: ^3.5.13
+      vue-router: ^4.5.0 || ^5.0.0
+    peerDependenciesMeta:
+      vue-router:
+        optional: true
 
   vue-i18n@11.4.23:
     resolution: {integrity: sha512-O+H2L/LF9xzklv2PZEqYAaG0rrbQokm6aX6/gPDxdtokBSDhKm+lvEPVbC3hXdvKpN5ICSBWigIkJ06AzCs3Lw==}
@@ -7916,9 +7920,11 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  vue-gtag@2.1.2(vue@3.5.46(typescript@5.9.3)):
+  vue-gtag@3.7.1(vue-router@4.6.4(vue@3.5.46(typescript@5.9.3)))(vue@3.5.46(typescript@5.9.3)):
     dependencies:
       vue: 3.5.46(typescript@5.9.3)
+    optionalDependencies:
+      vue-router: 4.6.4(vue@3.5.46(typescript@5.9.3))
 
   vue-i18n@11.4.23(vue@3.5.46(typescript@5.9.3)):
     dependencies:

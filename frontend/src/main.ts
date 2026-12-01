@@ -10,7 +10,7 @@ import router from '@/router'
 import { onCookieConsent, showConsentStylesheet } from '@/utils/cookieConsent'
 import { createPinia } from 'pinia'
 import { createApp } from 'vue'
-import VueGtag, { bootstrap as startGtag } from 'vue-gtag'
+import { addGtag, createGtag } from 'vue-gtag'
 
 const app = createApp(App)
 
@@ -18,11 +18,11 @@ app.use(createPinia())
 app.use(router)
 app.use(vuetify)
 app.use(i18n)
-app.use(VueGtag, options, router)
+app.use(createGtag(options))
 
 // Google Analytics waits for the answer to the EPFL cookie banner (#264):
-// options has `bootstrap: false`, so nothing loads before this call.
-onCookieConsent(() => void startGtag())
+// options has `initMode: 'manual'`, so nothing loads before this call.
+onCookieConsent(() => void addGtag())
 showConsentStylesheet()
 
 async function bootstrap(): Promise<void> {

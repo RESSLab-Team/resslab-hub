@@ -14,9 +14,15 @@
 assert_lefthook_installed: true
 min_version: 1.7.0
 
-skip_output:
-  - meta
-  - skips
+# Everything but `meta` (the lefthook version) and `skips` (no file matched).
+output:
+  - summary
+  - empty_summary
+  - success
+  - failure
+  - execution
+  - execution_out
+  - execution_info
 
 commit-msg:
   commands:
