@@ -48,6 +48,35 @@ describe('queryEngine.filterRows', () => {
     expect(ids('connection_type:WUF-W,RBS')).toEqual(['1', '2'])
   })
 
+  it('an empty cell is out of every range, like NULL in SQL', () => {
+    // Number(null) is 0: these used to keep the rows with no value.
+    const sparse: Row[] = [
+      { id: '1', triax: 0.33 },
+      { id: '2', triax: null },
+      { id: '3', triax: 0 },
+      { id: '4', triax: undefined },
+      { id: '5', triax: -0.4 }
+    ]
+    const sparseTypes = inferFieldTypes(sparse)
+    const pick = (query: string) =>
+      filterRows(sparse, query, sparseTypes).map((row) => row.id as string)
+    expect(pick('triax:-0.2<<1')).toEqual(['1', '3'])
+    expect(pick('triax:<0.1')).toEqual(['3', '5'])
+    expect(pick('triax:>-1')).toEqual(['1', '3', '5'])
+  })
+
+  it('a ratio with an empty side is out of every range', () => {
+    const sparse: Row[] = [
+      { id: '1', a: 1, b: 2 },
+      { id: '2', a: null, b: 2 },
+      { id: '3', a: 0, b: 2 }
+    ]
+    const sparseTypes = inferFieldTypes(sparse)
+    const pick = (query: string) =>
+      filterRows(sparse, query, sparseTypes).map((row) => row.id as string)
+    expect(pick('a/b:0<<1')).toEqual(['1', '3'])
+  })
+
   it('<< → inclusive numeric range', () => {
     expect(ids('date:2000<<2008')).toEqual(['1'])
     expect(ids('date:1998<<2010')).toEqual(['1', '2', '3'])

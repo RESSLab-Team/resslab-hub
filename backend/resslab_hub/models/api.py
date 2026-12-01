@@ -974,17 +974,17 @@ class TensileCouponModel(ApiModel):
     avg_init_reduced_width__mm_: float
     avg_init_reduced_thickness__mm_: float
     avg_init_marked_gauge_length__mm_: float
-    eff_fractured_width__mm_: float
-    eff_fractured_thickness__mm_: float
-    avg_fractured_marked_gauge_length__mm_: float
+    eff_fractured_width__mm_: Optional[float]
+    eff_fractured_thickness__mm_: Optional[float]
+    avg_fractured_marked_gauge_length__mm_: Optional[float]
     fy_n__mpa_: float
     fu_n__mpa_: float
-    t_a__deg_c_: float
+    t_a__deg_c_: Optional[float]
     date: str
     year: int
-    investigator: str
+    investigator: Optional[str]
     location: str
-    machine: str
+    machine: Optional[str]
     pid_force_p: Optional[float]
     pid_force_i: Optional[float]
     pid_force_d: Optional[float]

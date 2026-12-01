@@ -18919,15 +18919,36 @@
             "title": "Avg Init Marked Gauge Length  Mm"
           },
           "eff_fractured_width__mm_": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Eff Fractured Width  Mm"
           },
           "eff_fractured_thickness__mm_": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Eff Fractured Thickness  Mm"
           },
           "avg_fractured_marked_gauge_length__mm_": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Avg Fractured Marked Gauge Length  Mm"
           },
           "fy_n__mpa_": {
@@ -18939,7 +18960,14 @@
             "title": "Fu N  Mpa"
           },
           "t_a__deg_c_": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "T A  Deg C"
           },
           "date": {
@@ -18951,7 +18979,14 @@
             "title": "Year"
           },
           "investigator": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Investigator"
           },
           "location": {
@@ -18959,7 +18994,14 @@
             "title": "Location"
           },
           "machine": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Machine"
           },
           "pid_force_p": {
