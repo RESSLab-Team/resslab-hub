@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.7.2](https://github.com/RESSLab-Team/resslab-hub/compare/v2.7.1...v2.7.2) (2026-12-01)
+
+
+### Bug Fixes
+
+* **charts:** let the chart filters stop on exact values ([#510](https://github.com/RESSLab-Team/resslab-hub/issues/510)) ([66ac489](https://github.com/RESSLab-Team/resslab-hub/commit/66ac489859c3c00d97c9c03f187558dc75844a9d))
+* **deps:** bump the 4 majors from Dependabot ([#504](https://github.com/RESSLab-Team/resslab-hub/issues/504)) ([5b013aa](https://github.com/RESSLab-Team/resslab-hub/commit/5b013aa374cd0fda640e9d6e2abed1456fe6d09e))
+* **tensile:** make 6 tensile coupon columns optional ([#511](https://github.com/RESSLab-Team/resslab-hub/issues/511)) ([bf9bb01](https://github.com/RESSLab-Team/resslab-hub/commit/bf9bb01bea60b6a9ae3f4c5c87e4491a21a5d0d5))
+
 ## [2.7.1](https://github.com/RESSLab-Team/resslab-hub/compare/v2.7.0...v2.7.1) (2026-11-30)
 
 
