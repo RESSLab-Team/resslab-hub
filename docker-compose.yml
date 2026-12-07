@@ -1,6 +1,6 @@
 services:
   reverse-proxy:
-    image: traefik:v3.6
+    image: traefik:v3.8
     depends_on:
       - backend
       - frontend
