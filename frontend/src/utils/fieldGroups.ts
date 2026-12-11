@@ -61,6 +61,14 @@ export type FieldGroupId =
   | 'fabrication_details' // Fabrication details (built-up residual stresses)
   | 'measured_residual_stresses' // Measured residual stresses
   | 'plot_properties' // Plot properties
+  | 'base_plate_geometric_properties' // Base plate geometric properties
+  | 'base_plate_material_properties' // Base plate material properties
+  | 'anchor_rod_geometric_properties' // Anchor rod geometric properties
+  | 'anchor_rod_material_properties' // Anchor rod material properties
+  | 'concrete_footing_geometric_properties' // Concrete footing geometric properties
+  | 'concrete_footing_material_properties' // Concrete footing material properties
+  | 'grout_layer_properties' // Grout layer properties
+  | 'nut_and_washer_properties' // Nut and washer properties
   /** Nothing claimed it. Asserted empty by fieldGroups.spec.ts. */
   | 'other'
 
@@ -608,6 +616,82 @@ export const FIELD_GROUPS: Record<DatabaseId, FieldGroupRule[]> = {
     { id: 'stiffener_details', match: [/^l_s_/, 't_s'] },
     { id: 'loading_details', match: ['l_p_typ', 'n_d_n_pl_ten', 'n_d_n_pl_comp'] },
     { id: 'measured_response', match: ['fail_mode'] }
+  ],
+  // Column bases (#232): the SI columns keep their unit as a suffix (`_mm`,
+  // `_mpa`), and the part they belong to sits just before it (`_col`, `_bp`
+  // for the base plate, `_ar` for the anchor rods, `_cf` for the footing).
+  'column-bases': [
+    {
+      id: 'experimental_program_details',
+      match: [
+        'id',
+        'experimental_program',
+        'date',
+        'specimen_designation',
+        'region',
+        'connection_type',
+        'reference',
+        'link',
+        'latitude',
+        'longitude',
+        'data_curation_status'
+      ]
+    },
+    {
+      id: 'loading_details',
+      match: ['p_kn', 'lateral_loading_direction', 'lateral_loading_protocol']
+    },
+    {
+      id: 'column_section_properties',
+      match: ['column_section', 'column_shape', 'measured_geo_col', /_col_mm\d?$/]
+    },
+    { id: 'column_material_properties', match: ['steel_grade_col', 'notes_col_mat', /_col_mpa$/] },
+    { id: 'base_plate_geometric_properties', match: [/_bp_mm$/] },
+    {
+      id: 'base_plate_material_properties',
+      match: ['steel_grade_bp', 'notes_bp_mat', 'additional_notes_bp', /_bp_mpa$/]
+    },
+    {
+      id: 'anchor_rod_geometric_properties',
+      match: [
+        'total_num_ar',
+        'num_outer_row_ar',
+        'ar_pattern',
+        'embedment_type',
+        'l_ar_full_mm',
+        'notes_ar_geo',
+        /_ar_mm2?$/
+      ]
+    },
+    {
+      id: 'anchor_rod_material_properties',
+      match: ['steel_grade_ar', 'notes_ar_mat', 'additional_notes_ar', /_ar_mpa$/]
+    },
+    { id: 'concrete_footing_geometric_properties', match: ['notes_cf_geo', /_cf_mm$/, /^a_2_/] },
+    {
+      id: 'concrete_footing_material_properties',
+      match: ['footing_material', 'notes_cf_mat', 'steel_reinforcement_detail', /_cf_mpa$/]
+    },
+    { id: 'grout_layer_properties', match: [/grout/] },
+    { id: 'nut_and_washer_properties', match: [/nut/, /^[dhw]_w_/, /^notes_washer_/] },
+    { id: 'weld_details', match: [/^weld_/, /^alpha_/, /^[fsz]_(fla|web|hss)/, /^notes_weld_/] },
+    {
+      id: 'measured_response',
+      match: [
+        'initial_lateral_loading_direction',
+        'm_ori',
+        'theta_ori_base',
+        'beta_m',
+        'm_y_m',
+        'theta_y_base',
+        'm_c_m',
+        'theta_c_base',
+        'm_f',
+        'theta_f_base',
+        'theta_base_max',
+        'notes_extracted_parameters'
+      ]
+    }
   ],
   cyclic: [
     {

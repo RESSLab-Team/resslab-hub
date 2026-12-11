@@ -73,6 +73,12 @@ export const CONTRIBUTION_DATABASES: Record<DatabaseId, ContributionDatabase> = 
     csvPath: 'material/ductile_fracture/ductile_fracture.csv',
     namespace: 'ductile_fracture',
     qualityCheckSupported: true
+  },
+  'column-bases': {
+    type: Type.AllColumnBases,
+    csvPath: 'column_bases/column_bases.csv',
+    namespace: 'column_base',
+    qualityCheckSupported: true
   }
 }
 

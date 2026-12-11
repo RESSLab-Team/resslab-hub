@@ -209,6 +209,24 @@ export const TIME_SERIES_KINDS: Partial<Record<DatabaseId, TimeSeriesKind[]>> = 
       required: true
     }
   ],
+  'column-bases': [
+    {
+      key: 'base_moment_rotation',
+      directory: 'column_bases/base_moment_rotation',
+      columns: [
+        col('Base Rotation [rad]', 'rad', ROTATION),
+        col('Base Moment [kN-m]', 'kN·m', 600)
+      ],
+      required: true
+    },
+    {
+      // Only for a cantilever column with a known height (README of the data repo).
+      key: 'lateral_force_drift',
+      directory: 'column_bases/lateral_force_drift',
+      columns: [col('Column Drift Ratio [%]', '%', 20), col('Lateral Force [kN]', 'kN', 400)],
+      required: false
+    }
+  ],
   ebf: [
     {
       key: 'processed_data',

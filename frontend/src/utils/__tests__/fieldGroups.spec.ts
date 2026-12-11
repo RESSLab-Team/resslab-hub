@@ -107,6 +107,25 @@ describe('fieldGroups: group sizes', () => {
     })
   })
 
+  it('splits the 135 columns of column bases into fourteen groups', () => {
+    expect(tally('column-bases')).toEqual({
+      experimental_program_details: 10,
+      loading_details: 3,
+      column_section_properties: 17,
+      column_material_properties: 7,
+      base_plate_geometric_properties: 5,
+      base_plate_material_properties: 8,
+      anchor_rod_geometric_properties: 10,
+      anchor_rod_material_properties: 8,
+      concrete_footing_geometric_properties: 6,
+      concrete_footing_material_properties: 6,
+      grout_layer_properties: 5,
+      nut_and_washer_properties: 13,
+      weld_details: 25,
+      measured_response: 12
+    })
+  })
+
   it('splits the 71 columns of braces into ten groups', () => {
     expect(tally('braces')).toEqual({
       experimental_program_details: 8,
