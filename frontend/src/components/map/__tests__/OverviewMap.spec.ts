@@ -241,7 +241,7 @@ describe('OverviewMap', () => {
     expect(id).toBe(SITES_SOURCE)
     expect(spec.cluster).toBe(true)
     expect(Object.keys(spec.clusterProperties as object).sort()).toEqual(
-      Array.from({ length: 9 }, (_, i) => `t${i}`).sort()
+      Array.from({ length: 10 }, (_, i) => `t${i}`).sort()
     )
     expect((spec.data as { features: unknown[] }).features).toHaveLength(3)
   })

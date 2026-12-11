@@ -56,7 +56,9 @@ describe('mapSites.siteFeatures', () => {
     expect(features).toHaveLength(2)
     expect(features[0].geometry.coordinates).toEqual([6.568, 46.518])
     expect(features[0].properties).toMatchObject({ sid: '46.52,6.57', n: 12, t0: 2, t1: 0, t3: 10 })
-    expect(Object.keys(features[0].properties).filter((key) => key.startsWith('t'))).toHaveLength(9)
+    expect(Object.keys(features[0].properties).filter((key) => key.startsWith('t'))).toHaveLength(
+      10
+    )
   })
 
   it('zeroes hidden categories, recomputes n and drops empty sites', () => {

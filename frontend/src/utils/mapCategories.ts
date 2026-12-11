@@ -16,8 +16,11 @@ export interface MapCategoryEntry {
   color: string
 }
 
-// The 8 palette slots (#388), then a grey for the 9th (as in the design). The map
+// The 8 palette slots (#388), then a grey for the 9th (as in the design) and a
+// Carbon green for the 10th (column bases, #232). The map
 // has its own fixed order here, unrelated to the dashboards' categoryColors.
+const EXTRA_COLORS = ['#A6A6A6', '#198038']
+
 export const MAP_CATEGORIES: MapCategoryEntry[] = [
   {
     id: MapCategory.Braces,
@@ -72,8 +75,17 @@ export const MAP_CATEGORIES: MapCategoryEntry[] = [
     labelKey: 'map.category_ebf_links',
     altKey: 'map.alt_ebf_link',
     to: '/ebf-links/database'
+  },
+  {
+    id: MapCategory.ColumnBases,
+    labelKey: 'map.category_column_bases',
+    altKey: 'map.alt_column_base',
+    to: '/column-bases/database'
   }
-].map((entry, i) => ({ ...entry, color: colorPalette[i] ?? '#A6A6A6' }))
+].map((entry, i) => ({
+  ...entry,
+  color: colorPalette[i] ?? EXTRA_COLORS[i - colorPalette.length]
+}))
 
 const BY_ID = new Map(MAP_CATEGORIES.map((entry, i) => [entry.id, { entry, index: i }]))
 
