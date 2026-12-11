@@ -7,14 +7,23 @@ import { beforeEach, describe, expect, it } from 'vitest'
 // vue-echarts is stubbed: the test is about the option handed to it, not
 // about what ECharts draws. `useUnits` is left real (it needs a Pinia), its
 // inputs are empty.
-function legendOf(option: EChartsOption) {
+function chartOption(option: EChartsOption) {
   const wrapper = mount(UnitChart, {
     props: { option },
     global: { stubs: { echarts: true, VResponsive: { template: '<div><slot /></div>' } } }
   })
   // vue-echarts registers itself under the name `echarts`.
   const chart = wrapper.findComponent({ name: 'echarts' })
-  return (chart.props('option') as EChartsOption).legend as LegendComponentOption
+  return chart.props('option') as EChartsOption
+}
+
+function legendOf(option: EChartsOption) {
+  return chartOption(option).legend as LegendComponentOption
+}
+
+type Formatter = (value: number) => string
+function xLabel(option: EChartsOption): Formatter {
+  return (chartOption(option).xAxis as { axisLabel: { formatter: Formatter } }).axisLabel.formatter
 }
 
 describe('UnitChart legend', () => {
@@ -34,5 +43,25 @@ describe('UnitChart legend', () => {
     expect(data.map((entry) => entry.name)).toEqual(['measured', 'model'])
     expect(data[0].icon).toBeUndefined()
     expect(data[1].icon).toMatch(/^path:\/\//)
+  })
+})
+
+describe('UnitChart axis labels', () => {
+  beforeEach(() => setActivePinia(createPinia()))
+
+  const withX = (xs: number[]): EChartsOption => ({
+    xAxis: { name: 'x' },
+    yAxis: { name: 'y' },
+    series: [{ type: 'line', data: xs.map((x) => [x, 1]) }]
+  })
+
+  it('keeps 2 digits on a normal axis', () => {
+    expect(xLabel(withX([0, 12.5]))(3.14159)).toBe('3.14')
+  })
+
+  it('gives a small axis enough digits to tell the ticks apart', () => {
+    const format = xLabel(withX([0, 0.0042]))
+    expect(format(0.0005)).toBe('0.0005')
+    expect(format(0.001)).toBe('0.001')
   })
 })

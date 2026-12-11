@@ -66,10 +66,19 @@ function absMax(series: SeriesOption[] | undefined, index: 0 | 1, ratio: number)
   return max
 }
 
-function axisLabelFormatter(compact: boolean) {
+// A small axis needs more digits: a base rotation that stays under 0.005 rad
+// would show "0" on every tick with 2 digits. Keep 2 significant digits past
+// the first one that is not zero.
+function axisDigits(max: number): number {
+  if (!(max > 0) || max >= 1) return axisLabelMaxDigits
+  return Math.max(axisLabelMaxDigits, Math.ceil(-Math.log10(max)) + 2)
+}
+
+function axisLabelFormatter(compact: boolean, max: number) {
+  const digits = axisDigits(max)
   return compact
     ? (value: number) => compactNumber.format(value)
-    : (value: number) => `${round(value, axisLabelMaxDigits)}`
+    : (value: number) => `${round(value, digits)}`
 }
 
 // The legend swatch is a flat 18x2 rectangle, so a dashed series (a model
@@ -105,8 +114,10 @@ const actualOption = computed<EChartsOption>(() => {
   const xAXisOption: XAXisOption = props.option.xAxis as XAXisOption
   const yAXisOption: YAXisOption = props.option.yAxis as YAXisOption
   const allSeries = props.option.series as SeriesOption[] | undefined
-  const compactX = absMax(allSeries, 0, xRatio.value) >= compactFrom
-  const compactY = absMax(allSeries, 1, yRatio.value) >= compactFrom
+  const maxX = absMax(allSeries, 0, xRatio.value)
+  const maxY = absMax(allSeries, 1, yRatio.value)
+  const compactX = maxX >= compactFrom
+  const compactY = maxY >= compactFrom
   const defaultOption: EChartsOption = {
     grid: {
       // The rotated y-axis name sits at `left - nameGap` from the container
@@ -137,7 +148,7 @@ const actualOption = computed<EChartsOption>(() => {
       nameGap: 26,
       max: xAXisOption?.max,
       axisLabel: {
-        formatter: axisLabelFormatter(compactX),
+        formatter: axisLabelFormatter(compactX, maxX),
         hideOverlap: true
       }
     },
@@ -147,7 +158,7 @@ const actualOption = computed<EChartsOption>(() => {
       nameGap: 44,
       max: yAXisOption?.max,
       axisLabel: {
-        formatter: axisLabelFormatter(compactY),
+        formatter: axisLabelFormatter(compactY, maxY),
         hideOverlap: true
       }
     },
