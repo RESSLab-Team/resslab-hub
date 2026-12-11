@@ -28,6 +28,7 @@ from resslab_hub.routers import (
     analytics,
     auth,
     braces,
+    column_base,
     columns,
     connections,
     contributions,
@@ -206,6 +207,7 @@ app.include_router(materials.router)
 app.include_router(residual_stress.router)
 app.include_router(hss_columns.router)
 app.include_router(eccentric_braced_frame.router)
+app.include_router(column_base.router)
 app.include_router(tensile_coupon.router)
 app.include_router(ductile_fracture.router)
 app.include_router(map_router.router)

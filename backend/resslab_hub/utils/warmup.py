@@ -43,6 +43,7 @@ _SOURCE_FIELDS = {
     "residual-stress": "experimental_program",
     "hss-column": "reference",
     "eccentric-braced-frame": "investigator",
+    "column-bases": "experimental_program",
 }
 
 

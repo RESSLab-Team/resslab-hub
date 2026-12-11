@@ -11,6 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from resslab_hub.models.database.brace import Brace
 from resslab_hub.models.database.column import ColumnEntity
+from resslab_hub.models.database.column_base import ColumnBase
 from resslab_hub.models.database.connection import Connection
 from resslab_hub.models.database.ductile_fracture import DuctileFracture
 from resslab_hub.models.database.eccentric_braced_frame import EccentricBracedFrame
@@ -114,6 +115,14 @@ _SOURCES = [
         EccentricBracedFrame.year,
         EccentricBracedFrame.url,
         EccentricBracedFrame.l_confi,
+    ),
+    _Source(
+        MapCategory.column_bases,
+        ColumnBase,
+        ColumnBase.experimental_program,
+        ColumnBase.date,
+        ColumnBase.link,
+        ColumnBase.connection_type,
     ),
 ]
 

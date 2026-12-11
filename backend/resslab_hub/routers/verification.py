@@ -34,6 +34,7 @@ from resslab_hub.data.uploader import Type
 from resslab_hub.models.database.auth import User
 from resslab_hub.models.database.brace import Brace
 from resslab_hub.models.database.column import ColumnEntity
+from resslab_hub.models.database.column_base import ColumnBase
 from resslab_hub.models.database.connection import Connection
 from resslab_hub.models.database.ductile_fracture import DuctileFracture
 from resslab_hub.models.database.eccentric_braced_frame import EccentricBracedFrame
@@ -82,6 +83,7 @@ VERIFIABLE: Dict[Type, Any] = {
     Type.ALL_RESIDUAL_STRESS: ResidualStress,
     Type.ALL_HSS_COLUMN: HSSColumn,
     Type.ALL_ECCENTRIC_BRACED_FRAME: EccentricBracedFrame,
+    Type.ALL_COLUMN_BASE: ColumnBase,
 }
 
 

@@ -20,6 +20,7 @@ from resslab_hub.data.curation_status import STATUS_COLUMN
 from resslab_hub.data.not_reported import NOT_REPORTED_COLUMN
 from resslab_hub.models.database.brace import Brace
 from resslab_hub.models.database.column import ColumnEntity
+from resslab_hub.models.database.column_base import ColumnBase
 from resslab_hub.models.database.connection import Connection
 from resslab_hub.models.database.ductile_fracture import DuctileFracture
 from resslab_hub.models.database.eccentric_braced_frame import EccentricBracedFrame
@@ -40,6 +41,7 @@ DATABASE_MODELS = {
     "tensile": TensileCoupon,
     "ductile-fracture": DuctileFracture,
     "residuals": ResidualStress,
+    "column-bases": ColumnBase,
 }
 
 
