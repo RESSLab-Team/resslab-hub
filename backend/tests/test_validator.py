@@ -1021,3 +1021,24 @@ def test_validate_all_keeps_the_root_log_level(tmp_path):
         assert root.level == logging.WARNING
     finally:
         root.setLevel(before)
+
+
+def test_validate_all_refuses_an_id_twice_by_default(tmp_path, monkeypatch):
+    """The data CI calls /validate without check_duplicates: an id twice in the
+    main CSV must still fail (resslab-hub-data#101 left 19 brace ids twice)."""
+    from resslab_hub.data.validator import validate_all
+
+    monkeypatch.setattr(TableValidator, "_range_stats", lambda self: {})
+    primary = tmp_path / "braces" / "steel_braces.csv"
+    primary.parent.mkdir()
+    write_main_csv(primary, Brace, [{"id": "B1"}, {"id": "B2"}, {"id": "B1"}])
+
+    results = validate_all(Type.ALL_BRACE, [str(tmp_path)], cpu=1)
+
+    errors = [
+        error
+        for result in results
+        for error in result.errors
+        if "more than once" in error.message
+    ]
+    assert [(error.row, error.value) for error in errors] == [(3, "B1")]

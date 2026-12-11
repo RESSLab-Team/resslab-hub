@@ -261,7 +261,8 @@ async def validate_data(
     type: Type = Query(...),
     # Opt-in: the contribution editor flags ids that already exist in the
     # database as errors. The data-repo CI validates the full repo CSVs, whose
-    # ids are all ingested already, so it must keep the default.
+    # ids are all ingested already, so it must keep the default. An id twice
+    # in the same file is an error either way.
     check_duplicates: bool = Query(False),
     _: None = Depends(enforce_request_size),
 ):
