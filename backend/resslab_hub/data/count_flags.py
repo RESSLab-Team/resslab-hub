@@ -18,6 +18,11 @@ from resslab_hub.models.database.column import (
     ColumnMomentStrong,
     ColumnMomentWeak,
 )
+from resslab_hub.models.database.column_base import (
+    ColumnBase,
+    ColumnBaseForceDrift,
+    ColumnBaseMomentRotation,
+)
 from resslab_hub.models.database.connection import (
     Connection,
     ConnectionBeam,
@@ -89,6 +94,10 @@ COUNT_FLAGS = {
         "epeq_simulation_count": DuctileFractureEpeqSimulation.ductile_fracture_id,
         "lode_simulation_count": DuctileFractureLodeSimulation.ductile_fracture_id,
         "triax_simulation_count": DuctileFractureTriaxSimulation.ductile_fracture_id,
+    },
+    ColumnBase: {
+        "moment_rotation_count": ColumnBaseMomentRotation.column_base_id,
+        "force_drift_count": ColumnBaseForceDrift.column_base_id,
     },
 }
 
