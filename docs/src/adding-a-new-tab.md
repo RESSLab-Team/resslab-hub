@@ -625,6 +625,19 @@ Then walk the whole pipeline once with the sample batch: [contributing-data.md](
 
 ---
 
+## What column bases taught (#232)
+
+The 10th tab. Check these when you add the next one.
+
+1. **The lab's files are not in our format.** The column base data came with a BOM, CRLF line endings, empty lines, a 9th dictionary column (`notes`) and the lab's own groups. Convert them with a script that only changes the format, then list each problem as a question for the lab in the data pull request.
+2. **Values in two unit systems.** Every quantity came in SI and in US units. The Hub keeps SI only. Ask the lab before you drop a column.
+3. **The map has 8 palette colours and one grey.** From the 10th category on, add a colour to `EXTRA_COLORS` in `utils/mapCategories.ts`. Three specs count the categories (`mapSites.spec.ts`, `mapStyle.spec.ts`, `OverviewMap.spec.ts`).
+4. **`openapi.json` passed 500 kB.** It is in the allowlist of `scripts/check-large-files.sh` now, next to `api.ts`.
+5. **The KPI snapshot.** `scripts/update-kpi-snapshot.mjs` reads prod, which does not know the new tab before the release. Add its counts to `assets/kpi-snapshot.json` by hand.
+6. **The docs nav waits for the data.** The "Databases" pages are built from `main` of the data repo. Add the line in the `nav` of `zensical.toml` only after the data pull request is merged, or `make docs` fails on a missing page.
+
+---
+
 ## Critical files to have open while doing this work
 
 Backend:
