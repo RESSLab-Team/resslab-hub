@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "resslab_hub",
-    "version": "0.2.1"
+    "version": "2.7.2"
   },
   "paths": {
     "/": {
@@ -6451,6 +6451,613 @@
         }
       }
     },
+    "/column-bases": {
+      "get": {
+        "tags": [
+          "column-bases"
+        ],
+        "summary": "Get Column Bases",
+        "description": "Get paginated column base connections",
+        "operationId": "get_column_bases",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Query"
+            }
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": [],
+              "title": "Sort By"
+            }
+          },
+          {
+            "name": "sort_desc",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "boolean"
+              },
+              "default": [],
+              "title": "Sort Desc"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Page number",
+              "default": 1,
+              "title": "Page"
+            },
+            "description": "Page number"
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000,
+              "minimum": 1,
+              "description": "Page size",
+              "default": 10,
+              "title": "Size"
+            },
+            "description": "Page size"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExtendedPage_ColumnBaseModel_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/column-bases/fields": {
+      "get": {
+        "tags": [
+          "column-bases"
+        ],
+        "summary": "Get Column Bases Fields",
+        "description": "Get filtered fields",
+        "operationId": "get_column_bases_fields",
+        "parameters": [
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ColumnBaseField"
+              },
+              "default": [],
+              "title": "Fields"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "title": "Response Get Column Bases Fields"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/column-bases/counts": {
+      "get": {
+        "tags": [
+          "column-bases"
+        ],
+        "summary": "Get Column Bases Counts",
+        "description": "Get occurences count of field values",
+        "operationId": "get_column_bases_counts",
+        "parameters": [
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ColumnBaseField"
+              },
+              "default": [],
+              "title": "Fields"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Query"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CountModel"
+                  },
+                  "title": "Response Get Column Bases Counts"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/column-bases/range": {
+      "get": {
+        "tags": [
+          "column-bases"
+        ],
+        "summary": "Get Column Bases Range",
+        "description": "Get range of field",
+        "operationId": "get_column_bases_range",
+        "parameters": [
+          {
+            "name": "field",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ColumnBaseNumberField"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RangeModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/column-bases/matrix": {
+      "get": {
+        "tags": [
+          "column-bases"
+        ],
+        "summary": "Get Column Bases Matrix",
+        "operationId": "get_column_bases_matrix",
+        "parameters": [
+          {
+            "name": "fields",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ColumnBaseField"
+              },
+              "title": "Fields"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Query"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatrixModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/column-bases/csv": {
+      "get": {
+        "tags": [
+          "column-bases"
+        ],
+        "summary": "Get Column Bases Csv",
+        "description": "Get master csv",
+        "operationId": "get_column_bases_csv",
+        "parameters": [
+          {
+            "name": "ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": [],
+              "title": "Ids"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/column-bases/distinct": {
+      "get": {
+        "tags": [
+          "column-bases"
+        ],
+        "summary": "Get Column Bases Distinct",
+        "description": "Get distinct count",
+        "operationId": "get_column_bases_distinct",
+        "parameters": [
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ColumnBaseField"
+              },
+              "default": [],
+              "title": "Fields"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "integer",
+                  "title": "Response Get Column Bases Distinct"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/column-bases/{column_base_id}/moment-rotation": {
+      "get": {
+        "tags": [
+          "column-bases"
+        ],
+        "summary": "Get Column Bases Moment Rotation",
+        "description": "Get the base moment versus base rotation series of a test",
+        "operationId": "get_column_bases_moment_rotation",
+        "parameters": [
+          {
+            "name": "column_base_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Column Base Id"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 1024,
+              "title": "Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "title": "Response Get Column Bases Moment Rotation"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/column-bases/{column_base_id}/moment-rotation/csv": {
+      "get": {
+        "tags": [
+          "column-bases"
+        ],
+        "summary": "Get Column Bases Moment Rotation Csv",
+        "description": "Get the base moment versus base rotation csv of a test",
+        "operationId": "get_column_bases_moment_rotation_csv",
+        "parameters": [
+          {
+            "name": "column_base_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Column Base Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/column-bases/{column_base_id}/force-drift": {
+      "get": {
+        "tags": [
+          "column-bases"
+        ],
+        "summary": "Get Column Bases Force Drift",
+        "description": "Get the lateral force versus column drift ratio series of a test",
+        "operationId": "get_column_bases_force_drift",
+        "parameters": [
+          {
+            "name": "column_base_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Column Base Id"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 1024,
+              "title": "Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "title": "Response Get Column Bases Force Drift"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/column-bases/{column_base_id}/force-drift/csv": {
+      "get": {
+        "tags": [
+          "column-bases"
+        ],
+        "summary": "Get Column Bases Force Drift Csv",
+        "description": "Get the lateral force versus column drift ratio csv of a test",
+        "operationId": "get_column_bases_force_drift_csv",
+        "parameters": [
+          {
+            "name": "column_base_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Column Base Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/tensile-coupon": {
       "get": {
         "tags": [
@@ -8414,7 +9021,8 @@
           "cyclic",
           "tensile",
           "ductile-fracture",
-          "residuals"
+          "residuals",
+          "column-bases"
         ],
         "title": "AgentDatabase"
       },
@@ -9420,6 +10028,1797 @@
           "displacement_count"
         ],
         "title": "BraceNumberField"
+      },
+      "ColumnBaseField": {
+        "type": "string",
+        "enum": [
+          "id",
+          "experimental_program",
+          "date",
+          "specimen_designation",
+          "region",
+          "connection_type",
+          "p_kn",
+          "lateral_loading_direction",
+          "lateral_loading_protocol",
+          "column_section",
+          "column_shape",
+          "l_col_mm",
+          "d_col_mm",
+          "t_w_col_mm",
+          "b_col_mm",
+          "t_f_col_mm",
+          "a_col_mm2",
+          "i_x_col_mm4",
+          "i_y_col_mm4",
+          "r_x_col_mm",
+          "r_y_col_mm",
+          "s_x_col_mm3",
+          "s_y_col_mm3",
+          "z_x_col_mm3",
+          "z_y_col_mm3",
+          "measured_geo_col",
+          "steel_grade_col",
+          "f_y_n_col_mpa",
+          "f_u_n_col_mpa",
+          "f_y_m_col_mpa",
+          "f_u_m_col_mpa",
+          "e_m_col_mpa",
+          "notes_col_mat",
+          "t_p_bp_mm",
+          "n_bp_mm",
+          "b_bp_mm",
+          "g_n_bp_mm",
+          "g_b_bp_mm",
+          "steel_grade_bp",
+          "f_y_n_bp_mpa",
+          "f_u_n_bp_mpa",
+          "f_y_m_bp_mpa",
+          "f_u_m_bp_mpa",
+          "e_m_bp_mpa",
+          "notes_bp_mat",
+          "additional_notes_bp",
+          "total_num_ar",
+          "num_outer_row_ar",
+          "ar_pattern",
+          "d_ar_mm",
+          "a_s_ar_mm2",
+          "embedment_type",
+          "l_ar_full_mm",
+          "l_ar_mm",
+          "l_b_ar_mm",
+          "notes_ar_geo",
+          "steel_grade_ar",
+          "f_y_n_ar_mpa",
+          "f_u_n_ar_mpa",
+          "f_y_m_ar_mpa",
+          "f_u_m_ar_mpa",
+          "e_m_ar_mpa",
+          "notes_ar_mat",
+          "additional_notes_ar",
+          "footing_material",
+          "l_cf_mm",
+          "w_cf_mm",
+          "d_cf_mm",
+          "a_2_aci_mm2",
+          "a_2_ec_mm2",
+          "notes_cf_geo",
+          "f_c_n_cf_mpa",
+          "f_c_m_cf_mpa",
+          "e_m_cf_mpa",
+          "notes_cf_mat",
+          "steel_reinforcement_detail",
+          "t_grout_mm",
+          "notes_grout_geo",
+          "f_c_n_grout_mpa",
+          "f_c_m_grout_mpa",
+          "notes_grout_mat",
+          "h_nut_mm",
+          "notes_nut_geo",
+          "steel_grade_nut",
+          "d_w_up_mm",
+          "h_w_up_mm",
+          "notes_washer_up",
+          "d_w_low_mm",
+          "h_w_low_mm",
+          "notes_washer_low",
+          "d_w_bot_mm",
+          "w_w_bot_mm",
+          "h_w_bot_mm",
+          "notes_washer_bot",
+          "weld_type_wf_fla",
+          "weld_material_electrode_wf_fla",
+          "alpha_fla_ext_deg",
+          "alpha_fla_int_deg",
+          "f_fla_mm",
+          "s_fla_ext_mm",
+          "s_fla_int_mm",
+          "z_fla_ext_mm",
+          "z_fla_int_mm",
+          "notes_weld_wf_fla",
+          "weld_type_wf_web",
+          "weld_material_electrode_wf_web",
+          "alpha_web_1_deg",
+          "alpha_web_2_deg",
+          "f_web_mm",
+          "s_web_1_mm",
+          "s_web_2_mm",
+          "z_web_1_mm",
+          "z_web_2_mm",
+          "weld_type_hss",
+          "weld_material_electrode_hss",
+          "alpha_hss_ext_deg",
+          "f_hss_mm",
+          "s_hss_ext_mm",
+          "z_hss_ext_mm",
+          "initial_lateral_loading_direction",
+          "m_ori",
+          "theta_ori_base",
+          "beta_m",
+          "m_y_m",
+          "theta_y_base",
+          "m_c_m",
+          "theta_c_base",
+          "m_f",
+          "theta_f_base",
+          "theta_base_max",
+          "notes_extracted_parameters",
+          "latitude",
+          "longitude",
+          "reference",
+          "link",
+          "data_curation_status",
+          "not_reported",
+          "moment_rotation_count",
+          "force_drift_count"
+        ],
+        "title": "ColumnBaseField"
+      },
+      "ColumnBaseModel": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "experimental_program": {
+            "type": "string",
+            "title": "Experimental Program"
+          },
+          "date": {
+            "type": "integer",
+            "title": "Date"
+          },
+          "specimen_designation": {
+            "type": "string",
+            "title": "Specimen Designation"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region"
+          },
+          "connection_type": {
+            "type": "string",
+            "title": "Connection Type"
+          },
+          "p_kn": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P Kn"
+          },
+          "lateral_loading_direction": {
+            "type": "string",
+            "title": "Lateral Loading Direction"
+          },
+          "lateral_loading_protocol": {
+            "type": "string",
+            "title": "Lateral Loading Protocol"
+          },
+          "column_section": {
+            "type": "string",
+            "title": "Column Section"
+          },
+          "column_shape": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Column Shape"
+          },
+          "l_col_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "L Col Mm"
+          },
+          "d_col_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "D Col Mm"
+          },
+          "t_w_col_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "T W Col Mm"
+          },
+          "b_col_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "B Col Mm"
+          },
+          "t_f_col_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "T F Col Mm"
+          },
+          "a_col_mm2": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "A Col Mm2"
+          },
+          "i_x_col_mm4": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "I X Col Mm4"
+          },
+          "i_y_col_mm4": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "I Y Col Mm4"
+          },
+          "r_x_col_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "R X Col Mm"
+          },
+          "r_y_col_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "R Y Col Mm"
+          },
+          "s_x_col_mm3": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "S X Col Mm3"
+          },
+          "s_y_col_mm3": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "S Y Col Mm3"
+          },
+          "z_x_col_mm3": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Z X Col Mm3"
+          },
+          "z_y_col_mm3": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Z Y Col Mm3"
+          },
+          "measured_geo_col": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Measured Geo Col"
+          },
+          "steel_grade_col": {
+            "type": "string",
+            "title": "Steel Grade Col"
+          },
+          "f_y_n_col_mpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "F Y N Col Mpa"
+          },
+          "f_u_n_col_mpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "F U N Col Mpa"
+          },
+          "f_y_m_col_mpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "F Y M Col Mpa"
+          },
+          "f_u_m_col_mpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "F U M Col Mpa"
+          },
+          "e_m_col_mpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "E M Col Mpa"
+          },
+          "notes_col_mat": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes Col Mat"
+          },
+          "t_p_bp_mm": {
+            "type": "number",
+            "title": "T P Bp Mm"
+          },
+          "n_bp_mm": {
+            "type": "number",
+            "title": "N Bp Mm"
+          },
+          "b_bp_mm": {
+            "type": "number",
+            "title": "B Bp Mm"
+          },
+          "g_n_bp_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "G N Bp Mm"
+          },
+          "g_b_bp_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "G B Bp Mm"
+          },
+          "steel_grade_bp": {
+            "type": "string",
+            "title": "Steel Grade Bp"
+          },
+          "f_y_n_bp_mpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "F Y N Bp Mpa"
+          },
+          "f_u_n_bp_mpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "F U N Bp Mpa"
+          },
+          "f_y_m_bp_mpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "F Y M Bp Mpa"
+          },
+          "f_u_m_bp_mpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "F U M Bp Mpa"
+          },
+          "e_m_bp_mpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "E M Bp Mpa"
+          },
+          "notes_bp_mat": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes Bp Mat"
+          },
+          "additional_notes_bp": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Additional Notes Bp"
+          },
+          "total_num_ar": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Num Ar"
+          },
+          "num_outer_row_ar": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Num Outer Row Ar"
+          },
+          "ar_pattern": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ar Pattern"
+          },
+          "d_ar_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "D Ar Mm"
+          },
+          "a_s_ar_mm2": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "A S Ar Mm2"
+          },
+          "embedment_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Embedment Type"
+          },
+          "l_ar_full_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "L Ar Full Mm"
+          },
+          "l_ar_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "L Ar Mm"
+          },
+          "l_b_ar_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "L B Ar Mm"
+          },
+          "notes_ar_geo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes Ar Geo"
+          },
+          "steel_grade_ar": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Steel Grade Ar"
+          },
+          "f_y_n_ar_mpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "F Y N Ar Mpa"
+          },
+          "f_u_n_ar_mpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "F U N Ar Mpa"
+          },
+          "f_y_m_ar_mpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "F Y M Ar Mpa"
+          },
+          "f_u_m_ar_mpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "F U M Ar Mpa"
+          },
+          "e_m_ar_mpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "E M Ar Mpa"
+          },
+          "notes_ar_mat": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes Ar Mat"
+          },
+          "additional_notes_ar": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Additional Notes Ar"
+          },
+          "footing_material": {
+            "type": "string",
+            "title": "Footing Material"
+          },
+          "l_cf_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "L Cf Mm"
+          },
+          "w_cf_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "W Cf Mm"
+          },
+          "d_cf_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "D Cf Mm"
+          },
+          "a_2_aci_mm2": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "A 2 Aci Mm2"
+          },
+          "a_2_ec_mm2": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "A 2 Ec Mm2"
+          },
+          "notes_cf_geo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes Cf Geo"
+          },
+          "f_c_n_cf_mpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "F C N Cf Mpa"
+          },
+          "f_c_m_cf_mpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "F C M Cf Mpa"
+          },
+          "e_m_cf_mpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "E M Cf Mpa"
+          },
+          "notes_cf_mat": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes Cf Mat"
+          },
+          "steel_reinforcement_detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Steel Reinforcement Detail"
+          },
+          "t_grout_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "T Grout Mm"
+          },
+          "notes_grout_geo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes Grout Geo"
+          },
+          "f_c_n_grout_mpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "F C N Grout Mpa"
+          },
+          "f_c_m_grout_mpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "F C M Grout Mpa"
+          },
+          "notes_grout_mat": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes Grout Mat"
+          },
+          "h_nut_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "H Nut Mm"
+          },
+          "notes_nut_geo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes Nut Geo"
+          },
+          "steel_grade_nut": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Steel Grade Nut"
+          },
+          "d_w_up_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "D W Up Mm"
+          },
+          "h_w_up_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "H W Up Mm"
+          },
+          "notes_washer_up": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes Washer Up"
+          },
+          "d_w_low_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "D W Low Mm"
+          },
+          "h_w_low_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "H W Low Mm"
+          },
+          "notes_washer_low": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes Washer Low"
+          },
+          "d_w_bot_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "D W Bot Mm"
+          },
+          "w_w_bot_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "W W Bot Mm"
+          },
+          "h_w_bot_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "H W Bot Mm"
+          },
+          "notes_washer_bot": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes Washer Bot"
+          },
+          "weld_type_wf_fla": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weld Type Wf Fla"
+          },
+          "weld_material_electrode_wf_fla": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weld Material Electrode Wf Fla"
+          },
+          "alpha_fla_ext_deg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alpha Fla Ext Deg"
+          },
+          "alpha_fla_int_deg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alpha Fla Int Deg"
+          },
+          "f_fla_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "F Fla Mm"
+          },
+          "s_fla_ext_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "S Fla Ext Mm"
+          },
+          "s_fla_int_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "S Fla Int Mm"
+          },
+          "z_fla_ext_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Z Fla Ext Mm"
+          },
+          "z_fla_int_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Z Fla Int Mm"
+          },
+          "notes_weld_wf_fla": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes Weld Wf Fla"
+          },
+          "weld_type_wf_web": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weld Type Wf Web"
+          },
+          "weld_material_electrode_wf_web": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weld Material Electrode Wf Web"
+          },
+          "alpha_web_1_deg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alpha Web 1 Deg"
+          },
+          "alpha_web_2_deg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alpha Web 2 Deg"
+          },
+          "f_web_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "F Web Mm"
+          },
+          "s_web_1_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "S Web 1 Mm"
+          },
+          "s_web_2_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "S Web 2 Mm"
+          },
+          "z_web_1_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Z Web 1 Mm"
+          },
+          "z_web_2_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Z Web 2 Mm"
+          },
+          "weld_type_hss": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weld Type Hss"
+          },
+          "weld_material_electrode_hss": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Weld Material Electrode Hss"
+          },
+          "alpha_hss_ext_deg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alpha Hss Ext Deg"
+          },
+          "f_hss_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "F Hss Mm"
+          },
+          "s_hss_ext_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "S Hss Ext Mm"
+          },
+          "z_hss_ext_mm": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Z Hss Ext Mm"
+          },
+          "initial_lateral_loading_direction": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Initial Lateral Loading Direction"
+          },
+          "m_ori": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "M Ori"
+          },
+          "theta_ori_base": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Theta Ori Base"
+          },
+          "beta_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Beta M"
+          },
+          "m_y_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "M Y M"
+          },
+          "theta_y_base": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Theta Y Base"
+          },
+          "m_c_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "M C M"
+          },
+          "theta_c_base": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Theta C Base"
+          },
+          "m_f": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "M F"
+          },
+          "theta_f_base": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Theta F Base"
+          },
+          "theta_base_max": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Theta Base Max"
+          },
+          "notes_extracted_parameters": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes Extracted Parameters"
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          },
+          "reference": {
+            "type": "string",
+            "title": "Reference"
+          },
+          "link": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Link"
+          },
+          "data_curation_status": {
+            "type": "string",
+            "title": "Data Curation Status"
+          },
+          "not_reported": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Not Reported"
+          },
+          "moment_rotation_count": {
+            "type": "integer",
+            "title": "Moment Rotation Count"
+          },
+          "force_drift_count": {
+            "type": "integer",
+            "title": "Force Drift Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "experimental_program",
+          "date",
+          "specimen_designation",
+          "region",
+          "connection_type",
+          "p_kn",
+          "lateral_loading_direction",
+          "lateral_loading_protocol",
+          "column_section",
+          "column_shape",
+          "l_col_mm",
+          "d_col_mm",
+          "t_w_col_mm",
+          "b_col_mm",
+          "t_f_col_mm",
+          "a_col_mm2",
+          "i_x_col_mm4",
+          "i_y_col_mm4",
+          "r_x_col_mm",
+          "r_y_col_mm",
+          "s_x_col_mm3",
+          "s_y_col_mm3",
+          "z_x_col_mm3",
+          "z_y_col_mm3",
+          "measured_geo_col",
+          "steel_grade_col",
+          "f_y_n_col_mpa",
+          "f_u_n_col_mpa",
+          "f_y_m_col_mpa",
+          "f_u_m_col_mpa",
+          "e_m_col_mpa",
+          "notes_col_mat",
+          "t_p_bp_mm",
+          "n_bp_mm",
+          "b_bp_mm",
+          "g_n_bp_mm",
+          "g_b_bp_mm",
+          "steel_grade_bp",
+          "f_y_n_bp_mpa",
+          "f_u_n_bp_mpa",
+          "f_y_m_bp_mpa",
+          "f_u_m_bp_mpa",
+          "e_m_bp_mpa",
+          "notes_bp_mat",
+          "additional_notes_bp",
+          "total_num_ar",
+          "num_outer_row_ar",
+          "ar_pattern",
+          "d_ar_mm",
+          "a_s_ar_mm2",
+          "embedment_type",
+          "l_ar_full_mm",
+          "l_ar_mm",
+          "l_b_ar_mm",
+          "notes_ar_geo",
+          "steel_grade_ar",
+          "f_y_n_ar_mpa",
+          "f_u_n_ar_mpa",
+          "f_y_m_ar_mpa",
+          "f_u_m_ar_mpa",
+          "e_m_ar_mpa",
+          "notes_ar_mat",
+          "additional_notes_ar",
+          "footing_material",
+          "l_cf_mm",
+          "w_cf_mm",
+          "d_cf_mm",
+          "a_2_aci_mm2",
+          "a_2_ec_mm2",
+          "notes_cf_geo",
+          "f_c_n_cf_mpa",
+          "f_c_m_cf_mpa",
+          "e_m_cf_mpa",
+          "notes_cf_mat",
+          "steel_reinforcement_detail",
+          "t_grout_mm",
+          "notes_grout_geo",
+          "f_c_n_grout_mpa",
+          "f_c_m_grout_mpa",
+          "notes_grout_mat",
+          "h_nut_mm",
+          "notes_nut_geo",
+          "steel_grade_nut",
+          "d_w_up_mm",
+          "h_w_up_mm",
+          "notes_washer_up",
+          "d_w_low_mm",
+          "h_w_low_mm",
+          "notes_washer_low",
+          "d_w_bot_mm",
+          "w_w_bot_mm",
+          "h_w_bot_mm",
+          "notes_washer_bot",
+          "weld_type_wf_fla",
+          "weld_material_electrode_wf_fla",
+          "alpha_fla_ext_deg",
+          "alpha_fla_int_deg",
+          "f_fla_mm",
+          "s_fla_ext_mm",
+          "s_fla_int_mm",
+          "z_fla_ext_mm",
+          "z_fla_int_mm",
+          "notes_weld_wf_fla",
+          "weld_type_wf_web",
+          "weld_material_electrode_wf_web",
+          "alpha_web_1_deg",
+          "alpha_web_2_deg",
+          "f_web_mm",
+          "s_web_1_mm",
+          "s_web_2_mm",
+          "z_web_1_mm",
+          "z_web_2_mm",
+          "weld_type_hss",
+          "weld_material_electrode_hss",
+          "alpha_hss_ext_deg",
+          "f_hss_mm",
+          "s_hss_ext_mm",
+          "z_hss_ext_mm",
+          "initial_lateral_loading_direction",
+          "m_ori",
+          "theta_ori_base",
+          "beta_m",
+          "m_y_m",
+          "theta_y_base",
+          "m_c_m",
+          "theta_c_base",
+          "m_f",
+          "theta_f_base",
+          "theta_base_max",
+          "notes_extracted_parameters",
+          "latitude",
+          "longitude",
+          "reference",
+          "link",
+          "data_curation_status",
+          "not_reported",
+          "moment_rotation_count",
+          "force_drift_count"
+        ],
+        "title": "ColumnBaseModel"
+      },
+      "ColumnBaseNumberField": {
+        "type": "string",
+        "enum": [
+          "date",
+          "p_kn",
+          "l_col_mm",
+          "d_col_mm",
+          "t_w_col_mm",
+          "b_col_mm",
+          "t_f_col_mm",
+          "a_col_mm2",
+          "i_x_col_mm4",
+          "i_y_col_mm4",
+          "r_x_col_mm",
+          "r_y_col_mm",
+          "s_x_col_mm3",
+          "s_y_col_mm3",
+          "z_x_col_mm3",
+          "z_y_col_mm3",
+          "f_y_n_col_mpa",
+          "f_u_n_col_mpa",
+          "f_y_m_col_mpa",
+          "f_u_m_col_mpa",
+          "e_m_col_mpa",
+          "t_p_bp_mm",
+          "n_bp_mm",
+          "b_bp_mm",
+          "g_n_bp_mm",
+          "g_b_bp_mm",
+          "f_y_n_bp_mpa",
+          "f_u_n_bp_mpa",
+          "f_y_m_bp_mpa",
+          "f_u_m_bp_mpa",
+          "e_m_bp_mpa",
+          "total_num_ar",
+          "num_outer_row_ar",
+          "d_ar_mm",
+          "a_s_ar_mm2",
+          "l_ar_full_mm",
+          "l_ar_mm",
+          "l_b_ar_mm",
+          "f_y_n_ar_mpa",
+          "f_u_n_ar_mpa",
+          "f_y_m_ar_mpa",
+          "f_u_m_ar_mpa",
+          "e_m_ar_mpa",
+          "l_cf_mm",
+          "w_cf_mm",
+          "d_cf_mm",
+          "a_2_aci_mm2",
+          "a_2_ec_mm2",
+          "f_c_n_cf_mpa",
+          "f_c_m_cf_mpa",
+          "e_m_cf_mpa",
+          "t_grout_mm",
+          "f_c_n_grout_mpa",
+          "f_c_m_grout_mpa",
+          "h_nut_mm",
+          "d_w_up_mm",
+          "h_w_up_mm",
+          "d_w_low_mm",
+          "h_w_low_mm",
+          "d_w_bot_mm",
+          "w_w_bot_mm",
+          "h_w_bot_mm",
+          "alpha_fla_ext_deg",
+          "alpha_fla_int_deg",
+          "f_fla_mm",
+          "s_fla_ext_mm",
+          "s_fla_int_mm",
+          "z_fla_ext_mm",
+          "z_fla_int_mm",
+          "alpha_web_1_deg",
+          "alpha_web_2_deg",
+          "f_web_mm",
+          "s_web_1_mm",
+          "s_web_2_mm",
+          "z_web_1_mm",
+          "z_web_2_mm",
+          "alpha_hss_ext_deg",
+          "f_hss_mm",
+          "s_hss_ext_mm",
+          "z_hss_ext_mm",
+          "m_ori",
+          "theta_ori_base",
+          "beta_m",
+          "m_y_m",
+          "theta_y_base",
+          "m_c_m",
+          "theta_c_base",
+          "m_f",
+          "theta_f_base",
+          "theta_base_max",
+          "latitude",
+          "longitude",
+          "moment_rotation_count",
+          "force_drift_count"
+        ],
+        "title": "ColumnBaseNumberField"
       },
       "ColumnField": {
         "type": "string",
@@ -15463,6 +17862,45 @@
         ],
         "title": "ExtendedPage[BraceModel]"
       },
+      "ExtendedPage_ColumnBaseModel_": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ColumnBaseModel"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Page"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Size"
+          },
+          "pages": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Pages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "page",
+          "size",
+          "pages"
+        ],
+        "title": "ExtendedPage[ColumnBaseModel]"
+      },
       "ExtendedPage_ColumnModel_": {
         "properties": {
           "items": {
@@ -16890,7 +19328,8 @@
           "ductile-fracture",
           "residual-stress",
           "hss-column",
-          "eccentric-braced-frame"
+          "eccentric-braced-frame",
+          "column-bases"
         ],
         "title": "MapCategory",
         "description": "One value per database. Same names as each router's Component, so the\nfrontend can use them as keys everywhere (colours, routes, labels)."
@@ -19671,6 +22110,7 @@
           "all-residual-stresses",
           "all-hss-columns",
           "all-eccentric-braced-frames",
+          "all-column-bases",
           "brace",
           "brace-displacement",
           "column",
@@ -19705,7 +22145,10 @@
           "ductile-fracture-force-radial-simulation",
           "ductile-fracture-epeq-simulation",
           "ductile-fracture-lode-simulation",
-          "ductile-fracture-triax-simulation"
+          "ductile-fracture-triax-simulation",
+          "column-base",
+          "column-base-moment-rotation",
+          "column-base-force-drift"
         ],
         "title": "Type"
       },
