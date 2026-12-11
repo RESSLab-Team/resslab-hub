@@ -37,6 +37,14 @@ export const rlIcons: Record<string, string> = {
     '<path d="M2 19.5 H6 M18 19.5 H22"/>',
     '<path d="M4.75 18.75 L10.5 4.5 M19.25 18.75 L13.5 4.5"/>'
   ].join(''),
+  // Exposed column base: wide-flange column stub welded to a base plate,
+  // two anchor rods down into the footing line.
+  'column-bases': [
+    '<path d="M9.5 3 V14.5 M14.5 3 V14.5"/>',
+    '<path d="M4 15.5 H20 V18 H4 Z"/>',
+    '<path d="M6.5 12.5 V21.5 M17.5 12.5 V21.5"/>',
+    '<path d="M2 21 H22"/>'
+  ].join(''),
   // Hysteresis loop over centred stress–strain axes.
   cyclic: [
     '<path d="M12 3.5 V20.5 M3.5 12 H20.5"/>',
