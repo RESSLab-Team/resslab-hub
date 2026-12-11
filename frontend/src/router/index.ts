@@ -168,6 +168,19 @@ const router = createRouter({
       ]
     },
     {
+      path: '/column-bases',
+      children: [
+        {
+          path: '',
+          redirect: '/column-bases/database'
+        },
+        {
+          path: 'database',
+          component: () => import('@/components/column_bases/ColumnBaseDashboard.vue')
+        }
+      ]
+    },
+    {
       path: '/contribute',
       redirect: '/contribute/new'
     },

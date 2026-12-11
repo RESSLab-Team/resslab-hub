@@ -9,7 +9,8 @@
     "cyclic": 356,
     "tensile": 15,
     "ductile-fracture": 102,
-    "residuals": 85
+    "residuals": 85,
+    "column-bases": 161
   },
   "sources": {
     "connections": 22,
@@ -20,7 +21,8 @@
     "cyclic": 12,
     "tensile": 1,
     "ductile-fracture": 2,
-    "residuals": 18
+    "residuals": 18,
+    "column-bases": 27
   },
   "universities": 60,
   "users": 2805

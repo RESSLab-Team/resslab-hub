@@ -31,7 +31,8 @@ const DATABASES = {
   cyclic: { path: 'materials', sourceField: 'experimental_program' },
   tensile: { path: 'tensile-coupon', sourceField: 'experimental_program' },
   'ductile-fracture': { path: 'ductile-fracture', sourceField: 'experimental_program' },
-  residuals: { path: 'residual-stress', sourceField: 'experimental_program' }
+  residuals: { path: 'residual-stress', sourceField: 'experimental_program' },
+  'column-bases': { path: 'column-bases', sourceField: 'experimental_program' }
 }
 
 // Mirrors the university count in src/views/HomeView.vue (6 databases only).

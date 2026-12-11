@@ -52,6 +52,7 @@ export type Type =
   | 'Residual Stresses'
   | 'HSS Columns'
   | 'EBF Links'
+  | 'Column Bases'
 export const typesNames: Type[] = [
   'Braces',
   'Columns',
@@ -61,5 +62,6 @@ export const typesNames: Type[] = [
   'Ductile Fracture',
   'Residual Stresses',
   'HSS Columns',
-  'EBF Links'
+  'EBF Links',
+  'Column Bases'
 ]

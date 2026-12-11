@@ -138,6 +138,15 @@
     "sg_flg_link": "Link Flange",
     "l_p_typ": "Link Plate Type"
   },
+  "column_base": {
+    "date": "Year",
+    "connection_type": "Connection Type",
+    "column_shape": "Column Shape",
+    "lateral_loading_protocol": "Loading Protocol",
+    "footing_material": "Footing Material",
+    "region": "Region",
+    "t_p_bp_mm": "Base Plate Thickness"
+  },
   "tensile_coupon": {
     "experimental_program": "Experimental Program",
     "experimental_program_short": "Program",
@@ -431,6 +440,15 @@
       "chart_test_configuration": "Test configuration",
       "chart_steel_grade": "Steel grade"
     },
+    "column_base": {
+      "title": "Column Bases",
+      "description": "Tests on exposed column base connections: a steel column welded to a base plate and anchored to a concrete or steel footing, under axial load and monotonic or cyclic lateral loading. Filter through the filters panel, the table column filters or the charts below; click a row for the full specimen detail and digitized test data.",
+      "chart_tests_per_year_connection": "Tests per year by connection type",
+      "chart_plate_thickness_shape": "Base plate thickness by column shape",
+      "chart_loading_protocol": "Loading protocol",
+      "chart_footing_material": "Footing material",
+      "chart_region": "Region"
+    },
     "material": {
       "title": "Cyclic Coupons",
       "description": "Cyclic coupon tests on structural steels with calibrated Updated Voce-Chaboche material model parameters. Filter through the filters panel, the table column filters or the charts below; click a row for the full coupon detail and digitized stress-strain data.",
@@ -614,7 +632,15 @@
     "measured_residual_stresses": "Measured residual stresses",
     "plot_properties": "Plot properties",
     "other": "Other",
-    "fabrication_details": "Fabrication details"
+    "fabrication_details": "Fabrication details",
+    "base_plate_geometric_properties": "Base plate geometric properties",
+    "base_plate_material_properties": "Base plate material properties",
+    "anchor_rod_geometric_properties": "Anchor rod geometric properties",
+    "anchor_rod_material_properties": "Anchor rod material properties",
+    "concrete_footing_geometric_properties": "Concrete footing geometric properties",
+    "concrete_footing_material_properties": "Concrete footing material properties",
+    "grout_layer_properties": "Grout layer properties",
+    "nut_and_washer_properties": "Nut and washer properties"
   },
   "detail": {
     "connection": {
@@ -740,6 +766,27 @@
       "measured_yield_stress": "Measured Yield Stress",
       "measured_ultimate_stress": "Measured Ultimate Stress",
       "figure_alt": "Link configuration"
+    },
+    "column_base": {
+      "chart_moment_rotation": "Base moment – base rotation",
+      "chart_force_drift": "Lateral force – column drift ratio",
+      "axis_base_rotation": "Base Rotation [rad]",
+      "axis_base_moment": "Base Moment [kN-m]",
+      "axis_drift_ratio": "Column Drift Ratio [%]",
+      "axis_lateral_force": "Lateral Force [kN]",
+      "connection_type": "Connection type",
+      "loading_protocol": "Loading protocol",
+      "loading_direction": "Loading direction",
+      "axial_load": "Axial load",
+      "column_section": "Column section",
+      "base_plate_thickness": "Base plate thickness",
+      "anchor_rod_pattern": "Anchor rod pattern",
+      "anchor_rod_diameter": "Anchor rod diameter",
+      "footing_material": "Footing material",
+      "steel_column": "Steel grade (column)",
+      "steel_base_plate": "Steel grade (base plate)",
+      "steel_anchor_rod": "Steel grade (anchor rods)",
+      "measured_yield_stress_column": "Measured yield stress (column)"
     },
     "material": {
       "error_message": "The graph cannot be displayed because the input material model parameters are not available.",
@@ -883,6 +930,7 @@
     "alt_tensile_coupon": "Tensile coupon image",
     "alt_ductile_fracture": "Ductile fracture image",
     "alt_ebf_link": "EBF link configuration",
+    "alt_column_base": "Column base connection",
     "category_connections": "Connections",
     "category_columns": "Columns",
     "category_braces": "Braces",
@@ -890,6 +938,7 @@
     "category_residual_stresses": "Residual stresses",
     "category_hss_columns": "HSS columns",
     "category_ebf_links": "EBF links",
+    "category_column_bases": "Column bases",
     "category_tensile_coupons": "Tensile coupons",
     "category_ductile_fracture": "Ductile fracture",
     "aria_label": "World map of the test sites",
@@ -957,6 +1006,8 @@
     "hss_columns_desc": "Hollow structural section columns",
     "ebf_links": "EBF Links",
     "ebf_links_desc": "Eccentrically braced frame links",
+    "column_bases": "Column Bases",
+    "column_bases_desc": "Exposed column base connections",
     "materials": "Materials",
     "materials_desc": "Steel material characterisation",
     "cyclic_coupons": "Cyclic Coupons",
@@ -988,6 +1039,28 @@
         "linkLength_short": "Length [mm]",
         "steelMaterial": "Steel material [MPa]",
         "steelMaterial_short": "Steel [MPa]"
+      }
+    },
+    "column_base": {
+      "columns": {
+        "experimentalProgram": "Experimental Program",
+        "experimentalProgram_short": "Program",
+        "specimenDesignation": "Specimen Designation",
+        "specimenDesignation_short": "Specimen",
+        "connectionType": "Connection type",
+        "connectionType_short": "Type",
+        "columnSection": "Column section",
+        "columnSection_short": "Section",
+        "loadingProtocol": "Loading protocol",
+        "loadingProtocol_short": "Protocol",
+        "axialLoad": "Axial load [kN]",
+        "axialLoad_short": "P [kN]",
+        "basePlateThickness": "Base plate thickness [mm]",
+        "basePlateThickness_short": "tp [mm]",
+        "anchorRods": "Anchor rods",
+        "anchorRods_short": "Rods",
+        "footingMaterial": "Footing material",
+        "footingMaterial_short": "Footing"
       }
     },
     "ductile_fracture": {
@@ -1201,7 +1274,9 @@
         "force_radial_simulation": "Force – radial (simulation)",
         "epeq_simulation": "Equivalent plastic strain (simulation)",
         "lode_simulation": "Lode angle (simulation)",
-        "triax_simulation": "Triaxiality (simulation)"
+        "triax_simulation": "Triaxiality (simulation)",
+        "base_moment_rotation": "Base moment – base rotation",
+        "lateral_force_drift": "Lateral force – drift"
       },
       "attach": "Attach file",
       "drop_here": "Drop {name} here, or click to browse",
@@ -1242,7 +1317,9 @@
         "force_radial_simulation": "F–r sim",
         "epeq_simulation": "εp sim",
         "lode_simulation": "Lode sim",
-        "triax_simulation": "T sim"
+        "triax_simulation": "T sim",
+        "base_moment_rotation": "M–θ",
+        "lateral_force_drift": "V–drift"
       },
       "note": {
         "force_displacement": "Axial displacement and force, tension positive.",
@@ -1267,7 +1344,9 @@
         "force_radial_simulation": "Simulated radial elongation and load.",
         "epeq_simulation": "Equivalent plastic strain at the fracture location versus elongation, from the simulation.",
         "lode_simulation": "Lode angle at the fracture location versus elongation, from the simulation.",
-        "triax_simulation": "Stress triaxiality at the fracture location versus elongation, from the simulation."
+        "triax_simulation": "Stress triaxiality at the fracture location versus elongation, from the simulation.",
+        "base_moment_rotation": "Base rotation and base moment of the connection.",
+        "lateral_force_drift": "Column drift ratio and lateral force at the actuator, cantilever tests only."
       },
       "help_example": "Download an example file"
     },

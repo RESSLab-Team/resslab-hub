@@ -11,6 +11,7 @@ export type DatabaseId =
   | 'braces'
   | 'hss'
   | 'ebf'
+  | 'column-bases'
   | 'cyclic'
   | 'tensile'
   | 'ductile-fracture'
@@ -93,6 +94,14 @@ export function navGroups(): NavGroup[] {
       icon: 'rl:ebf',
       group: 'components',
       children: [{ name: t('nav.database'), to: '/ebf-links/database', countId: 'ebf' }]
+    },
+    {
+      id: 'column-bases',
+      name: t('nav.column_bases'),
+      desc: t('nav.column_bases_desc'),
+      icon: 'rl:column-bases',
+      group: 'components',
+      children: [{ name: t('nav.database'), to: '/column-bases/database', countId: 'column-bases' }]
     },
     {
       id: 'materials',

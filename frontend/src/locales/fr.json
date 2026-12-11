@@ -48,6 +48,15 @@
       "chart_test_configuration": "Configuration d'essai",
       "chart_steel_grade": "Nuance d'acier"
     },
+    "column_base": {
+      "title": "Pieds de poteaux",
+      "description": "Essais d'assemblages de pieds de poteaux exposés : un poteau en acier soudé à une platine et ancré dans une fondation en béton ou en acier, sous charge axiale et chargement latéral monotone ou cyclique. Filtrez via le panneau de filtres, les filtres de colonnes du tableau ou les graphiques ci-dessous ; cliquez sur une ligne pour le détail complet de l'éprouvette et les données d'essai numérisées.",
+      "chart_tests_per_year_connection": "Essais par an, par type d'assemblage",
+      "chart_plate_thickness_shape": "Épaisseur de la platine, par forme du poteau",
+      "chart_loading_protocol": "Protocole de chargement",
+      "chart_footing_material": "Matériau de la fondation",
+      "chart_region": "Région"
+    },
     "material": {
       "title": "Éprouvettes cycliques",
       "description": "Essais d'éprouvettes cycliques sur aciers de construction avec paramètres calibrés du modèle de matériau Updated Voce-Chaboche. Filtrez via le panneau de filtres, les filtres de colonnes du tableau ou les graphiques ci-dessous ; cliquez sur une ligne pour le détail complet de l'éprouvette et les données contrainte-déformation numérisées.",
@@ -218,6 +227,15 @@
     "sg_flg_link": "Semelle du tronçon",
     "l_p_typ": "Type de plaque du tronçon"
   },
+  "column_base": {
+    "date": "Année",
+    "connection_type": "Type d'assemblage",
+    "column_shape": "Forme du poteau",
+    "lateral_loading_protocol": "Protocole de chargement",
+    "footing_material": "Matériau de la fondation",
+    "region": "Région",
+    "t_p_bp_mm": "Épaisseur de la platine"
+  },
   "tensile_coupon": {
     "experimental_program": "Programme expérimental",
     "experimental_program_short": "Programme",
@@ -325,7 +343,15 @@
     "measured_residual_stresses": "Contraintes résiduelles mesurées",
     "plot_properties": "Propriétés de tracé",
     "other": "Autres",
-    "fabrication_details": "Détails de fabrication"
+    "fabrication_details": "Détails de fabrication",
+    "base_plate_geometric_properties": "Propriétés géométriques de la platine",
+    "base_plate_material_properties": "Propriétés du matériau de la platine",
+    "anchor_rod_geometric_properties": "Propriétés géométriques des tiges d'ancrage",
+    "anchor_rod_material_properties": "Propriétés du matériau des tiges d'ancrage",
+    "concrete_footing_geometric_properties": "Propriétés géométriques de la fondation en béton",
+    "concrete_footing_material_properties": "Propriétés du matériau de la fondation en béton",
+    "grout_layer_properties": "Propriétés de la couche de mortier",
+    "nut_and_washer_properties": "Propriétés des écrous et rondelles"
   },
   "detail": {
     "connection": {
@@ -451,6 +477,27 @@
       "measured_yield_stress": "Limite d'élasticité mesurée",
       "measured_ultimate_stress": "Contrainte ultime mesurée",
       "figure_alt": "Configuration du lien"
+    },
+    "column_base": {
+      "chart_moment_rotation": "Moment – rotation du pied",
+      "chart_force_drift": "Force latérale – déplacement relatif du poteau",
+      "axis_base_rotation": "Rotation du pied [rad]",
+      "axis_base_moment": "Moment au pied [kN-m]",
+      "axis_drift_ratio": "Déplacement relatif du poteau [%]",
+      "axis_lateral_force": "Force latérale [kN]",
+      "connection_type": "Type d'assemblage",
+      "loading_protocol": "Protocole de chargement",
+      "loading_direction": "Direction du chargement",
+      "axial_load": "Charge axiale",
+      "column_section": "Section du poteau",
+      "base_plate_thickness": "Épaisseur de la platine",
+      "anchor_rod_pattern": "Disposition des tiges d'ancrage",
+      "anchor_rod_diameter": "Diamètre des tiges d'ancrage",
+      "footing_material": "Matériau de la fondation",
+      "steel_column": "Nuance d'acier (poteau)",
+      "steel_base_plate": "Nuance d'acier (platine)",
+      "steel_anchor_rod": "Nuance d'acier (tiges d'ancrage)",
+      "measured_yield_stress_column": "Limite d'élasticité mesurée (poteau)"
     },
     "material": {
       "error_message": "Le graphique ne peut pas être affiché car les paramètres du modèle de matériau ne sont pas disponibles.",
@@ -590,6 +637,8 @@
     "hss_columns_desc": "Poteaux à section creuse",
     "ebf_links": "Tronçons EBF",
     "ebf_links_desc": "Tronçons de portique à contreventement excentré",
+    "column_bases": "Pieds de poteaux",
+    "column_bases_desc": "Assemblages de pieds de poteaux exposés",
     "materials": "Matériaux",
     "materials_desc": "Caractérisation des matériaux acier",
     "cyclic_coupons": "Éprouvettes cycliques",
@@ -709,6 +758,28 @@
         "steelMaterial_short": "Acier [MPa]"
       }
     },
+    "column_base": {
+      "columns": {
+        "experimentalProgram": "Programme expérimental",
+        "experimentalProgram_short": "Programme",
+        "specimenDesignation": "Désignation de l'éprouvette",
+        "specimenDesignation_short": "Éprouvette",
+        "connectionType": "Type d'assemblage",
+        "connectionType_short": "Type",
+        "columnSection": "Section du poteau",
+        "columnSection_short": "Section",
+        "loadingProtocol": "Protocole de chargement",
+        "loadingProtocol_short": "Protocole",
+        "axialLoad": "Charge axiale [kN]",
+        "axialLoad_short": "P [kN]",
+        "basePlateThickness": "Épaisseur de la platine [mm]",
+        "basePlateThickness_short": "tp [mm]",
+        "anchorRods": "Tiges d'ancrage",
+        "anchorRods_short": "Tiges",
+        "footingMaterial": "Matériau de la fondation",
+        "footingMaterial_short": "Fondation"
+      }
+    },
     "ductile_fracture": {
       "columns": {
         "profileType": "Type de profilé",
@@ -726,6 +797,7 @@
     "alt_tensile_coupon": "Image de l'éprouvette de traction",
     "alt_ductile_fracture": "Image de la rupture ductile",
     "alt_ebf_link": "Configuration du tronçon EBF",
+    "alt_column_base": "Assemblage de pied de poteau",
     "category_connections": "Assemblages",
     "category_columns": "Poteaux",
     "category_braces": "Contreventements",
@@ -733,6 +805,7 @@
     "category_residual_stresses": "Contraintes résiduelles",
     "category_hss_columns": "Poteaux HSS",
     "category_ebf_links": "Tronçons EBF",
+    "category_column_bases": "Pieds de poteaux",
     "category_tensile_coupons": "Éprouvettes de traction",
     "category_ductile_fracture": "Rupture ductile",
     "aria_label": "Carte du monde des sites d'essai",
@@ -1201,7 +1274,9 @@
         "force_radial_simulation": "Force – radiale (simulation)",
         "epeq_simulation": "Déformation plastique équivalente (simulation)",
         "lode_simulation": "Angle de Lode (simulation)",
-        "triax_simulation": "Triaxialité (simulation)"
+        "triax_simulation": "Triaxialité (simulation)",
+        "base_moment_rotation": "Moment – rotation du pied",
+        "lateral_force_drift": "Force latérale – déplacement relatif"
       },
       "attach": "Joindre un fichier",
       "drop_here": "Déposez {name} ici, ou cliquez pour parcourir",
@@ -1242,7 +1317,9 @@
         "force_radial_simulation": "F–r sim",
         "epeq_simulation": "εp sim",
         "lode_simulation": "Lode sim",
-        "triax_simulation": "T sim"
+        "triax_simulation": "T sim",
+        "base_moment_rotation": "M–θ",
+        "lateral_force_drift": "V–dérive"
       },
       "note": {
         "force_displacement": "Déplacement axial et force, traction positive.",
@@ -1267,7 +1344,9 @@
         "force_radial_simulation": "Allongement radial et charge simulés.",
         "epeq_simulation": "Déformation plastique équivalente au point de rupture en fonction de l'allongement, simulée.",
         "lode_simulation": "Angle de Lode au point de rupture en fonction de l'allongement, simulé.",
-        "triax_simulation": "Triaxialité au point de rupture en fonction de l'allongement, simulée."
+        "triax_simulation": "Triaxialité au point de rupture en fonction de l'allongement, simulée.",
+        "base_moment_rotation": "Rotation et moment au pied de l'assemblage.",
+        "lateral_force_drift": "Déplacement relatif du poteau et force latérale au vérin, essais en console seulement."
       },
       "help_example": "Télécharger un fichier d’exemple"
     },

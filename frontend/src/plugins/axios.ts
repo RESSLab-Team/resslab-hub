@@ -3,6 +3,7 @@ import {
   AnalyticsApi,
   AuthApi,
   BracesApi,
+  ColumnBasesApi,
   ColumnsApi,
   ConnectionsApi,
   DefaultApi,
@@ -29,6 +30,7 @@ export const materialsApi = new MaterialsApi(undefined, baseUrl, axiosInstance)
 export const residualsApi = new ResidualStressApi(undefined, baseUrl, axiosInstance)
 export const hssApi = new HssColumnApi(undefined, baseUrl, axiosInstance)
 export const ebfApi = new EccentricBracedFrameApi(undefined, baseUrl, axiosInstance)
+export const columnBasesApi = new ColumnBasesApi(undefined, baseUrl, axiosInstance)
 export const tensileCouponApi = new TensileCouponApi(undefined, baseUrl, axiosInstance)
 export const ductileFractureApi = new DuctileFractureApi(undefined, baseUrl, axiosInstance)
 export const mapApi = new MapApi(undefined, baseUrl, axiosInstance)
