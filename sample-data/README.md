@@ -113,7 +113,7 @@ At the end, the script runs the real validator on both files, the way a submissi
 
 ## Curves
 
-All nine databases take measured curves, in fixed folders:
+All ten databases take measured curves, in fixed folders:
 
 | Database | Folders |
 |---|---|
@@ -122,6 +122,7 @@ All nine databases take measured curves, in fixed folders:
 | Connections | `Beam_moment_rotation/`, `Beam_moment_rotation_west/`, `Global/`, `Global_west/`, `Panel_zone/` |
 | HSS columns | `Moment_Rotation/` |
 | EBF links | `processed_data/` |
+| Column bases | `base_moment_rotation/`, `lateral_force_drift/` (cantilever tests only) |
 | Cyclic coupons | `stress_strain/` |
 | Tensile coupons | `stress_strain/` |
 | Ductile fracture | `force_elongation/`, `force_radial/`, and the five simulation folders `force_elongation_simulation/`, `force_radial_simulation/`, `equivalent_plastic_strain_elongation_simulation/`, `lode_angle_elongation_simulation/`, `triaxiality_elongation_simulation/` |
@@ -151,6 +152,7 @@ The card sparkline plots column 1 against column 2 and normalizes both axes, so 
 | Panel zone | Pinched: the loop gets thin near the origin |
 | Cyclic coupon, stress vs strain | No degradation, strong hardening, loops that grow |
 | EBF link, shear vs rotation | Loops cycled to failure, twelve cycles |
+| Column base, moment vs rotation and force vs drift | Same loops as the EBF link, eight cycles |
 | Tensile coupon, stress vs strain | Monotonic tension: elastic rise, plateau, hardening, necking |
 | Ductile fracture, force vs elongation or radial | Monotonic pull to fracture. The `_simulation` twin is the same curve with fewer points |
 | Ductile fracture, plastic strain, Lode angle, triaxiality | Growth curves and the two stress-state values, simulation only |
@@ -190,4 +192,4 @@ The backend reads only the exact primary CSV name, so a tar of the folder ignore
 
 ## Coverage
 
-All nine databases validate. `validate_one_file` in `backend/resslab_hub/data/validator.py` has a branch per type and per curve type, and each entry of `CONTRIBUTION_DATABASES` has `qualityCheckSupported` on. An unknown type still raises `NotImplementedError`. Add it first when a new tab lands, see `docs/src/adding-a-new-tab.md` Step 16. Then add the new database to `DATABASES` and `TIME_SERIES` in `generate.py`.
+All ten databases validate. `validate_one_file` in `backend/resslab_hub/data/validator.py` has a branch per type and per curve type, and each entry of `CONTRIBUTION_DATABASES` has `qualityCheckSupported` on. An unknown type still raises `NotImplementedError`. Add it first when a new tab lands, see `docs/src/adding-a-new-tab.md` Step 16. Then add the new database to `DATABASES` and `TIME_SERIES` in `generate.py`.
