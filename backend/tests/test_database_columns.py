@@ -33,6 +33,7 @@ def test_one_entry_per_frontend_database():
         "tensile",
         "ductile-fracture",
         "residuals",
+        "column-bases",
     ]
 
 

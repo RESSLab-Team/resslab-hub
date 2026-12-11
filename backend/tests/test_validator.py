@@ -25,6 +25,7 @@ from resslab_hub.data.validator import (
     validate_one_file,
 )
 from resslab_hub.models.database.brace import Brace
+from resslab_hub.models.database.column_base import ColumnBase
 from resslab_hub.models.database.ductile_fracture import DuctileFracture
 from resslab_hub.models.database.eccentric_braced_frame import EccentricBracedFrame
 from resslab_hub.models.database.material import Material
@@ -223,6 +224,48 @@ class TestTensileCoupons:
         file_path = tmp_path / "tensile_coupons.csv"
         write_main_csv(file_path, TensileCoupon, [{"id": "batch1-bfl-A3"}])
         result = TableValidator(TensileCoupon).validate_one(str(file_path))
+        assert result.is_valid(), result.errors
+
+
+class TestColumnBases:
+    """Column base connections: a record table plus two response files per
+    test, keyed by ``<id>.csv`` (#232)."""
+
+    def test_record_table_dispatches_to_the_model(self):
+        validator = validate_one_file(Type.COLUMN_BASE, "column_bases.csv")
+        assert isinstance(validator, TableValidator)
+        assert validator.base_model is ColumnBase
+
+    def test_responses_require_the_uploader_columns(self):
+        expected = {
+            Type.COLUMN_BASE_MOMENT_ROTATION: {
+                "Base Rotation [rad]",
+                "Base Moment [kN-m]",
+            },
+            Type.COLUMN_BASE_FORCE_DRIFT: {
+                "Column Drift Ratio [%]",
+                "Lateral Force [kN]",
+            },
+        }
+        for series_type, columns in expected.items():
+            validator = validate_one_file(series_type, "Adany_2000_CB1R.csv")
+            assert isinstance(validator, CsvFileValidator)
+            assert validator.base_model is ColumnBase
+            assert set(validator.required_columns) == columns
+            assert PRIMARY_TYPE_MAP[series_type] is Type.COLUMN_BASE
+        assert Type.COLUMN_BASE in PRIMARY_TYPES
+
+    def test_every_uploaded_type_has_a_validator(self):
+        for arg_type, _ in get_args_all(Type.ALL_COLUMN_BASE, ""):
+            if arg_type in (Type.DICTIONARY, Type.README):
+                continue
+            validate_one_file(arg_type, "x.csv")
+
+    def test_well_formed_record_is_valid(self, tmp_path: Path, monkeypatch):
+        monkeypatch.setattr(TableValidator, "_range_stats", lambda self: {})
+        file_path = tmp_path / "column_bases.csv"
+        write_main_csv(file_path, ColumnBase, [{"id": "Adany_2000_CB1R"}])
+        result = TableValidator(ColumnBase).validate_one(str(file_path))
         assert result.is_valid(), result.errors
 
 

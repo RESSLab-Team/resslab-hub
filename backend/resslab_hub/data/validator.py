@@ -59,6 +59,7 @@ from resslab_hub.data.uploader import (
 )
 from resslab_hub.models.database.brace import Brace
 from resslab_hub.models.database.column import ColumnEntity
+from resslab_hub.models.database.column_base import ColumnBase
 from resslab_hub.models.database.connection import Connection
 from resslab_hub.models.database.ductile_fracture import DuctileFracture
 from resslab_hub.models.database.eccentric_braced_frame import EccentricBracedFrame
@@ -1095,6 +1096,8 @@ def validate_one_file(input_type: Type, filename: str) -> Validator:
             validator = ResidualStressTableValidator(ResidualStress)
         case Type.HSS_COLUMN:
             validator = TableValidator(HSSColumn)
+        case Type.COLUMN_BASE:
+            validator = TableValidator(ColumnBase)
         case Type.ECCENTRIC_BRACED_FRAME:
             validator = EccentricBracedFrameTableValidator(EccentricBracedFrame)
         case Type.DUCTILE_FRACTURE:
@@ -1199,6 +1202,18 @@ def validate_one_file(input_type: Type, filename: str) -> Validator:
                 ["rotation (rad)", "moment (kN.m)"],
                 "id",
             )
+        case Type.COLUMN_BASE_MOMENT_ROTATION:
+            validator = CsvFileValidator(
+                ColumnBase,
+                ["Base Rotation [rad]", "Base Moment [kN-m]"],
+                "id",
+            )
+        case Type.COLUMN_BASE_FORCE_DRIFT:
+            validator = CsvFileValidator(
+                ColumnBase,
+                ["Column Drift Ratio [%]", "Lateral Force [kN]"],
+                "id",
+            )
         case Type.ECCENTRIC_BRACED_FRAME_SHEAR_LINK_ANGLE:
             validator = CsvFileValidator(
                 EccentricBracedFrame,
@@ -1281,6 +1296,8 @@ PRIMARY_TYPE_MAP = {
     Type.DUCTILE_FRACTURE_EPEQ_SIMULATION: Type.DUCTILE_FRACTURE,
     Type.DUCTILE_FRACTURE_LODE_SIMULATION: Type.DUCTILE_FRACTURE,
     Type.DUCTILE_FRACTURE_TRIAX_SIMULATION: Type.DUCTILE_FRACTURE,
+    Type.COLUMN_BASE_MOMENT_ROTATION: Type.COLUMN_BASE,
+    Type.COLUMN_BASE_FORCE_DRIFT: Type.COLUMN_BASE,
 }
 
 #: The record-per-experiment tables; every other validated type is a

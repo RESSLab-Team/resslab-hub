@@ -92,6 +92,7 @@ DATABASES: dict[str, Database] = {
         "EBF",
         "eccentric-braced-frame",
     ),
+    "column_bases": Database("column_bases/column_bases.csv", "CB", "column-base"),
 }
 
 # Data dictionary `type` values that hold a number. Anything else (String, Date,

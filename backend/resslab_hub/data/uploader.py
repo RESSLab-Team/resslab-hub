@@ -54,6 +54,11 @@ from resslab_hub.models.database.column import (
     ColumnMomentStrong,
     ColumnMomentWeak,
 )
+from resslab_hub.models.database.column_base import (
+    ColumnBase,
+    ColumnBaseForceDrift,
+    ColumnBaseMomentRotation,
+)
 from resslab_hub.models.database.connection import (
     Connection,
     ConnectionBeam,
@@ -198,6 +203,7 @@ class Type(Enum):
     ALL_RESIDUAL_STRESS = "all-residual-stresses"
     ALL_HSS_COLUMN = "all-hss-columns"
     ALL_ECCENTRIC_BRACED_FRAME = "all-eccentric-braced-frames"
+    ALL_COLUMN_BASE = "all-column-bases"
     BRACE = "brace"
     BRACE_DISPLACEMENT = "brace-displacement"
     COLUMN = "column"
@@ -237,6 +243,9 @@ class Type(Enum):
     DUCTILE_FRACTURE_EPEQ_SIMULATION = "ductile-fracture-epeq-simulation"
     DUCTILE_FRACTURE_LODE_SIMULATION = "ductile-fracture-lode-simulation"
     DUCTILE_FRACTURE_TRIAX_SIMULATION = "ductile-fracture-triax-simulation"
+    COLUMN_BASE = "column-base"
+    COLUMN_BASE_MOMENT_ROTATION = "column-base-moment-rotation"
+    COLUMN_BASE_FORCE_DRIFT = "column-base-force-drift"
 
 
 # Main-table type -> its model. A rebuild truncates these tables (the curve
@@ -251,6 +260,7 @@ MAIN_MODELS = {
     Type.ECCENTRIC_BRACED_FRAME: EccentricBracedFrame,
     Type.TENSILE_COUPON: TensileCoupon,
     Type.DUCTILE_FRACTURE: DuctileFracture,
+    Type.COLUMN_BASE: ColumnBase,
 }
 
 # Main-table types: uploaded before everything else so the per-experiment
@@ -686,6 +696,7 @@ README_DATABASES = {
     "material/ductile_fracture": "ductile-fracture",
     "residual_stresses": "residuals",
     "eccentric_braced_frames": "ebf",
+    "column_bases": "column-bases",
 }
 
 
@@ -985,6 +996,34 @@ def upload_checked(input_type: Type, filename: str) -> Tuple[str, bool]:
                         moment=value.get("moment (kN.m)"),
                     ),
                 )
+            case Type.COLUMN_BASE:
+                uploader = TableUploader(ColumnBase)
+            case Type.COLUMN_BASE_MOMENT_ROTATION:
+                uploader = CsvFileUploader(
+                    ColumnBaseMomentRotation,
+                    lambda id: delete(ColumnBaseMomentRotation).where(
+                        ColumnBaseMomentRotation.column_base_id == id
+                    ),
+                    lambda id, index, value: dict(
+                        column_base_id=id,
+                        id=index,
+                        base_rotation=value.get("Base Rotation [rad]"),
+                        base_moment=value.get("Base Moment [kN-m]"),
+                    ),
+                )
+            case Type.COLUMN_BASE_FORCE_DRIFT:
+                uploader = CsvFileUploader(
+                    ColumnBaseForceDrift,
+                    lambda id: delete(ColumnBaseForceDrift).where(
+                        ColumnBaseForceDrift.column_base_id == id
+                    ),
+                    lambda id, index, value: dict(
+                        column_base_id=id,
+                        id=index,
+                        drift_ratio=value.get("Column Drift Ratio [%]"),
+                        lateral_force=value.get("Lateral Force [kN]"),
+                    ),
+                )
             case Type.DUCTILE_FRACTURE:
                 uploader = TableUploader(DuctileFracture)
             case Type.DUCTILE_FRACTURE_FORCE_ELONGATION:
@@ -1113,6 +1152,7 @@ def get_args_all(input_type: Type, filename: str) -> List[Tuple[Type, str]]:
                 + get_args_all(Type.ALL_ECCENTRIC_BRACED_FRAME, filename)
                 + get_args_all(Type.ALL_TENSILE_COUPON, filename)
                 + get_args_all(Type.ALL_DUCTILE_FRACTURE, filename)
+                + get_args_all(Type.ALL_COLUMN_BASE, filename)
             )
         case Type.ALL_BRACE:
             root_folder = path.join(filename, "braces")
@@ -1277,6 +1317,24 @@ def get_args_all(input_type: Type, filename: str) -> List[Tuple[Type, str]]:
                 (
                     Type.ECCENTRIC_BRACED_FRAME_SHEAR_LINK_ANGLE,
                     path.join(root_folder, "processed_data", "*.csv"),
+                ),
+            ]
+        case Type.ALL_COLUMN_BASE:
+            root_folder = path.join(filename, "column_bases")
+            return [
+                (Type.COLUMN_BASE, path.join(root_folder, "column_bases.csv")),
+                (
+                    Type.DICTIONARY,
+                    path.join(root_folder, "column_bases_data_dictionary.csv"),
+                ),
+                (Type.README, path.join(root_folder, "README.md")),
+                (
+                    Type.COLUMN_BASE_MOMENT_ROTATION,
+                    path.join(root_folder, "base_moment_rotation", "*.csv"),
+                ),
+                (
+                    Type.COLUMN_BASE_FORCE_DRIFT,
+                    path.join(root_folder, "lateral_force_drift", "*.csv"),
                 ),
             ]
         case Type.ALL_TENSILE_COUPON:
