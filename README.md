@@ -1,13 +1,13 @@
 # resslab-hub
 
 RESSLab Hub is the research database of the Resilient Steel Structures
-Laboratory at EPFL. It holds test data for nine kinds of structural steel
-components: braces, columns, connections, HSS columns, EBF links, cyclic and
-tensile coupons, ductile fracture specimens and residual stresses. Each one has
-a dashboard, a data table and detail curves. Anyone can browse. With an
-account, a researcher submits new experiments from the app; the submission
-becomes a pull request on the data repository, and the lab reviews it from a
-curation queue.
+Laboratory at EPFL. It holds test data for ten kinds of structural steel
+components: braces, columns, connections, HSS columns, EBF links, column
+bases, cyclic and tensile coupons, ductile fracture specimens and residual
+stresses. Each one has a dashboard, a data table and detail curves. Anyone
+can browse. With an account, a researcher submits new experiments from the
+app; the submission becomes a pull request on the data repository, and the
+lab reviews it from a curation queue.
 
 Backend: FastAPI REST API on PostgreSQL. Frontend: Vue 3 single page app.
 Production: https://resslab-hub.epfl.ch.

@@ -2,7 +2,7 @@
 
 The [RESSLab Hub](https://resslab-hub.epfl.ch) is a database of tests on
 structural steel components (braces, columns, connections, materials,
-residual stresses, HSS columns, EBF links). These docs have three parts. Go
+residual stresses, HSS columns, EBF links, column bases). These docs have three parts. Go
 to the part for what you want to do.
 
 ## I have data, or I review data

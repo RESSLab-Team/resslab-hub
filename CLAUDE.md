@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-RESSLab-Hub is a fullstack research database for structural steel components (braces, columns, connections, materials, residual stresses, HSS columns, EBF links). The backend exposes a REST API; the frontend is a Vue 3 SPA with data visualization tools.
+RESSLab-Hub is a fullstack research database for structural steel components (braces, columns, connections, materials, residual stresses, HSS columns, EBF links, column bases). The backend exposes a REST API; the frontend is a Vue 3 SPA with data visualization tools.
 
 **Prerequisites**: [uv](https://docs.astral.sh/uv/) (manages Python automatically), Node.js ≥ 18 (CI uses the current LTS) with [pnpm](https://pnpm.io) 11 (`npm install -g pnpm`), Docker with the Compose v2 plugin, Make.
 
@@ -97,7 +97,7 @@ FastAPI + SQLAlchemy 2.0 async + PostgreSQL. Key files:
 - `config.py`: Dynaconf settings. No key is required (`make api` imports the app with no secrets); `refuse_default_secrets` stops a deployment with an empty or default password
 - `models/api.py`: Pydantic schemas (auto-generated, do not edit manually)
 - `models/database/`: SQLAlchemy ORM models (auto-generated from CSV data dictionaries)
-- `routers/`: one file per component type (braces, columns, connections, materials [cyclic coupons], tensile_coupon, ductile_fracture, residual_stress, hss_columns, eccentric_braced_frame) plus `root.py` (`/validate`, `/upload`, health), `auth.py`, `contributions.py` (submit and edit, see `docs/src/contributing-data.md`), `curation.py` (the review queue, `docs/src/curation.md`), `admin.py` (members, invitations and access requests, `docs/src/auth.md`), `verification.py` (rows waiting for a curator, and their verification pull request), `map.py` (one record per site for the home map), `dictionary.py` (data dictionaries and READMEs), `agent.py` (the guide and the public check for researchers' own AI agents, text in `agent/guide.md`, see "Formatting with an AI agent" in `docs/src/contributing-data.md`) and `analytics.py` (Google Analytics counts)
+- `routers/`: one file per component type (braces, columns, connections, materials [cyclic coupons], tensile_coupon, ductile_fracture, residual_stress, hss_columns, eccentric_braced_frame, column_base) plus `root.py` (`/validate`, `/upload`, health), `auth.py`, `contributions.py` (submit and edit, see `docs/src/contributing-data.md`), `curation.py` (the review queue, `docs/src/curation.md`), `admin.py` (members, invitations and access requests, `docs/src/auth.md`), `verification.py` (rows waiting for a curator, and their verification pull request), `map.py` (one record per site for the home map), `dictionary.py` (data dictionaries and READMEs), `agent.py` (the guide and the public check for researchers' own AI agents, text in `agent/guide.md`, see "Formatting with an AI agent" in `docs/src/contributing-data.md`) and `analytics.py` (Google Analytics counts)
 - `contributions/`: how a submission becomes a branch and pull request on the data repo: `github.py` (githubkit client, one shared HTTP client per process), `submission.py`, `projection.py`, `trailers.py` (provenance as commit trailers)
 - `utils/caching.py` and `utils/warmup.py`: the per-process response cache (ETag on a data version, `CACHE_MAX_AGE`, bumped by `/upload`) and the startup warmup that fills it; the analytics caches in `routers/analytics.py` are per process too, and `docs/src/dashboard-architecture.md` says why (threads, replicas, the Google Analytics quota)
 - `auth/`: sign-in, sessions and roles (#247, #248). `roles.py` works out a role (GitHub permission on the data repo first, `github_sync.py` keeps it fresh), `access.py` handles invitations and access requests. `deps.py` holds the FastAPI dependencies (`require_user`, `require_role`, and the machine-credential ones); see `docs/src/auth.md`
@@ -149,6 +149,7 @@ Each component type has its own directory with a main CSV and a data dictionary.
 | Connections       | `connections/`               | `connections.csv`             | `connections_data_dictionary.csv`             |
 | HSS Columns       | `hss_columns/`               | `hss_columns.csv`             | `hss_columns_data_dictionary.csv`             |
 | EBF               | `eccentric_braced_frames/`   | `eccentric_braced_frames.csv` | `eccentric_braced_frames_data_dictionary.csv` |
+| Column Bases      | `column_bases/`              | `column_bases.csv`            | `column_bases_data_dictionary.csv`            |
 | Cyclic Coupons    | `material/cyclic_coupons/`   | `steel_material.csv`          | `steel_material_data_dictionary.csv`          |
 | Tensile Coupons   | `material/tensile_coupons/`  | `tensile_coupons.csv`         | `tensile_coupons_data_dictionary.csv`         |
 | Ductile Fracture  | `material/ductile_fracture/` | `ductile_fracture.csv`        | `ductile_fracture_data_dictionary.csv`        |
@@ -158,7 +159,7 @@ Two more top-level folders: `contributions/` (per-submission JSON records from b
 
 Each directory also carries a `README.md` written for contributors (identifier convention, expected response files with exact headers and units, how to submit); it is uploaded with the data (`Type.README` in `uploader.py`, folder-to-database map `README_DATABASES`) and rendered in the hub's submission form next to the dictionary table, so keep it in step with the uploader/validator when a folder or header changes. Do not duplicate the data dictionary inside it.
 
-Time-series test data (force-displacement, moment-rotation, stress-strain curves) lives in subdirectories: `force_displacement/`, `moment_rotation_strong/`, `moment_rotation_weak/`, `axial_shortening_rotation/`, `Panel_zone/`, `Global/`, `stress_strain/`, etc.
+Time-series test data (force-displacement, moment-rotation, stress-strain curves) lives in subdirectories: `force_displacement/`, `moment_rotation_strong/`, `moment_rotation_weak/`, `axial_shortening_rotation/`, `Panel_zone/`, `Global/`, `stress_strain/`, `base_moment_rotation/`, etc.
 
 ### Data Dictionary Format
 
