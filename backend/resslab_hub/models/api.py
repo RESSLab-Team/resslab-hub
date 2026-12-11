@@ -1171,3 +1171,168 @@ DuctileFractureNumberField = Enum(
     module=__name__,
     type=str,
 )
+
+
+class ColumnBaseModel(ApiModel):
+    # START_OF_GENERATED_CODE_column_base
+    id: str
+    experimental_program: str
+    date: int
+    specimen_designation: str
+    region: Optional[str]
+    connection_type: str
+    p_kn: Optional[float]
+    lateral_loading_direction: str
+    lateral_loading_protocol: str
+    column_section: str
+    column_shape: Optional[str]
+    l_col_mm: Optional[float]
+    d_col_mm: Optional[float]
+    t_w_col_mm: Optional[float]
+    b_col_mm: Optional[float]
+    t_f_col_mm: Optional[float]
+    a_col_mm2: Optional[float]
+    i_x_col_mm4: Optional[float]
+    i_y_col_mm4: Optional[float]
+    r_x_col_mm: Optional[float]
+    r_y_col_mm: Optional[float]
+    s_x_col_mm3: Optional[float]
+    s_y_col_mm3: Optional[float]
+    z_x_col_mm3: Optional[float]
+    z_y_col_mm3: Optional[float]
+    measured_geo_col: Optional[str]
+    steel_grade_col: str
+    f_y_n_col_mpa: Optional[float]
+    f_u_n_col_mpa: Optional[float]
+    f_y_m_col_mpa: Optional[float]
+    f_u_m_col_mpa: Optional[float]
+    e_m_col_mpa: Optional[float]
+    notes_col_mat: Optional[str]
+    t_p_bp_mm: float
+    n_bp_mm: float
+    b_bp_mm: float
+    g_n_bp_mm: Optional[float]
+    g_b_bp_mm: Optional[float]
+    steel_grade_bp: str
+    f_y_n_bp_mpa: Optional[float]
+    f_u_n_bp_mpa: Optional[float]
+    f_y_m_bp_mpa: Optional[float]
+    f_u_m_bp_mpa: Optional[float]
+    e_m_bp_mpa: Optional[float]
+    notes_bp_mat: Optional[str]
+    additional_notes_bp: Optional[str]
+    total_num_ar: Optional[int]
+    num_outer_row_ar: Optional[int]
+    ar_pattern: Optional[str]
+    d_ar_mm: Optional[float]
+    a_s_ar_mm2: Optional[float]
+    embedment_type: Optional[str]
+    l_ar_full_mm: Optional[float]
+    l_ar_mm: Optional[float]
+    l_b_ar_mm: Optional[float]
+    notes_ar_geo: Optional[str]
+    steel_grade_ar: Optional[str]
+    f_y_n_ar_mpa: Optional[float]
+    f_u_n_ar_mpa: Optional[float]
+    f_y_m_ar_mpa: Optional[float]
+    f_u_m_ar_mpa: Optional[float]
+    e_m_ar_mpa: Optional[float]
+    notes_ar_mat: Optional[str]
+    additional_notes_ar: Optional[str]
+    footing_material: str
+    l_cf_mm: Optional[float]
+    w_cf_mm: Optional[float]
+    d_cf_mm: Optional[float]
+    a_2_aci_mm2: Optional[float]
+    a_2_ec_mm2: Optional[float]
+    notes_cf_geo: Optional[str]
+    f_c_n_cf_mpa: Optional[float]
+    f_c_m_cf_mpa: Optional[float]
+    e_m_cf_mpa: Optional[float]
+    notes_cf_mat: Optional[str]
+    steel_reinforcement_detail: Optional[str]
+    t_grout_mm: Optional[float]
+    notes_grout_geo: Optional[str]
+    f_c_n_grout_mpa: Optional[float]
+    f_c_m_grout_mpa: Optional[float]
+    notes_grout_mat: Optional[str]
+    h_nut_mm: Optional[float]
+    notes_nut_geo: Optional[str]
+    steel_grade_nut: Optional[str]
+    d_w_up_mm: Optional[float]
+    h_w_up_mm: Optional[float]
+    notes_washer_up: Optional[str]
+    d_w_low_mm: Optional[float]
+    h_w_low_mm: Optional[float]
+    notes_washer_low: Optional[str]
+    d_w_bot_mm: Optional[float]
+    w_w_bot_mm: Optional[float]
+    h_w_bot_mm: Optional[float]
+    notes_washer_bot: Optional[str]
+    weld_type_wf_fla: Optional[str]
+    weld_material_electrode_wf_fla: Optional[str]
+    alpha_fla_ext_deg: Optional[float]
+    alpha_fla_int_deg: Optional[float]
+    f_fla_mm: Optional[float]
+    s_fla_ext_mm: Optional[float]
+    s_fla_int_mm: Optional[float]
+    z_fla_ext_mm: Optional[float]
+    z_fla_int_mm: Optional[float]
+    notes_weld_wf_fla: Optional[str]
+    weld_type_wf_web: Optional[str]
+    weld_material_electrode_wf_web: Optional[str]
+    alpha_web_1_deg: Optional[float]
+    alpha_web_2_deg: Optional[float]
+    f_web_mm: Optional[float]
+    s_web_1_mm: Optional[float]
+    s_web_2_mm: Optional[float]
+    z_web_1_mm: Optional[float]
+    z_web_2_mm: Optional[float]
+    weld_type_hss: Optional[str]
+    weld_material_electrode_hss: Optional[str]
+    alpha_hss_ext_deg: Optional[float]
+    f_hss_mm: Optional[float]
+    s_hss_ext_mm: Optional[float]
+    z_hss_ext_mm: Optional[float]
+    initial_lateral_loading_direction: Optional[str]
+    m_ori: Optional[float]
+    theta_ori_base: Optional[float]
+    beta_m: Optional[float]
+    m_y_m: Optional[float]
+    theta_y_base: Optional[float]
+    m_c_m: Optional[float]
+    theta_c_base: Optional[float]
+    m_f: Optional[float]
+    theta_f_base: Optional[float]
+    theta_base_max: Optional[float]
+    notes_extracted_parameters: Optional[str]
+    latitude: Optional[float]
+    longitude: Optional[float]
+    reference: str
+    link: Optional[str]
+    data_curation_status: str
+    # END_OF_GENERATED_CODE_column_base
+
+    # Non-text columns whose NULL means "not reported" (#427).
+    not_reported: List[str]
+    moment_rotation_count: int
+    force_drift_count: int
+
+
+ColumnBaseField = Enum(
+    "ColumnBaseField",
+    {key: key for key in ColumnBaseModel.model_fields},
+    module=__name__,
+    type=str,
+)
+
+ColumnBaseNumberField = Enum(
+    "ColumnBaseNumberField",
+    {
+        key: key
+        for key, field in ColumnBaseModel.model_fields.items()
+        if _field_base_type(field) in [float, int]
+    },
+    module=__name__,
+    type=str,
+)
