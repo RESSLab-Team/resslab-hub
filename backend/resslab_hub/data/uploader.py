@@ -636,6 +636,7 @@ DICTIONARY_DATABASES = {
     "eccentric_braced_frames_data_dictionary.csv": "ebf",
     "tensile_coupons_data_dictionary.csv": "tensile",
     "ductile_fracture_data_dictionary.csv": "ductile-fracture",
+    "column_bases_data_dictionary.csv": "column-bases",
 }
 
 

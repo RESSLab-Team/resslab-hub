@@ -673,3 +673,19 @@ def test_cap_series_caps_measurements_but_keeps_everything_else():
     assert (Type.BRACE_DISPLACEMENT, "braces/force_displacement/b.csv") not in capped
     assert (Type.COLUMN_MOMENT_STRONG, "columns/moment_rotation_strong/x.csv") in capped
     assert len(capped) == 7
+
+
+def test_every_uploaded_dictionary_has_a_database_id():
+    # A dictionary file with no entry in DICTIONARY_DATABASES is skipped on
+    # upload, with no error, and the filter rail of its tab stays empty.
+    from os import path
+
+    from resslab_hub.data.uploader import DICTIONARY_DATABASES, Type, get_args_all
+
+    dictionaries = {
+        path.basename(file)
+        for kind, file in get_args_all(Type.ALL, "data")
+        if kind == Type.DICTIONARY
+    }
+    assert dictionaries, "get_args_all(ALL) lists no dictionary"
+    assert dictionaries - set(DICTIONARY_DATABASES) == set()
