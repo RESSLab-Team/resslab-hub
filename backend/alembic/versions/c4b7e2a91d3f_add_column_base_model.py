@@ -1,0 +1,212 @@
+"""add the column base connections (#232)
+
+Three new tables: the main table of the exposed column base tests and
+its two response tables (base moment versus base rotation, lateral
+force versus column drift ratio).
+
+Revision ID: c4b7e2a91d3f
+Revises: 7d2e9a4c1b85
+Create Date: 2026-12-11 16:00:00.000000
+
+"""
+
+import sqlalchemy as sa
+
+from alembic import op
+
+# revision identifiers, used by Alembic.
+revision = "c4b7e2a91d3f"
+down_revision = "7d2e9a4c1b85"
+branch_labels = None
+depends_on = None
+
+
+def upgrade():
+    op.create_table(
+        "column_base",
+        sa.Column("id", sa.String(), nullable=False),
+        sa.Column("experimental_program", sa.String(), nullable=False),
+        sa.Column("date", sa.SmallInteger(), nullable=False),
+        sa.Column("specimen_designation", sa.String(), nullable=False),
+        sa.Column("region", sa.String(), nullable=True),
+        sa.Column("connection_type", sa.String(), nullable=False),
+        sa.Column("p_kn", sa.Float(), nullable=True),
+        sa.Column("lateral_loading_direction", sa.String(), nullable=False),
+        sa.Column("lateral_loading_protocol", sa.String(), nullable=False),
+        sa.Column("column_section", sa.String(), nullable=False),
+        sa.Column("column_shape", sa.String(), nullable=True),
+        sa.Column("l_col_mm", sa.Float(), nullable=True),
+        sa.Column("d_col_mm", sa.Float(), nullable=True),
+        sa.Column("t_w_col_mm", sa.Float(), nullable=True),
+        sa.Column("b_col_mm", sa.Float(), nullable=True),
+        sa.Column("t_f_col_mm", sa.Float(), nullable=True),
+        sa.Column("a_col_mm2", sa.Float(), nullable=True),
+        sa.Column("i_x_col_mm4", sa.Float(), nullable=True),
+        sa.Column("i_y_col_mm4", sa.Float(), nullable=True),
+        sa.Column("r_x_col_mm", sa.Float(), nullable=True),
+        sa.Column("r_y_col_mm", sa.Float(), nullable=True),
+        sa.Column("s_x_col_mm3", sa.Float(), nullable=True),
+        sa.Column("s_y_col_mm3", sa.Float(), nullable=True),
+        sa.Column("z_x_col_mm3", sa.Float(), nullable=True),
+        sa.Column("z_y_col_mm3", sa.Float(), nullable=True),
+        sa.Column("measured_geo_col", sa.String(), nullable=True),
+        sa.Column("steel_grade_col", sa.String(), nullable=False),
+        sa.Column("f_y_n_col_mpa", sa.Float(), nullable=True),
+        sa.Column("f_u_n_col_mpa", sa.Float(), nullable=True),
+        sa.Column("f_y_m_col_mpa", sa.Float(), nullable=True),
+        sa.Column("f_u_m_col_mpa", sa.Float(), nullable=True),
+        sa.Column("e_m_col_mpa", sa.Float(), nullable=True),
+        sa.Column("notes_col_mat", sa.String(), nullable=True),
+        sa.Column("t_p_bp_mm", sa.Float(), nullable=False),
+        sa.Column("n_bp_mm", sa.Float(), nullable=False),
+        sa.Column("b_bp_mm", sa.Float(), nullable=False),
+        sa.Column("g_n_bp_mm", sa.Float(), nullable=True),
+        sa.Column("g_b_bp_mm", sa.Float(), nullable=True),
+        sa.Column("steel_grade_bp", sa.String(), nullable=False),
+        sa.Column("f_y_n_bp_mpa", sa.Float(), nullable=True),
+        sa.Column("f_u_n_bp_mpa", sa.Float(), nullable=True),
+        sa.Column("f_y_m_bp_mpa", sa.Float(), nullable=True),
+        sa.Column("f_u_m_bp_mpa", sa.Float(), nullable=True),
+        sa.Column("e_m_bp_mpa", sa.Float(), nullable=True),
+        sa.Column("notes_bp_mat", sa.String(), nullable=True),
+        sa.Column("additional_notes_bp", sa.String(), nullable=True),
+        sa.Column("total_num_ar", sa.SmallInteger(), nullable=True),
+        sa.Column("num_outer_row_ar", sa.SmallInteger(), nullable=True),
+        sa.Column("ar_pattern", sa.String(), nullable=True),
+        sa.Column("d_ar_mm", sa.Float(), nullable=True),
+        sa.Column("a_s_ar_mm2", sa.Float(), nullable=True),
+        sa.Column("embedment_type", sa.String(), nullable=True),
+        sa.Column("l_ar_full_mm", sa.Float(), nullable=True),
+        sa.Column("l_ar_mm", sa.Float(), nullable=True),
+        sa.Column("l_b_ar_mm", sa.Float(), nullable=True),
+        sa.Column("notes_ar_geo", sa.String(), nullable=True),
+        sa.Column("steel_grade_ar", sa.String(), nullable=True),
+        sa.Column("f_y_n_ar_mpa", sa.Float(), nullable=True),
+        sa.Column("f_u_n_ar_mpa", sa.Float(), nullable=True),
+        sa.Column("f_y_m_ar_mpa", sa.Float(), nullable=True),
+        sa.Column("f_u_m_ar_mpa", sa.Float(), nullable=True),
+        sa.Column("e_m_ar_mpa", sa.Float(), nullable=True),
+        sa.Column("notes_ar_mat", sa.String(), nullable=True),
+        sa.Column("additional_notes_ar", sa.String(), nullable=True),
+        sa.Column("footing_material", sa.String(), nullable=False),
+        sa.Column("l_cf_mm", sa.Float(), nullable=True),
+        sa.Column("w_cf_mm", sa.Float(), nullable=True),
+        sa.Column("d_cf_mm", sa.Float(), nullable=True),
+        sa.Column("a_2_aci_mm2", sa.Float(), nullable=True),
+        sa.Column("a_2_ec_mm2", sa.Float(), nullable=True),
+        sa.Column("notes_cf_geo", sa.String(), nullable=True),
+        sa.Column("f_c_n_cf_mpa", sa.Float(), nullable=True),
+        sa.Column("f_c_m_cf_mpa", sa.Float(), nullable=True),
+        sa.Column("e_m_cf_mpa", sa.Float(), nullable=True),
+        sa.Column("notes_cf_mat", sa.String(), nullable=True),
+        sa.Column("steel_reinforcement_detail", sa.String(), nullable=True),
+        sa.Column("t_grout_mm", sa.Float(), nullable=True),
+        sa.Column("notes_grout_geo", sa.String(), nullable=True),
+        sa.Column("f_c_n_grout_mpa", sa.Float(), nullable=True),
+        sa.Column("f_c_m_grout_mpa", sa.Float(), nullable=True),
+        sa.Column("notes_grout_mat", sa.String(), nullable=True),
+        sa.Column("h_nut_mm", sa.Float(), nullable=True),
+        sa.Column("notes_nut_geo", sa.String(), nullable=True),
+        sa.Column("steel_grade_nut", sa.String(), nullable=True),
+        sa.Column("d_w_up_mm", sa.Float(), nullable=True),
+        sa.Column("h_w_up_mm", sa.Float(), nullable=True),
+        sa.Column("notes_washer_up", sa.String(), nullable=True),
+        sa.Column("d_w_low_mm", sa.Float(), nullable=True),
+        sa.Column("h_w_low_mm", sa.Float(), nullable=True),
+        sa.Column("notes_washer_low", sa.String(), nullable=True),
+        sa.Column("d_w_bot_mm", sa.Float(), nullable=True),
+        sa.Column("w_w_bot_mm", sa.Float(), nullable=True),
+        sa.Column("h_w_bot_mm", sa.Float(), nullable=True),
+        sa.Column("notes_washer_bot", sa.String(), nullable=True),
+        sa.Column("weld_type_wf_fla", sa.String(), nullable=True),
+        sa.Column("weld_material_electrode_wf_fla", sa.String(), nullable=True),
+        sa.Column("alpha_fla_ext_deg", sa.Float(), nullable=True),
+        sa.Column("alpha_fla_int_deg", sa.Float(), nullable=True),
+        sa.Column("f_fla_mm", sa.Float(), nullable=True),
+        sa.Column("s_fla_ext_mm", sa.Float(), nullable=True),
+        sa.Column("s_fla_int_mm", sa.Float(), nullable=True),
+        sa.Column("z_fla_ext_mm", sa.Float(), nullable=True),
+        sa.Column("z_fla_int_mm", sa.Float(), nullable=True),
+        sa.Column("notes_weld_wf_fla", sa.String(), nullable=True),
+        sa.Column("weld_type_wf_web", sa.String(), nullable=True),
+        sa.Column("weld_material_electrode_wf_web", sa.String(), nullable=True),
+        sa.Column("alpha_web_1_deg", sa.Float(), nullable=True),
+        sa.Column("alpha_web_2_deg", sa.Float(), nullable=True),
+        sa.Column("f_web_mm", sa.Float(), nullable=True),
+        sa.Column("s_web_1_mm", sa.Float(), nullable=True),
+        sa.Column("s_web_2_mm", sa.Float(), nullable=True),
+        sa.Column("z_web_1_mm", sa.Float(), nullable=True),
+        sa.Column("z_web_2_mm", sa.Float(), nullable=True),
+        sa.Column("weld_type_hss", sa.String(), nullable=True),
+        sa.Column("weld_material_electrode_hss", sa.String(), nullable=True),
+        sa.Column("alpha_hss_ext_deg", sa.Float(), nullable=True),
+        sa.Column("f_hss_mm", sa.Float(), nullable=True),
+        sa.Column("s_hss_ext_mm", sa.Float(), nullable=True),
+        sa.Column("z_hss_ext_mm", sa.Float(), nullable=True),
+        sa.Column("initial_lateral_loading_direction", sa.String(), nullable=True),
+        sa.Column("m_ori", sa.Float(), nullable=True),
+        sa.Column("theta_ori_base", sa.Float(), nullable=True),
+        sa.Column("beta_m", sa.Float(), nullable=True),
+        sa.Column("m_y_m", sa.Float(), nullable=True),
+        sa.Column("theta_y_base", sa.Float(), nullable=True),
+        sa.Column("m_c_m", sa.Float(), nullable=True),
+        sa.Column("theta_c_base", sa.Float(), nullable=True),
+        sa.Column("m_f", sa.Float(), nullable=True),
+        sa.Column("theta_f_base", sa.Float(), nullable=True),
+        sa.Column("theta_base_max", sa.Float(), nullable=True),
+        sa.Column("notes_extracted_parameters", sa.String(), nullable=True),
+        sa.Column("latitude", sa.Float(), nullable=True),
+        sa.Column("longitude", sa.Float(), nullable=True),
+        sa.Column("reference", sa.String(), nullable=False),
+        sa.Column("link", sa.String(), nullable=True),
+        sa.Column("data_curation_status", sa.String(), nullable=False),
+        sa.Column(
+            "not_reported",
+            sa.ARRAY(sa.String()),
+            server_default=sa.text("'{}'"),
+            nullable=False,
+        ),
+        sa.Column(
+            "moment_rotation_count",
+            sa.SmallInteger(),
+            server_default=sa.text("0"),
+            nullable=False,
+        ),
+        sa.Column(
+            "force_drift_count",
+            sa.SmallInteger(),
+            server_default=sa.text("0"),
+            nullable=False,
+        ),
+        sa.PrimaryKeyConstraint("id"),
+    )
+    op.create_table(
+        "column_base_moment_rotation",
+        sa.Column("column_base_id", sa.String(), nullable=False),
+        sa.Column("id", sa.BigInteger(), autoincrement=True, nullable=False),
+        sa.Column("base_rotation", sa.Double(), nullable=False),
+        sa.Column("base_moment", sa.Double(), nullable=False),
+        sa.ForeignKeyConstraint(
+            ["column_base_id"],
+            ["column_base.id"],
+        ),
+        sa.PrimaryKeyConstraint("column_base_id", "id"),
+    )
+    op.create_table(
+        "column_base_force_drift",
+        sa.Column("column_base_id", sa.String(), nullable=False),
+        sa.Column("id", sa.BigInteger(), autoincrement=True, nullable=False),
+        sa.Column("drift_ratio", sa.Double(), nullable=False),
+        sa.Column("lateral_force", sa.Double(), nullable=False),
+        sa.ForeignKeyConstraint(
+            ["column_base_id"],
+            ["column_base.id"],
+        ),
+        sa.PrimaryKeyConstraint("column_base_id", "id"),
+    )
+
+
+def downgrade():
+    op.drop_table("column_base_force_drift")
+    op.drop_table("column_base_moment_rotation")
+    op.drop_table("column_base")
