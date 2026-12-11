@@ -282,9 +282,11 @@ class TableValidator(Validator):
     ):
         self.base_model = base_model
         self.id_column_key = id_column_key
-        # Opt-in (contribution checks only): the data-repo CI validates the
-        # full repo CSVs, whose ids are all already in the database — flagging
-        # those as duplicates would make that CI permanently red.
+        # Opt-in: also refuse an id that is already in the database
+        # (contribution checks only). The data-repo CI validates the full repo
+        # CSVs, whose ids are all in the database already, so it keeps this
+        # off. An id twice in the same file is refused either way (a bad
+        # merge left 19 brace ids twice, resslab-hub-data#101).
         self.check_duplicate_ids = check_duplicate_ids
         # The range warnings compare with verified rows only (#253). For a
         # verification: the unverified rows under review are in the table, so
@@ -379,7 +381,8 @@ class TableValidator(Validator):
         self.file_dir = path.dirname(file_path)
         range_stats = self._range_stats()
         existing_ids = self._existing_ids() if self.check_duplicate_ids else set()
-        seen_ids: set = set()
+        # id -> first row. An id twice in the same file is always an error.
+        seen_ids: dict = {}
 
         try:
             with open(file_path, "rb") as handle:
@@ -487,24 +490,24 @@ class TableValidator(Validator):
                         self._check_id_form(
                             result, row_num, column_name, value, specimen_id
                         )
-                        if self.check_duplicate_ids:
-                            if specimen_id in existing_ids:
-                                result.add_error(
-                                    row_num,
-                                    column_name,
-                                    value,
-                                    f"Specimen id '{specimen_id}' already "
-                                    f"exists in the database.",
-                                )
-                            elif specimen_id in seen_ids:
-                                result.add_error(
-                                    row_num,
-                                    column_name,
-                                    value,
-                                    f"Specimen id '{specimen_id}' appears more "
-                                    f"than once in this contribution.",
-                                )
-                            seen_ids.add(specimen_id)
+                        if specimen_id in existing_ids:
+                            result.add_error(
+                                row_num,
+                                column_name,
+                                value,
+                                f"Specimen id '{specimen_id}' already "
+                                f"exists in the database.",
+                            )
+                        elif specimen_id in seen_ids:
+                            first = seen_ids[specimen_id]
+                            result.add_error(
+                                row_num,
+                                column_name,
+                                value,
+                                f"Specimen id '{specimen_id}' appears more "
+                                f"than once (first on row {first}).",
+                            )
+                        seen_ids.setdefault(specimen_id, row_num)
 
                     self._validate_row(result, row_num, values)
 

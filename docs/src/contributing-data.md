@@ -73,10 +73,11 @@ is what the data repository's CI uses. 30 requests per minute per client.
    `[min, max]` of the existing data for that column, only when the column
    has at least `RANGE_MIN_COUNT` (20) values in the database
    (`TableValidator._check_range`).
-4. With `check_duplicates` (the editor sets it, the CI does not), an id that
-   already exists in the database is an error on the id cell. If the GitHub
-   App is configured, ids at the head of the data repo are checked too, best
-   effort, to catch a specimen merged but not yet uploaded.
+4. An id twice in the same main CSV is always an error, on the second row.
+   With `check_duplicates` (the editor sets it, the CI does not), an id that
+   already exists in the database is an error on the id cell too. If the
+   GitHub App is configured, ids at the head of the data repo are checked
+   too, best effort, to catch a specimen merged but not yet uploaded.
 
 Data problems come back as `200` with `valid: false` and a `results` list per
 file and row. `4xx` is for transport only: bad archive, too big, too many
@@ -225,8 +226,13 @@ Two things in `contributions/github.py`:
   dismissed warnings and, for a new submission, how to update it.
 - The data repository's CI (`data-validation.yml`) sends the files the pull
   request adds or changes to `/validate` of the **prod** deployment, with the
-  machine credential. It does not turn on the duplicate check: a main CSV
-  always holds rows that are already uploaded. Since the CI calls prod, a
+  machine credential. It does not turn on the database duplicate check: a
+  main CSV always holds rows that are already uploaded. An id twice in the
+  same file still fails. A second job, `tables`, reads the main table and the
+  dictionary of each changed folder with no call to the hub: no id twice, one
+  cell per header on each row, header names equal to the dictionary names,
+  and a dictionary with 8 columns, no name twice, a valid `nullable` and
+  `type`. Since the CI calls prod, a
   check added to the validator runs in CI only once it is released. The Hub
   runs the checks of its own version on a submission before it opens the pull
   request.
