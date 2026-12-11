@@ -634,7 +634,9 @@ The 10th tab. Check these when you add the next one.
 3. **The map has 8 palette colours and one grey.** From the 10th category on, add a colour to `EXTRA_COLORS` in `utils/mapCategories.ts`. Three specs count the categories (`mapSites.spec.ts`, `mapStyle.spec.ts`, `OverviewMap.spec.ts`).
 4. **`openapi.json` passed 500 kB.** It is in the allowlist of `scripts/check-large-files.sh` now, next to `api.ts`.
 5. **The KPI snapshot.** `scripts/update-kpi-snapshot.mjs` reads prod, which does not know the new tab before the release. Add its counts to `assets/kpi-snapshot.json` by hand.
-6. **The docs nav waits for the data.** The "Databases" pages are built from `main` of the data repo. Add the line in the `nav` of `zensical.toml` only after the data pull request is merged, or `make docs` fails on a missing page.
+6. **The dictionary has its own map.** Add the `*_data_dictionary.csv` file name to `DICTIONARY_DATABASES` in `uploader.py`. Without it the upload skips the dictionary with no error, and the filter panel of the tab stays empty. `test_every_uploaded_dictionary_has_a_database_id` checks it now.
+7. **Small axes.** A base rotation stays under 0.005 rad on some tests. The curve chart now adds digits to the labels of a small axis (`axisDigits` in `UnitChart.vue`). Before, every tick read "0".
+8. **The docs nav waits for the data.** The "Databases" pages are built from `main` of the data repo. Add the line in the `nav` of `zensical.toml` only after the data pull request is merged, or `make docs` fails on a missing page.
 
 ---
 

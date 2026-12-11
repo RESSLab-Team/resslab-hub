@@ -69,7 +69,7 @@ function onBarCycle(index: number): void {
 
 // Displayed values hold the snapshot number while the bar is still animating,
 // then count up to the live value in a single tween once it has settled —
-// this also keeps the total from wobbling as its nine counts land one by one.
+// this also keeps the total from wobbling as its ten counts land one by one.
 const initialTotal = countsStore.total
 const displayedTotal = useCountUp(() => (barAnimating.value[0] ? initialTotal : countsStore.total))
 const displayedUniversities = useCountUp(() =>

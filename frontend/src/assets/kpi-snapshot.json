@@ -22,7 +22,7 @@
     "tensile": 1,
     "ductile-fracture": 2,
     "residuals": 18,
-    "column-bases": 27
+    "column-bases": 26
   },
   "universities": 60,
   "users": 2805
