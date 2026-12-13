@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "resslab_hub",
-    "version": "0.2.1"
+    "version": "2.7.2"
   },
   "paths": {
     "/": {
@@ -11514,7 +11514,14 @@
             "title": "Backing Bar"
           },
           "electrode": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Electrode"
           },
           "d_electrode": {
@@ -12395,7 +12402,14 @@
             "title": "Latitude"
           },
           "longitude": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Longitude"
           },
           "data_curation_status": {
@@ -13457,7 +13471,14 @@
             "title": "Specimen Type"
           },
           "piece": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Piece"
           },
           "loading": {
@@ -13469,7 +13490,14 @@
             "title": "Loading Protocol"
           },
           "location_coupon": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Location Coupon"
           },
           "section_type": {
@@ -13477,7 +13505,14 @@
             "title": "Section Type"
           },
           "section_profile": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Section Profile"
           },
           "steel_type": {
@@ -13485,11 +13520,25 @@
             "title": "Steel Type"
           },
           "coupon_direction": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Coupon Direction"
           },
           "crack_opening_direction": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Crack Opening Direction"
           },
           "plate_thickness": {
@@ -13497,7 +13546,14 @@
             "title": "Plate Thickness"
           },
           "f_yn": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "F Yn"
           },
           "f_un": {
@@ -13545,7 +13601,14 @@
             "title": "Elongation Fr"
           },
           "temperature": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Temperature"
           },
           "chemical_composition_C": {
@@ -13733,7 +13796,14 @@
             "title": "Nom Notch Diameter Cnt"
           },
           "nom_notch_width": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Nom Notch Width"
           },
           "nom_width_gp": {
@@ -13792,7 +13862,14 @@
             "title": "Meas Notch Diameter Cnt"
           },
           "meas_notch_width": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Meas Notch Width"
           },
           "meas_width_gp": {
@@ -13851,19 +13928,47 @@
             "title": "Exc At Fract"
           },
           "step_fract": {
-            "type": "integer",
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Step Fract"
           },
           "fract_loc": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Fract Loc"
           },
           "young_mod": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Young Mod"
           },
           "nu": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Nu"
           },
           "triax_at_fr": {
@@ -13878,67 +13983,179 @@
             "title": "Triax At Fr"
           },
           "triax_avg_till_fr": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Triax Avg Till Fr"
           },
           "lode_at_fr": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Lode At Fr"
           },
           "lode_avg_till_fr": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Lode Avg Till Fr"
           },
           "peeq_at_fr": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Peeq At Fr"
           },
           "cvgm_etamono": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Cvgm Etamono"
           },
           "cvgm_lambda": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Cvgm Lambda"
           },
           "swdfm_alpha_pos": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Swdfm Alpha Pos"
           },
           "swdfm_alpha_neg": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Swdfm Alpha Neg"
           },
           "swdfm_kappa": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Swdfm Kappa"
           },
           "swdfm_C": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Swdfm C"
           },
           "swdfm_beta": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Swdfm Beta"
           },
           "kk_alpha_1": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Kk Alpha 1"
           },
           "kk_alpha_2": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Kk Alpha 2"
           },
           "kk_beta_1": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Kk Beta 1"
           },
           "kk_beta_2": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Kk Beta 2"
           },
           "kk_d_cr": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Kk D Cr"
           },
           "l_star": {
@@ -13957,26 +14174,40 @@
             "title": "Reference"
           },
           "link": {
-            "type": "string",
-            "title": "Link"
-          },
-          "latitude": {
-            "type": "number",
-            "title": "Latitude"
-          },
-          "longitude": {
-            "type": "number",
-            "title": "Longitude"
-          },
-          "has_sem": {
             "anyOf": [
               {
-                "type": "boolean"
+                "type": "string"
               },
               {
                 "type": "null"
               }
             ],
+            "title": "Link"
+          },
+          "latitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latitude"
+          },
+          "longitude": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Longitude"
+          },
+          "has_sem": {
+            "type": "boolean",
             "title": "Has Sem"
           },
           "data_curation_status": {
@@ -14547,19 +14778,47 @@
             "title": "F U F Y M Web"
           },
           "h_n": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "H N"
           },
           "tw_n": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Tw N"
           },
           "bf_n": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Bf N"
           },
           "tf_n": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Tf N"
           },
           "tf_add_n": {
@@ -14640,7 +14899,14 @@
             "title": "Tf Add M"
           },
           "hw_n": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Hw N"
           },
           "hw_m": {
@@ -14666,15 +14932,36 @@
             "title": "A Fil N"
           },
           "af_n": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Af N"
           },
           "aw_n": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Aw N"
           },
           "a_n": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "A N"
           },
           "af_m": {
@@ -18592,14 +18879,7 @@
             "title": "Region"
           },
           "webdata": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "type": "integer",
             "title": "Webdata"
           },
           "sym": {
@@ -18618,7 +18898,14 @@
             "title": "Sigma 0 B F"
           },
           "plot_sf": {
-            "type": "number",
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Plot Sf"
           },
           "reference": {

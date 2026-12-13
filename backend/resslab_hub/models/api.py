@@ -133,7 +133,7 @@ class ConnectionModel(ApiModel):
     f_yc_avg: Optional[float]
     h_c: Optional[float]
     backing_bar: Optional[bool]
-    electrode: str
+    electrode: Optional[str]
     d_electrode: Optional[float]
     cvn_0f: Optional[float]
     cvn_minus20f: Optional[float]
@@ -215,7 +215,7 @@ class ConnectionModel(ApiModel):
     reference: str
     link: Optional[str]
     latitude: Optional[float]
-    longitude: float
+    longitude: Optional[float]
     data_curation_status: str
     # END_OF_GENERATED_CODE_connection
 
@@ -704,10 +704,10 @@ class ResidualStressModel(ApiModel):
     n_weld_pass: Optional[int]
     heat_inp: Optional[str]
     region: Optional[str]
-    webdata: Optional[int]
+    webdata: int
     sym: str
     sigma_0_b_f: Optional[float]
-    plot_sf: float
+    plot_sf: Optional[float]
     reference: str
     link: Optional[str]
     latitude: Optional[float]
@@ -869,10 +869,10 @@ class EccentricBracedFrameModel(ApiModel):
     f_u_f_y_n_web: Optional[float]
     f_u_f_y_m_flg: Optional[float]
     f_u_f_y_m_web: Optional[float]
-    h_n: float
-    tw_n: float
-    bf_n: float
-    tf_n: float
+    h_n: Optional[float]
+    tw_n: Optional[float]
+    bf_n: Optional[float]
+    tf_n: Optional[float]
     tf_add_n: Optional[float]
     r_n: Optional[float]
     h_m: Optional[float]
@@ -880,12 +880,12 @@ class EccentricBracedFrameModel(ApiModel):
     bf_m: Optional[float]
     tf_m: Optional[float]
     tf_add_m: Optional[float]
-    hw_n: float
+    hw_n: Optional[float]
     hw_m: Optional[float]
     a_fil_n: Optional[float]
-    af_n: float
-    aw_n: float
-    a_n: float
+    af_n: Optional[float]
+    aw_n: Optional[float]
+    a_n: Optional[float]
     af_m: Optional[float]
     aw_m: Optional[float]
     a_m: Optional[float]
@@ -1067,22 +1067,22 @@ class DuctileFractureModel(ApiModel):
     experimental_program: str
     date: int
     specimen_type: str
-    piece: str
+    piece: Optional[str]
     loading: str
     loading_protocol: str
-    location_coupon: str
+    location_coupon: Optional[str]
     section_type: str
-    section_profile: str
+    section_profile: Optional[str]
     steel_type: str
-    coupon_direction: str
-    crack_opening_direction: str
+    coupon_direction: Optional[str]
+    crack_opening_direction: Optional[str]
     plate_thickness: float
-    f_yn: float
+    f_yn: Optional[float]
     f_un: Optional[float]
     fy_m: Optional[float]
     fu_m: Optional[float]
     elongation_fr: Optional[float]
-    temperature: float
+    temperature: Optional[float]
     chemical_composition_C: Optional[float]
     chemical_composition_Si: Optional[float]
     chemical_composition_Mn: Optional[float]
@@ -1101,45 +1101,45 @@ class DuctileFractureModel(ApiModel):
     nom_notch_radius: float
     nom_whole_diameter_cnt: Optional[float]
     nom_notch_diameter_cnt: Optional[float]
-    nom_notch_width: float
+    nom_notch_width: Optional[float]
     nom_width_gp: Optional[float]
     nom_whole_thickness_gp: Optional[float]
     nom_notch_thickness_gp: Optional[float]
     meas_whole_diameter_cnt: Optional[str]
     meas_notch_diameter_cnt: Optional[str]
-    meas_notch_width: str
+    meas_notch_width: Optional[str]
     meas_width_gp: Optional[str]
     meas_whole_thickness_gp: Optional[str]
     meas_notch_thickness_gp: Optional[str]
     disp_fract: Optional[float]
     exc_at_fract: Optional[int]
-    step_fract: int
-    fract_loc: str
-    young_mod: float
-    nu: float
+    step_fract: Optional[int]
+    fract_loc: Optional[str]
+    young_mod: Optional[float]
+    nu: Optional[float]
     triax_at_fr: Optional[float]
-    triax_avg_till_fr: float
-    lode_at_fr: float
-    lode_avg_till_fr: float
-    peeq_at_fr: float
-    cvgm_etamono: float
-    cvgm_lambda: float
-    swdfm_alpha_pos: float
-    swdfm_alpha_neg: float
-    swdfm_kappa: float
-    swdfm_C: float
-    swdfm_beta: float
-    kk_alpha_1: float
-    kk_alpha_2: float
-    kk_beta_1: float
-    kk_beta_2: float
-    kk_d_cr: float
+    triax_avg_till_fr: Optional[float]
+    lode_at_fr: Optional[float]
+    lode_avg_till_fr: Optional[float]
+    peeq_at_fr: Optional[float]
+    cvgm_etamono: Optional[float]
+    cvgm_lambda: Optional[float]
+    swdfm_alpha_pos: Optional[float]
+    swdfm_alpha_neg: Optional[float]
+    swdfm_kappa: Optional[float]
+    swdfm_C: Optional[float]
+    swdfm_beta: Optional[float]
+    kk_alpha_1: Optional[float]
+    kk_alpha_2: Optional[float]
+    kk_beta_1: Optional[float]
+    kk_beta_2: Optional[float]
+    kk_d_cr: Optional[float]
     l_star: Optional[float]
     reference: str
-    link: str
-    latitude: float
-    longitude: float
-    has_sem: Optional[bool]
+    link: Optional[str]
+    latitude: Optional[float]
+    longitude: Optional[float]
+    has_sem: bool
     data_curation_status: str
     # END_OF_GENERATED_CODE_ductile_fracture
 

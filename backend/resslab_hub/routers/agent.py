@@ -36,6 +36,7 @@ from resslab_hub.agent import guide
 from resslab_hub.auth.deps import require_contributions_enabled
 from resslab_hub.auth.urls import api_base, public_base
 from resslab_hub.config import settings
+from resslab_hub.data.hub_filled import optional_for_contributor
 from resslab_hub.models.api import DictionaryColumnModel
 from resslab_hub.models.database.dictionary import DatabaseReadme, DictionaryColumn
 from resslab_hub.models.validation import (
@@ -129,7 +130,7 @@ async def get_agent_database_guide(
             unit=row.unit,
             type=row.type,
             example=row.example,
-            nullable=row.nullable,
+            nullable=optional_for_contributor(row.column_name, row.nullable),
             group=row.group,
         )
         for row in rows.scalars()

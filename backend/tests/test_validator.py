@@ -10,6 +10,8 @@ database (they seed existing data to compare against).
 import csv
 from pathlib import Path
 
+import pytest
+
 from resslab_hub.data.residual_stress_qp import BUILT_UP_QP_COLUMNS
 from resslab_hub.data.uploader import Type, get_args_all, upload_one
 from resslab_hub.data.validator import (
@@ -953,6 +955,16 @@ class TestDuctileFracture:
         assert result.is_valid()
         assert any("SEM images" in m for m in messages(result.warnings, "has_sem"))
 
+    @pytest.mark.parametrize("cell", ["NR", "NA", ""])
+    def test_has_sem_can_be_left_without_a_value(self, tmp_path: Path, cell: str):
+        # Mandatory in the database, but the hub fills it.
+        assert DuctileFracture.__table__.c.has_sem.nullable is False
+
+        result = self._validate(tmp_path, {"has_sem": cell})
+
+        assert result.is_valid()
+        assert messages(result.errors, "has_sem") == []
+
 
 class TestEccentricBracedFrames:
     """EBF ids are running integers and its files are named ``id<id>.csv``."""
@@ -979,6 +991,22 @@ class TestEccentricBracedFrames:
 
         assert not result.is_valid()
         assert any("whole number" in m for m in messages(result.errors, "id"))
+
+    @pytest.mark.parametrize("cell", ["NR", "NA", ""])
+    def test_nominal_dimensions_are_optional(self, tmp_path: Path, cell: str):
+        names = ("h_n", "tw_n", "bf_n", "tf_n", "hw_n", "af_n", "aw_n", "a_n")
+        file_path = write_main_csv(
+            tmp_path / "eccentric_braced_frames.csv",
+            EccentricBracedFrame,
+            [{"id": "74", **dict.fromkeys(names, cell)}],
+        )
+
+        result = EccentricBracedFrameTableValidator(EccentricBracedFrame).validate_one(
+            str(file_path)
+        )
+
+        assert result.is_valid()
+        assert [m for name in names for m in messages(result.errors, name)] == []
 
     def test_processed_file_is_matched_through_its_id_prefix(self, tmp_path: Path):
         primary = self._record(tmp_path, "74")

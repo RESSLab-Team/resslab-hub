@@ -19,6 +19,9 @@ The app never serves a TIF. It reads the CDN (or the local `_webp` folder)
 and shows the SEM section of the drawer only when `has_sem` is `yes`
 (`DuctileFractureDetail.vue`).
 
+`has_sem` is mandatory in the database, but a contributor leaves it `NR`: the
+hub then stores `no` (`backend/resslab_hub/data/hub_filled.py`).
+
 Today: 36 coupons out of 102 have images.
 
 ## File names in the data repo
