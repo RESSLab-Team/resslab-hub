@@ -54,7 +54,11 @@ const CELLS: Record<string, string> = {
 }
 
 async function mountPanel(
-  props: Partial<{ database: 'cyclic' | 'braces'; cells: Record<string, string> }> = {}
+  props: Partial<{
+    database: 'cyclic' | 'braces' | 'residuals'
+    cells: Record<string, string>
+    files: CurationFile[]
+  }> = {}
 ) {
   const wrapper = mount(DataPreviewPanel, {
     props: {
@@ -191,5 +195,46 @@ describe('DataPreviewPanel submitted vs existing (#268)', () => {
 
     const compared = await withOverlay()
     expect(compared.find('.data-legend').text()).toContain('Existing (compared)')
+  })
+})
+
+describe('DataPreviewPanel residual stress distributions (#519)', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia())
+    fetchCurve.mockClear()
+  })
+
+  it('draws the submitted and the existing measurements as markers only', async () => {
+    loadFile.mockResolvedValueOnce('coordinate,residual_stress\n10,100\n50,-50')
+    const directory = 'residual_stresses/Distributions/Distributions_F1'
+    const wrapper = await mountPanel({
+      database: 'residuals',
+      cells: {},
+      files: [
+        {
+          path: `${directory}/RS-NEW.csv`,
+          kind: 'timeseries',
+          timeseries_dir: directory,
+          experiment_id: 'RS-NEW'
+        }
+      ] as CurationFile[]
+    })
+    const select = wrapper.findComponent({ name: 'ToolSelect' })
+    await select.vm.$emit('update:modelValue', 'MAT-1')
+    await flushPromises()
+
+    const all = series(wrapper)
+    expect(all.map((serie) => serie.name)).toEqual(['RS-NEW', 'MAT-1'])
+    for (const serie of all) {
+      expect(serie.showSymbol).toBe(true)
+      expect(serie.lineStyle?.width).toBe(0)
+    }
+    expect(all[0].itemStyle?.color).toBe(SUBMITTED_COLOR)
+  })
+
+  it('keeps the lines of the other databases', async () => {
+    const wrapper = await mountPanel()
+    expect(series(wrapper)[0].showSymbol).toBe(false)
+    expect(Number(series(wrapper)[0].lineStyle?.width)).toBeGreaterThan(0)
   })
 })
