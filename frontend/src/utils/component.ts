@@ -156,23 +156,24 @@ export function getHSSColumnImage(test_configuration: string): string {
 
 export const getEbfImage = (linkConfiguration: string): string => {
   let imageName = ''
-  switch (linkConfiguration) {
+  // The data writes the composite ones as TF2C, TF3c and TF4c.
+  switch (linkConfiguration.toUpperCase()) {
     case 'TF1':
       imageName = 'EBF_1.png'
       break
     case 'TF2':
       imageName = 'EBF_2.png'
       break
-    case 'TF2c':
+    case 'TF2C':
       imageName = 'EBF_3.png'
       break
-    case 'TF3c':
+    case 'TF3C':
       imageName = 'EBF_4.png'
       break
     case 'TF4':
       imageName = 'EBF_5.png'
       break
-    case 'TF4c':
+    case 'TF4C':
       imageName = 'EBF_6.png'
       break
     case 'TF5':
