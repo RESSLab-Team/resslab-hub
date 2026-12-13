@@ -35,4 +35,18 @@ describe('UnitChart legend', () => {
     expect(data[0].icon).toBeUndefined()
     expect(data[1].icon).toMatch(/^path:\/\//)
   })
+
+  it('gives a square to a series drawn as markers only (#519)', () => {
+    const legend = legendOf({
+      xAxis: { name: 'x' },
+      yAxis: { name: 'y' },
+      series: [
+        { type: 'line', name: 'measured', data: [[0, 1]], lineStyle: { width: 0 } },
+        { type: 'line', name: 'model', data: [[0, 1]], lineStyle: { width: 2 } }
+      ]
+    })
+    const data = legend.data as { itemStyle?: { borderWidth?: number } }[]
+    expect(data[0].itemStyle?.borderWidth).toBeGreaterThan(0)
+    expect(data[1].itemStyle).toBeUndefined()
+  })
 })
