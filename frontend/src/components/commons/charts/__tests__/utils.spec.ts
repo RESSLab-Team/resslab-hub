@@ -26,6 +26,8 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.restoreAllMocks()
+  // jsdom has no document.fonts, do not leave the fake one to the other specs.
+  Reflect.deleteProperty(document, 'fonts')
 })
 
 describe('measureTextWidth', () => {

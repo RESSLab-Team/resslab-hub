@@ -108,7 +108,11 @@ describe('DistributionBrush drag', () => {
     HTMLElement.prototype.setPointerCapture = () => undefined
     HTMLElement.prototype.releasePointerCapture = () => undefined
   })
-  afterEach(() => vi.unstubAllGlobals())
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    Reflect.deleteProperty(HTMLElement.prototype, 'setPointerCapture')
+    Reflect.deleteProperty(HTMLElement.prototype, 'releasePointerCapture')
+  })
 
   function mountTriax(modelValue: [number, number]) {
     const wrapper = mount(DistributionBrush, {

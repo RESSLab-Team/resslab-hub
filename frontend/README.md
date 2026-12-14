@@ -29,6 +29,12 @@ Run them from `frontend/`, or through the root `Makefile` (`make help`).
 | `pnpm run api`           | regenerate `src/backend/` from `../openapi.json` (use `make api` at the root, it regenerates the spec first)                                                                                        |
 | `pnpm run kpi:snapshot`  | refresh `src/assets/kpi-snapshot.json`, the home page numbers shown before the live fetch (hits production by default)                                                                              |
 
+The spec files share one environment (`isolate: false`), it is twice as fast.
+`vitest.setup.ts` cleans the modules, the storage, the page and the `vi.stubGlobal`
+stubs before each file. To fake a browser API, use `vi.stubGlobal`, not
+`window.x = ...`, or the next file gets the fake one. If a spec fails only in the
+full run, try random orders: `pnpm run test:unit run --sequence.shuffle.files`.
+
 Node 24 is the safe choice for the tests: Node 26 with the current jsdom kills
 the specs that import i18n.
 
