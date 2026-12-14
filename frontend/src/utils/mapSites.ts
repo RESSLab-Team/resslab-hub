@@ -6,6 +6,7 @@ import type { MapCategory, MapProgram, MapSite } from '@/backend'
 import siteNames from '@/assets/map-sites.json'
 import {
   getBraceImage,
+  getColumnBaseImage,
   getColumnMapImage,
   getConnectionSpecimenImage,
   getDuctileFractureImage,
@@ -232,8 +233,7 @@ export function programImage(program: Pick<MapProgram, 'category' | 'figure'>): 
       return figure ? getHSSColumnImage(figure) : ''
     case 'eccentric-braced-frame':
       return figure ? getEbfImage(figure) : ''
-    // No schematic yet (asked on resslab-hub-data#133).
     case 'column-bases':
-      return ''
+      return getColumnBaseImage(figure)
   }
 }

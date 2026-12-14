@@ -141,6 +141,18 @@ export function getColumnImage(
   return undefined
 }
 
+// The base plate from above: four anchor rods when fixed, two when pinned (#232).
+export function getColumnBaseImage(connection_type: string): string {
+  switch (connection_type) {
+    case 'Fixed':
+      return publicPath + 'img/column-bases/fixed.svg'
+    case 'Pinned':
+      return publicPath + 'img/column-bases/pinned.svg'
+    default:
+      return ''
+  }
+}
+
 export function getHSSColumnImage(test_configuration: string): string {
   if (test_configuration === '3PB') {
     return publicPath + 'img/hss/type/3_point_bending.jpg'

@@ -788,7 +788,8 @@
       "steel_column": "Steel grade (column)",
       "steel_base_plate": "Steel grade (base plate)",
       "steel_anchor_rod": "Steel grade (anchor rods)",
-      "measured_yield_stress_column": "Measured yield stress (column)"
+      "measured_yield_stress_column": "Measured yield stress (column)",
+      "caption_schematic": "column base, schematic top view"
     },
     "material": {
       "error_message": "The graph cannot be displayed because the input material model parameters are not available.",

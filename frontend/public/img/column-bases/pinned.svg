@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="2.5 2.5 19 19" fill="none" stroke="#212121">
+  <title>Pinned column base from above, two anchor rods, one on each side of the column web</title>
+  <rect x="3.5" y="3.5" width="17" height="17" stroke-width="0.3" fill="#ffffff"/>
+  <path d="M8 7.5 H16 M8 16.5 H16 M12 7.5 V16.5" stroke-width="0.9"/>
+  <circle cx="6" cy="12" r="0.9" fill="#212121" stroke="none"/>
+  <circle cx="18" cy="12" r="0.9" fill="#212121" stroke="none"/>
+</svg>

@@ -2,6 +2,8 @@
 import type { ColumnBaseModel } from '@/backend'
 import CommonDetail, { type DetailCarouselItem } from '@/components/commons/CommonDetail.vue'
 import PropertyItem from '@/components/commons/PropertyItem.vue'
+import ZoomableImage from '@/components/commons/ZoomableImage.vue'
+import { getColumnBaseImage } from '@/utils/component'
 import { useRecordFormat } from '@/composables/useRecordFormat'
 import { columnBasesApi } from '@/plugins/axios'
 import { computed, ref, watch } from 'vue'
@@ -132,6 +134,17 @@ watch(
       <property-item column="footing_material" :name="$t('detail.column_base.footing_material')">
         {{ columnBase.footing_material }}
       </property-item>
+      <div v-if="getColumnBaseImage(columnBase.connection_type)" class="cd-schematic my-4">
+        <div class="cd-schematic-frame cd-schematic-frame-sm">
+          <zoomable-image
+            :src="getColumnBaseImage(columnBase.connection_type)"
+            :alt="`${columnBase.connection_type} ${$t('detail.column_base.caption_schematic')}`"
+          />
+        </div>
+        <div class="cd-schematic-cap">
+          {{ columnBase.connection_type }} {{ $t('detail.column_base.caption_schematic') }}
+        </div>
+      </div>
     </template>
     <template #designation>
       <property-item column="steel_grade_col" :name="$t('detail.column_base.steel_column')">

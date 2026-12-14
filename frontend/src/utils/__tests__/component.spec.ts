@@ -1,5 +1,6 @@
 import {
   getBraceImage,
+  getColumnBaseImage,
   getColumnImage,
   getColumnMapImage,
   getConnectionSpecimenImage,
@@ -86,6 +87,17 @@ describe('component.getColumnImage', () => {
 
   it('returns undefined when nothing matches', () => {
     expect(getColumnImage('unknown', 'unknown', 'unknown')).toBeUndefined()
+  })
+})
+
+describe('component.getColumnBaseImage', () => {
+  it('has one sketch per connection type', () => {
+    expect(getColumnBaseImage('Fixed')).toMatch(/img\/column-bases\/fixed\.svg$/)
+    expect(getColumnBaseImage('Pinned')).toMatch(/img\/column-bases\/pinned\.svg$/)
+  })
+
+  it('returns an empty string for an unknown type', () => {
+    expect(getColumnBaseImage('something else')).toBe('')
   })
 })
 

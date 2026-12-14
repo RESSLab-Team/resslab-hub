@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="2.5 2.5 19 19" fill="none" stroke="#212121">
+  <title>Fixed column base from above, four anchor rods in the corners of the base plate</title>
+  <rect x="3.5" y="3.5" width="17" height="17" stroke-width="0.3" fill="#ffffff"/>
+  <path d="M8.5 8 H15.5 M8.5 16 H15.5 M12 8 V16" stroke-width="0.9"/>
+  <circle cx="6.25" cy="6.25" r="0.9" fill="#212121" stroke="none"/>
+  <circle cx="17.75" cy="6.25" r="0.9" fill="#212121" stroke="none"/>
+  <circle cx="6.25" cy="17.75" r="0.9" fill="#212121" stroke="none"/>
+  <circle cx="17.75" cy="17.75" r="0.9" fill="#212121" stroke="none"/>
+</svg>

@@ -499,7 +499,8 @@
       "steel_column": "Nuance d'acier (poteau)",
       "steel_base_plate": "Nuance d'acier (platine)",
       "steel_anchor_rod": "Nuance d'acier (tiges d'ancrage)",
-      "measured_yield_stress_column": "Limite d'élasticité mesurée (poteau)"
+      "measured_yield_stress_column": "Limite d'élasticité mesurée (poteau)",
+      "caption_schematic": ": pied de poteau vu de dessus (schéma)"
     },
     "material": {
       "error_message": "Le graphique ne peut pas être affiché car les paramètres du modèle de matériau ne sont pas disponibles.",

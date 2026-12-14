@@ -138,6 +138,9 @@ describe('mapSites.programImage', () => {
     expect(programImage({ category: MapCategory.EccentricBracedFrame, figure: 'TF1' })).toMatch(
       /EBF_1\.png$/
     )
+    expect(programImage({ category: MapCategory.ColumnBases, figure: 'Pinned' })).toMatch(
+      /column-bases\/pinned\.svg$/
+    )
   })
 
   it('returns an empty string when there is no schematic', () => {
