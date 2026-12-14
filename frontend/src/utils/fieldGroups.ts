@@ -451,7 +451,7 @@ export const FIELD_GROUPS: Record<DatabaseId, FieldGroupRule[]> = {
         'l_5t',
         'l_6t',
         'l_7t',
-        '_8t',
+        'l_8t',
         't_t',
         'l_1b',
         'l_2b',

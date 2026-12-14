@@ -75,7 +75,7 @@ class Brace(Base):  # type: ignore
     l_5t = Column(String, nullable=True)
     l_6t = Column(String, nullable=True)
     l_7t = Column(String, nullable=True)
-    _8t = Column(DecimalFloat, nullable=True)
+    l_8t = Column(DecimalFloat, nullable=True)
     t_t = Column(DecimalFloat, nullable=True)
     l_1b = Column(String, nullable=True)
     l_2b = Column(String, nullable=True)

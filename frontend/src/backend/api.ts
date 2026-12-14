@@ -173,6 +173,7 @@ export const BraceField = {
     L5t: 'l_5t',
     L6t: 'l_6t',
     L7t: 'l_7t',
+    L8t: 'l_8t',
     TT: 't_t',
     L1b: 'l_1b',
     L2b: 'l_2b',
@@ -252,6 +253,7 @@ export interface BraceModel {
     'l_5t': string | null;
     'l_6t': string | null;
     'l_7t': string | null;
+    'l_8t': number | null;
     't_t': number | null;
     'l_1b': string | null;
     'l_2b': string | null;
@@ -314,6 +316,7 @@ export const BraceNumberField = {
     FyM: 'fy_m',
     FUm: 'f_um',
     L4t: 'l_4t',
+    L8t: 'l_8t',
     TT: 't_t',
     L7b: 'l_7b',
     L8b: 'l_8b',
