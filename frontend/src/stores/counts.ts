@@ -228,8 +228,8 @@ export const useCountsStore = defineStore('counts', () => {
     countsSettled.value < Object.keys(fetcherFor).length
       ? 'loading'
       : countsFailed.value > 0
-      ? 'stale'
-      : 'live'
+        ? 'stale'
+        : 'live'
   )
 
   const total = computed<number | undefined>(() => {

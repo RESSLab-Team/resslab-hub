@@ -546,9 +546,7 @@ function noteFor(kind: TimeSeriesKind): string {
         </span>
         <span class="headline">
           <span v-for="column in headlineColumns" :key="column.name" class="headline-item">
-            <span class="k"
-              ><code class="col-name">{{ column.name }}</code></span
-            >
+            <span class="k"><code class="col-name">{{ column.name }}</code></span>
             <span class="v">{{ row.cells[column.name]?.trim() || '—' }}</span>
           </span>
         </span>
@@ -642,8 +640,7 @@ function noteFor(kind: TimeSeriesKind): string {
               <v-icon :icon="mdiAlertOutline" size="14" />
               <span>
                 <template v-if="issue.column"
-                  ><code class="col-name">{{ issue.column }}</code
-                  >:
+                  ><code class="col-name">{{ issue.column }}</code>:
                 </template>
                 <template v-else-if="issue.kindKey">
                   {{ $t(`contribute.timeseries.kind.${issue.kindKey}`) }}:
@@ -692,8 +689,7 @@ function noteFor(kind: TimeSeriesKind): string {
                   <v-icon :icon="mdiBellOffOutline" size="14" />
                   <span>
                     <template v-if="issue.column">
-                      <code class="col-name">{{ issue.column }}</code
-                      >:
+                      <code class="col-name">{{ issue.column }}</code>:
                     </template>
                     <template v-else-if="issue.kindKey">
                       {{ $t(`contribute.timeseries.kind.${issue.kindKey}`) }}:

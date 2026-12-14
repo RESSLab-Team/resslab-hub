@@ -229,7 +229,7 @@ const actualOption = computed<EChartsOption>(() => {
           v[0] / xRatio.value,
           v[1] / yRatio.value
         ])
-      } as SeriesOption)
+      }) as SeriesOption
   )
   return merged
 })

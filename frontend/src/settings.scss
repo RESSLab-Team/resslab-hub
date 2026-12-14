@@ -23,120 +23,119 @@
   // The kept groups drop their responsive breakpoint variants (mb-sm-*, …,
   // a 6× multiplier) — none is used; restore with `responsive: true` if one
   // ever is.
-  $utilities:
-    (
-      'align-items': (
-        responsive: false
-      ),
-      'display': (
-        responsive: false
-      ),
-      'flex-wrap': (
-        responsive: false
-      ),
-      'gap': (
-        responsive: false
-      ),
-      'justify-content': (
-        responsive: false
-      ),
-      'margin-bottom': (
-        responsive: false
-      ),
-      'margin-left': (
-        responsive: false
-      ),
-      'margin-top': (
-        responsive: false
-      ),
-      'margin-x': (
-        responsive: false
-      ),
-      'margin-y': (
-        responsive: false
-      ),
-      'padding': (
-        responsive: false
-      ),
-      'padding-bottom': (
-        responsive: false
-      ),
-      'padding-x': (
-        responsive: false
-      ),
-      'text-align': (
-        responsive: false
-      ),
-      'typography': (
-        responsive: false
-      ),
-      'align-content': false,
-      'align-self': false,
-      'border': false,
-      'border-bottom': false,
-      'border-current': false,
-      'border-end': false,
-      'border-opacity': false,
-      'border-start': false,
-      'border-style': false,
-      'border-top': false,
-      'bottom': false,
-      'cursor': false,
-      'flex': false,
-      'flex-direction': false,
-      'flex-grow': false,
-      'flex-shrink': false,
-      'float': false,
-      'float:ltr': false,
-      'float:rtl': false,
-      'font-italic': false,
-      'gap-column': false,
-      'gap-row': false,
-      'height': false,
-      'height-screen': false,
-      'justify-items': false,
-      'left': false,
-      'margin': false,
-      'margin-end': false,
-      'margin-right': false,
-      'margin-start': false,
-      'negative-margin': false,
-      'negative-margin-bottom': false,
-      'negative-margin-end': false,
-      'negative-margin-left': false,
-      'negative-margin-right': false,
-      'negative-margin-start': false,
-      'negative-margin-top': false,
-      'negative-margin-x': false,
-      'negative-margin-y': false,
-      'opacity': false,
-      'order': false,
-      'overflow': false,
-      'overflow-wrap': false,
-      'overflow-x': false,
-      'overflow-y': false,
-      'padding-end': false,
-      'padding-left': false,
-      'padding-right': false,
-      'padding-start': false,
-      'padding-top': false,
-      'padding-y': false,
-      'position': false,
-      'right': false,
-      'rounded': false,
-      'rounded-bottom': false,
-      'rounded-bottom-end': false,
-      'rounded-bottom-start': false,
-      'rounded-end': false,
-      'rounded-start': false,
-      'rounded-top': false,
-      'rounded-top-end': false,
-      'rounded-top-start': false,
-      'text-decoration': false,
-      'text-mono': false,
-      'text-overflow': false,
-      'top': false,
-      'white-space': false,
-      'width': false
-    )
+  $utilities: (
+    'align-items': (
+      responsive: false
+    ),
+    'display': (
+      responsive: false
+    ),
+    'flex-wrap': (
+      responsive: false
+    ),
+    'gap': (
+      responsive: false
+    ),
+    'justify-content': (
+      responsive: false
+    ),
+    'margin-bottom': (
+      responsive: false
+    ),
+    'margin-left': (
+      responsive: false
+    ),
+    'margin-top': (
+      responsive: false
+    ),
+    'margin-x': (
+      responsive: false
+    ),
+    'margin-y': (
+      responsive: false
+    ),
+    'padding': (
+      responsive: false
+    ),
+    'padding-bottom': (
+      responsive: false
+    ),
+    'padding-x': (
+      responsive: false
+    ),
+    'text-align': (
+      responsive: false
+    ),
+    'typography': (
+      responsive: false
+    ),
+    'align-content': false,
+    'align-self': false,
+    'border': false,
+    'border-bottom': false,
+    'border-current': false,
+    'border-end': false,
+    'border-opacity': false,
+    'border-start': false,
+    'border-style': false,
+    'border-top': false,
+    'bottom': false,
+    'cursor': false,
+    'flex': false,
+    'flex-direction': false,
+    'flex-grow': false,
+    'flex-shrink': false,
+    'float': false,
+    'float:ltr': false,
+    'float:rtl': false,
+    'font-italic': false,
+    'gap-column': false,
+    'gap-row': false,
+    'height': false,
+    'height-screen': false,
+    'justify-items': false,
+    'left': false,
+    'margin': false,
+    'margin-end': false,
+    'margin-right': false,
+    'margin-start': false,
+    'negative-margin': false,
+    'negative-margin-bottom': false,
+    'negative-margin-end': false,
+    'negative-margin-left': false,
+    'negative-margin-right': false,
+    'negative-margin-start': false,
+    'negative-margin-top': false,
+    'negative-margin-x': false,
+    'negative-margin-y': false,
+    'opacity': false,
+    'order': false,
+    'overflow': false,
+    'overflow-wrap': false,
+    'overflow-x': false,
+    'overflow-y': false,
+    'padding-end': false,
+    'padding-left': false,
+    'padding-right': false,
+    'padding-start': false,
+    'padding-top': false,
+    'padding-y': false,
+    'position': false,
+    'right': false,
+    'rounded': false,
+    'rounded-bottom': false,
+    'rounded-bottom-end': false,
+    'rounded-bottom-start': false,
+    'rounded-end': false,
+    'rounded-start': false,
+    'rounded-top': false,
+    'rounded-top-end': false,
+    'rounded-top-start': false,
+    'text-decoration': false,
+    'text-mono': false,
+    'text-overflow': false,
+    'top': false,
+    'white-space': false,
+    'width': false
+  )
 );

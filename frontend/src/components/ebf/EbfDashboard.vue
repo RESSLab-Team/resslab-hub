@@ -46,8 +46,8 @@ const parallelFilterFields: string[] = [
     typeof f.id === 'string'
       ? [f.id]
       : 'dividend' in f.id
-      ? [`${f.id.dividend}/${f.id.divisor}`]
-      : []
+        ? [`${f.id.dividend}/${f.id.divisor}`]
+        : []
   )
 ]
 // Computed, so the section labels follow a language switch.

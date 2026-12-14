@@ -117,7 +117,7 @@ describe('DistributionBrush drag', () => {
     })
     const overlay = wrapper.find('.dist-brush__overlay')
     overlay.element.getBoundingClientRect = () =>
-      ({ left: 0, top: 0, width: 400, height: 40, right: 400, bottom: 40 } as DOMRect)
+      ({ left: 0, top: 0, width: 400, height: 40, right: 400, bottom: 40 }) as DOMRect
     return { wrapper, overlay }
   }
 

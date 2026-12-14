@@ -13,7 +13,7 @@ let fontListeners: Array<() => void>
 beforeEach(() => {
   measureText = vi.fn((text: string) => ({ width: text.length * 10 }))
   vi.spyOn(document, 'createElement').mockImplementation(
-    () => ({ getContext: () => ({ font: '', measureText }) } as unknown as HTMLElement)
+    () => ({ getContext: () => ({ font: '', measureText }) }) as unknown as HTMLElement
   )
   fontListeners = []
   Object.defineProperty(document, 'fonts', {
@@ -63,7 +63,7 @@ describe('measureTextWidth', () => {
 
 describe('buildFigureTooltipFormatter', () => {
   const params = (name: string, value: number) =>
-    ({ name, value, data: { originalName: name } } as unknown as CallbackDataParams)
+    ({ name, value, data: { originalName: name } }) as unknown as CallbackDataParams
 
   it('marks the hovered category with a square colour chip', async () => {
     const { buildFigureTooltipFormatter } = await loadUtils()
@@ -129,7 +129,7 @@ describe('buildFigureTooltipFormatter', () => {
 describe('buildFigureTooltipPosition', () => {
   // A dashboard chart cell: 480x100, sitting `top` px down the window.
   const chartRect = (top: number) =>
-    ({ left: 40, top, right: 520, bottom: top + 100, width: 480, height: 100 } as DOMRect)
+    ({ left: 40, top, right: 520, bottom: top + 100, width: 480, height: 100 }) as DOMRect
   const size = {
     contentSize: [240, 300] as [number, number],
     viewSize: [480, 100] as [number, number]
@@ -176,7 +176,7 @@ describe('buildFigureTooltipPosition', () => {
 
 describe('buildAxisTooltipFormatter', () => {
   const row = (seriesName: string, value: number, color: string) =>
-    ({ seriesName, value, color, axisValueLabel: '2021' } as unknown as CallbackDataParams)
+    ({ seriesName, value, color, axisValueLabel: '2021' }) as unknown as CallbackDataParams
 
   it('titles with the axis value and lists a square chip per series', async () => {
     const { buildAxisTooltipFormatter } = await loadUtils()

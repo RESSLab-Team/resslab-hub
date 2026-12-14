@@ -102,7 +102,9 @@ const { t } = useI18n({ useScope: 'global' })
   text-align: left;
   white-space: nowrap;
   cursor: pointer;
-  transition: color var(--t-fast), background var(--t-fast);
+  transition:
+    color var(--t-fast),
+    background var(--t-fast);
 }
 .ml-lg:hover {
   background: var(--bg-subtle);
@@ -166,7 +168,9 @@ const { t } = useI18n({ useScope: 'global' })
   font-size: 12px;
   white-space: nowrap;
   cursor: pointer;
-  transition: border-color var(--t-fast), color var(--t-fast);
+  transition:
+    border-color var(--t-fast),
+    color var(--t-fast);
 }
 .ml-chip:hover {
   border-color: var(--fg);

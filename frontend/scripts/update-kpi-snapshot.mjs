@@ -70,7 +70,7 @@ const snapshot = {
   sources: Object.fromEntries(entries.map(([id], index) => [id, sourceValues[index]])),
   universities: new Set(universityResponses.flatMap((rows) => rows.map((row) => row.names))).size,
   // -1 means Google Analytics is unavailable — keep the last known value.
-  users: usersRaw >= 0 ? usersRaw : previous.users ?? null
+  users: usersRaw >= 0 ? usersRaw : (previous.users ?? null)
 }
 
 await writeFile(OUT, JSON.stringify(snapshot, null, 2) + '\n')

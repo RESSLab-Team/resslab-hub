@@ -881,7 +881,7 @@ function downloadZip(): void {
                         <v-select
                           v-else-if="header.options"
                           v-bind="vInputBind"
-                          :model-value="(columnSearches[header.key] as string)"
+                          :model-value="columnSearches[header.key] as string"
                           :label="$t('commons.filter')"
                           :multiple="header.multiple"
                           :items="header.options"
