@@ -123,6 +123,28 @@ it, and `fieldGroups.spec.ts` fails on a column with none.
 | Loading details | 3 | `l_p_typ`, `n_d_n_pl_ten`, `n_d_n_pl_comp` |
 | Measured response | 1 | `fail_mode` |
 
+## Column bases, 136 columns in 14 groups
+
+The lab sent its own groups with the data (#232). They were renamed or merged
+into the 14 below (resslab-hub-data#133). Only the SI columns are in the Hub.
+
+| Group | n | Columns |
+|---|---:|---|
+| Experimental program details | 11 | `id`, `experimental_program`, `date`, `specimen_designation`, `region`, `connection_type`, `latitude`, `longitude`, `reference`, `link`, `data_curation_status` |
+| Loading details | 3 | `p_kn`, `lateral_loading_direction`, `lateral_loading_protocol` |
+| Column section properties | 17 | `column_section`, `column_shape`, `measured_geo_col`, and every `*_col_mm*` (`l_col_mm`, `d_col_mm`, `a_col_mm2`, `i_x_col_mm4`, ...) |
+| Column material properties | 7 | `steel_grade_col`, `notes_col_mat`, and every `*_col_mpa` |
+| Base plate geometric properties | 5 | `t_p_bp_mm`, `n_bp_mm`, `b_bp_mm`, `g_n_bp_mm`, `g_b_bp_mm` |
+| Base plate material properties | 8 | `steel_grade_bp`, `notes_bp_mat`, `additional_notes_bp`, and every `*_bp_mpa` |
+| Anchor rod geometric properties | 10 | `total_num_ar`, `num_outer_row_ar`, `ar_pattern`, `d_ar_mm`, `a_s_ar_mm2`, `embedment_type`, `l_ar_full_mm`, `l_ar_mm`, `l_b_ar_mm`, `notes_ar_geo` |
+| Anchor rod material properties | 8 | `steel_grade_ar`, `notes_ar_mat`, `additional_notes_ar`, and every `*_ar_mpa` |
+| Concrete footing geometric properties | 6 | `l_cf_mm`, `w_cf_mm`, `d_cf_mm`, `a_2_aci_mm2`, `a_2_ec_mm2`, `notes_cf_geo` |
+| Concrete footing material properties | 6 | `footing_material`, `f_c_n_cf_mpa`, `f_c_m_cf_mpa`, `e_m_cf_mpa`, `notes_cf_mat`, `steel_reinforcement_detail` |
+| Grout layer properties | 5 | every column with `grout` in its name |
+| Nut and washer properties | 13 | `h_nut_mm`, `notes_nut_geo`, `steel_grade_nut`, the `d_w_*`, `h_w_*`, `w_w_*` washer sizes and the `notes_washer_*` |
+| Weld details | 25 | every `weld_*`, `alpha_*`, the `f_`, `s_`, `z_` sizes of the flange, web and HSS welds, and `notes_weld_wf_fla` |
+| Measured response | 12 | `initial_lateral_loading_direction`, `m_ori`, `theta_ori_base`, `beta_m`, `m_y_m`, `theta_y_base`, `m_c_m`, `theta_c_base`, `m_f`, `theta_f_base`, `theta_base_max`, `notes_extracted_parameters` |
+
 ## Cyclic coupons, 76 columns in 7 groups
 
 | Group | n | Columns |
