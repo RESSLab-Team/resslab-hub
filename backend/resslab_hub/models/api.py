@@ -481,7 +481,7 @@ class BraceModel(ApiModel):
     l_5t: Optional[str]
     l_6t: Optional[str]
     l_7t: Optional[str]
-    _8t: Optional[float]
+    l_8t: Optional[float]
     t_t: Optional[float]
     l_1b: Optional[str]
     l_2b: Optional[str]

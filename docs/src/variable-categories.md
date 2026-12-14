@@ -89,7 +89,7 @@ it, and `fieldGroups.spec.ts` fails on a column with none.
 | Specimen details | 5 | `configuration`, `brace_angle`, `l_b`, `l_b_clear`, `boundary_condition` |
 | Material properties | 5 | `steel`, `e`, `f_yn`, `fy_m`, `f_um` |
 | Brace member geometric properties | 5 | `l_c`, `l_c_theory`, `k_assumed`, `kl_r`, `kl_r_theory` |
-| Gusset plate dimensions | 18 | `l_1t`, `l_2t`, `l_3t`, `l_4t`, `l_5t`, `l_6t`, `l_7t`, `_8t`, `t_t`, `l_1b`, `l_2b`, `l_3b`, `l_4b`, `l_5b`, `l_6b`, `l_7b`, `l_8b`, `t_b` |
+| Gusset plate dimensions | 18 | `l_1t`, `l_2t`, `l_3t`, `l_4t`, `l_5t`, `l_6t`, `l_7t`, `l_8t`, `t_t`, `l_1b`, `l_2b`, `l_3b`, `l_4b`, `l_5b`, `l_6b`, `l_7b`, `l_8b`, `t_b` |
 | Gusset plate material properties | 4 | `steel_gp`, `f_yn_gp`, `f_ym_gp`, `f_um_gp` |
 | Connection detailing | 8 | `weld_type`, `l_weld`, `t_weld`, `stick_space`, `nub_bolts`, `bolt_size`, `bolt_mat`, `reinforcement_pl` |
 | Loading details | 1 | `loading_protocol` |
