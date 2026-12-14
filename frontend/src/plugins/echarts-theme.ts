@@ -22,6 +22,12 @@ import { colorPalette } from '@/utils/palette'
 // (e.g. laying the legend out inline after a title — see DoubleChart.vue).
 export const SANS = "'Suisse Int\\'l', 'SuisseIntl', Arial, 'Helvetica Neue', Helvetica, sans-serif"
 
+/**
+ * A line series drawn as points only: measured values with nothing known
+ * between them (#519). The theme gives the marker.
+ */
+export const MARKERS_ONLY = { showSymbol: true, lineStyle: { width: 0 } }
+
 // Also exported for charts that must restate axis chrome locally because a
 // theme default outranks their component (e.g. SimpleParallelChart: the
 // theme's valueAxis hides axisLine, which would drop every parallel spine).

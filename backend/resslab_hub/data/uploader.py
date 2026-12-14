@@ -36,6 +36,7 @@ from sqlalchemy.orm import sessionmaker
 from resslab_hub.data.common import get_abs_path, get_file_encoding, is_empty_row
 from resslab_hub.data.count_flags import COUNT_FLAGS, recompute_count_flags
 from resslab_hub.data.curation_status import ALLOWED, STATUS_COLUMN, UNVERIFIED
+from resslab_hub.data.hub_filled import HUB_FILLED
 from resslab_hub.data.not_reported import (
     NOT_REPORTED_COLUMN,
     is_not_reported,
@@ -407,6 +408,8 @@ class TableUploader(Uploader):
         index = headers.index(column.key or "")
         value = row[index]
 
+        if column.key in HUB_FILLED and value.upper() in ("", "NA", "NR", "NAN"):
+            return HUB_FILLED[column.key]
         if value == "":
             if isinstance(column.type, String):
                 return ""

@@ -52,6 +52,11 @@ export interface TimeSeriesKind {
    * component models are fitted on); the rest is welcome when measured.
    */
   required: boolean
+  /**
+   * Separate measurements, not a continuous record: a chart draws the points
+   * only, with no line between them (#519).
+   */
+  markers?: boolean
   /** Archive filename stem for a specimen id; `<id>` unless overridden. */
   fileStem?: (id: string) => string
 }
@@ -179,19 +184,22 @@ export const TIME_SERIES_KINDS: Partial<Record<DatabaseId, TimeSeriesKind[]>> = 
       key: 'distribution_f1',
       directory: 'residual_stresses/Distributions/Distributions_F1',
       columns: [COORDINATE, RESIDUAL_STRESS],
-      required: false
+      required: false,
+      markers: true
     },
     {
       key: 'distribution_f2',
       directory: 'residual_stresses/Distributions/Distributions_F2',
       columns: [COORDINATE, RESIDUAL_STRESS],
-      required: false
+      required: false,
+      markers: true
     },
     {
       key: 'distribution_w1',
       directory: 'residual_stresses/Distributions/Distributions_W1',
       columns: [COORDINATE, RESIDUAL_STRESS],
-      required: false
+      required: false,
+      markers: true
     },
     {
       key: 'qp_coefficient',

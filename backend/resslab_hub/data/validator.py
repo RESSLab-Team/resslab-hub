@@ -43,6 +43,7 @@ from resslab_hub.data.common import (
 )
 from resslab_hub.data.count_flags import COUNT_FLAGS
 from resslab_hub.data.curation_status import ALLOWED, STATUS_COLUMN, VERIFIED
+from resslab_hub.data.hub_filled import optional_for_contributor
 from resslab_hub.data.not_reported import NOT_REPORTED_COLUMN
 from resslab_hub.data.residual_stress_qp import (
     BUILT_UP_QP_COLUMNS,
@@ -568,8 +569,9 @@ class TableValidator(Validator):
         ``NA`` (not applicable) and ``NR`` (not reported) are accepted in a
         nullable column. In a mandatory column they become NULL at upload and
         the whole file is skipped, except for text columns where they are
-        stored as words. Returns True when the cell holds no value, so the
-        caller skips the type checks.
+        stored as words. A column the Hub fills counts as nullable here.
+        Returns True when the cell holds no value, so the caller skips the
+        type checks.
         """
         text = (value or "").strip()
         marker = text.upper()
@@ -577,9 +579,10 @@ class TableValidator(Validator):
             return False
 
         is_text = isinstance(column.type, String)
+        optional = optional_for_contributor(column.key, column.nullable)
 
         if not text:
-            if column.nullable:
+            if optional:
                 result.add_warning(
                     row,
                     column.key,
@@ -596,7 +599,7 @@ class TableValidator(Validator):
             return True
 
         if marker == "NAN":
-            if column.nullable:
+            if optional:
                 result.add_warning(
                     row,
                     column.key,
@@ -613,7 +616,7 @@ class TableValidator(Validator):
                 )
             return True
 
-        if column.nullable:
+        if optional:
             return True
 
         if is_text:

@@ -2,6 +2,7 @@
 //Removing warning for unused variables as they might be used in the future
 //They exist in the matlab code and might be used in the future
 import type { ResidualStressModel } from '@/backend'
+import { MARKERS_ONLY } from '@/plugins/echarts-theme'
 import i18n from '@/plugins/i18n'
 import { colorPalette } from '@/utils/vuetify'
 import type { LineSeriesOption } from 'echarts'
@@ -310,19 +311,12 @@ export function createLineSeries(
   const flangeSeries = [
     {
       name: i18n.global.t('enum.measuredResidualStresses') + (flange_nr_data == 2 ? ' F1' : ''),
-      showSymbol: true,
-      lineStyle: {
-        width: 3
-      },
-
+      ...MARKERS_ONLY,
       data: distributionF1.map((x) => [b ? x[0] - b / 2 : x[0], x[1]])
     },
     {
       name: i18n.global.t('enum.measuredResidualStressesF2'),
-      showSymbol: true,
-      lineStyle: {
-        width: 3
-      },
+      ...MARKERS_ONLY,
       color: colorPalette.at(-1),
       data:
         flange_nr_data > 1 && distributionF2
@@ -389,11 +383,7 @@ export function createLineSeries(
   const webSeries = [
     {
       name: i18n.global.t('enum.measuredResidualStresses'),
-      showSymbol: true,
-      lineStyle: {
-        width: 3
-      },
-      triggerLineEvent: true,
+      ...MARKERS_ONLY,
       data: distributionW1.map((y) => y.reverse())
     },
     {

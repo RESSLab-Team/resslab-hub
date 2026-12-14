@@ -7,6 +7,7 @@ import DataLegend, { type DataLegendItem } from '@/components/curation/DataLegen
 import {
   countFieldsFor,
   curveSourceFor,
+  EXISTING_MARKER_SIZE,
   EXISTING_OPACITY,
   EXISTING_WIDTH,
   fetchCurve,
@@ -16,7 +17,7 @@ import {
 } from '@/components/curation/curves'
 import { GHOST_CONFIGS } from '@/components/curation/ghost'
 import { useDataset } from '@/composables/useDataset'
-import { INK } from '@/plugins/echarts-theme'
+import { INK, MARKERS_ONLY } from '@/plugins/echarts-theme'
 import { kindForFile } from '@/utils/curation'
 import {
   missingUvcColumns,
@@ -66,6 +67,8 @@ const UVC_KIND = 'stress_strain'
 interface Preview {
   path: string
   kindKey?: string
+  /** Drawn as points with no line (`TimeSeriesKind.markers`). */
+  markers: boolean
   title: string
   xAxisName: string
   yAxisName: string
@@ -103,6 +106,7 @@ function buildPreview(file: CurationFile, text: string): Preview | null {
   return {
     path: file.path,
     kindKey: kind?.key,
+    markers: kind?.markers ?? false,
     title: kindLabel(kind?.key),
     xAxisName: headers[xIndex] ?? '',
     yAxisName: headers[yIndex] ?? '',
@@ -112,8 +116,12 @@ function buildPreview(file: CurationFile, text: string): Preview | null {
       {
         name: specimenId(file),
         data,
-        showSymbol: false,
-        lineStyle: { color: SUBMITTED_COLOR, width: SUBMITTED_WIDTH },
+        ...(kind?.markers
+          ? MARKERS_ONLY
+          : {
+              showSymbol: false,
+              lineStyle: { color: SUBMITTED_COLOR, width: SUBMITTED_WIDTH }
+            }),
         itemStyle: { color: SUBMITTED_COLOR },
         z: 3
       }
@@ -314,8 +322,12 @@ const charts = computed(() =>
       overlays.push({
         name: id,
         data,
-        showSymbol: false,
-        lineStyle: { color, width: EXISTING_WIDTH, opacity: EXISTING_OPACITY },
+        ...(preview.markers
+          ? { ...MARKERS_ONLY, symbolSize: EXISTING_MARKER_SIZE }
+          : {
+              showSymbol: false,
+              lineStyle: { color, width: EXISTING_WIDTH, opacity: EXISTING_OPACITY }
+            }),
         itemStyle: { color, opacity: EXISTING_OPACITY },
         z: 1
       })

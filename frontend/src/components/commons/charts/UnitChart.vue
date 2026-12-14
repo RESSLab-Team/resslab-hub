@@ -78,12 +78,21 @@ function axisLabelFormatter(compact: boolean) {
 // and fills it with the series colour, like the plain `rect`.
 const DASHED_SWATCH = 'path://M0,0h5v2h-5z M6.5,0h5v2h-5z M13,0h5v2h-5z'
 
-/** Legend entries in series order, with a dashed swatch for dashed series. */
+// A series drawn as points only (MARKERS_ONLY) gets a square, like its markers.
+// The swatch box is only 2px high, so the square is a 2px one plus its border.
+const MARKER_SWATCH = {
+  icon: 'path://M0,0h2v2h-2z',
+  itemStyle: { borderColor: 'auto', borderWidth: 5 },
+  inactiveBorderWidth: 5
+}
+
+/** Legend entries in series order, with a swatch that looks like the series. */
 function legendData(series: SeriesOption[] | undefined) {
   return (series ?? [])
     .filter((serie) => serie.name !== undefined)
     .map((serie) => {
-      const lineStyle = (serie as { lineStyle?: { type?: unknown } }).lineStyle
+      const lineStyle = (serie as { lineStyle?: { type?: unknown; width?: unknown } }).lineStyle
+      if (lineStyle?.width === 0) return { name: String(serie.name), ...MARKER_SWATCH }
       return lineStyle?.type === 'dashed'
         ? { name: String(serie.name), icon: DASHED_SWATCH }
         : { name: String(serie.name) }
