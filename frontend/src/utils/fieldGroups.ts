@@ -639,7 +639,7 @@ export const FIELD_GROUPS: Record<DatabaseId, FieldGroupRule[]> = {
     },
     {
       id: 'loading_details',
-      match: ['p_kn', 'lateral_loading_direction', 'lateral_loading_protocol']
+      match: ['p_kn', 'p_kn_c', 'p_kn_t', 'lateral_loading_direction', 'lateral_loading_protocol']
     },
     {
       id: 'column_section_properties',

@@ -352,6 +352,8 @@ export const ColumnBaseField = {
     Region: 'region',
     ConnectionType: 'connection_type',
     PKn: 'p_kn',
+    PKnC: 'p_kn_c',
+    PKnT: 'p_kn_t',
     LateralLoadingDirection: 'lateral_loading_direction',
     LateralLoadingProtocol: 'lateral_loading_protocol',
     ColumnSection: 'column_section',
@@ -497,6 +499,8 @@ export interface ColumnBaseModel {
     'region': string | null;
     'connection_type': string;
     'p_kn': number | null;
+    'p_kn_c': number | null;
+    'p_kn_t': number | null;
     'lateral_loading_direction': string;
     'lateral_loading_protocol': string;
     'column_section': string;
@@ -634,6 +638,8 @@ export interface ColumnBaseModel {
 export const ColumnBaseNumberField = {
     Date: 'date',
     PKn: 'p_kn',
+    PKnC: 'p_kn_c',
+    PKnT: 'p_kn_t',
     LColMm: 'l_col_mm',
     DColMm: 'd_col_mm',
     TWColMm: 't_w_col_mm',

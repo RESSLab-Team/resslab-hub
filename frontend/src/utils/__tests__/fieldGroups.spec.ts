@@ -107,10 +107,10 @@ describe('fieldGroups: group sizes', () => {
     })
   })
 
-  it('splits the 135 columns of column bases into fourteen groups', () => {
+  it('splits the 137 columns of column bases into fourteen groups', () => {
     expect(tally('column-bases')).toEqual({
       experimental_program_details: 10,
-      loading_details: 3,
+      loading_details: 5,
       column_section_properties: 17,
       column_material_properties: 7,
       base_plate_geometric_properties: 5,

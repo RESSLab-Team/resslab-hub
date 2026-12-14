@@ -10053,6 +10053,8 @@
           "region",
           "connection_type",
           "p_kn",
+          "p_kn_c",
+          "p_kn_t",
           "lateral_loading_direction",
           "lateral_loading_protocol",
           "column_section",
@@ -10231,6 +10233,28 @@
               }
             ],
             "title": "P Kn"
+          },
+          "p_kn_c": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P Kn C"
+          },
+          "p_kn_t": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P Kn T"
           },
           "lateral_loading_direction": {
             "type": "string",
@@ -11599,6 +11623,8 @@
           "region",
           "connection_type",
           "p_kn",
+          "p_kn_c",
+          "p_kn_t",
           "lateral_loading_direction",
           "lateral_loading_protocol",
           "column_section",
@@ -11739,6 +11765,8 @@
         "enum": [
           "date",
           "p_kn",
+          "p_kn_c",
+          "p_kn_t",
           "l_col_mm",
           "d_col_mm",
           "t_w_col_mm",

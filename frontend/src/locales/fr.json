@@ -489,6 +489,8 @@
       "loading_protocol": "Protocole de chargement",
       "loading_direction": "Direction du chargement",
       "axial_load": "Charge axiale",
+      "axial_load_compression": "Charge axiale, compression maximale",
+      "axial_load_tension": "Charge axiale, traction maximale",
       "column_section": "Section du poteau",
       "base_plate_thickness": "Épaisseur de la platine",
       "anchor_rod_pattern": "Disposition des tiges d'ancrage",
