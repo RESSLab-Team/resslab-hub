@@ -778,6 +778,8 @@
       "loading_protocol": "Loading protocol",
       "loading_direction": "Loading direction",
       "axial_load": "Axial load",
+      "axial_load_compression": "Axial load, max compression",
+      "axial_load_tension": "Axial load, max tension",
       "column_section": "Column section",
       "base_plate_thickness": "Base plate thickness",
       "anchor_rod_pattern": "Anchor rod pattern",

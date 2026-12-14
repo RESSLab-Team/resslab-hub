@@ -775,6 +775,8 @@
     "region",
     "connection_type",
     "p_kn",
+    "p_kn_c",
+    "p_kn_t",
     "lateral_loading_direction",
     "lateral_loading_protocol",
     "column_section",

@@ -1182,6 +1182,8 @@ class ColumnBaseModel(ApiModel):
     region: Optional[str]
     connection_type: str
     p_kn: Optional[float]
+    p_kn_c: Optional[float]
+    p_kn_t: Optional[float]
     lateral_loading_direction: str
     lateral_loading_protocol: str
     column_section: str

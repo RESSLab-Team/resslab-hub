@@ -56,6 +56,8 @@ class ColumnBase(Base):  # type: ignore
     region = Column(String, nullable=True)
     connection_type = Column(String, nullable=False)
     p_kn = Column(DecimalFloat, nullable=True)
+    p_kn_c = Column(DecimalFloat, nullable=True)
+    p_kn_t = Column(DecimalFloat, nullable=True)
     lateral_loading_direction = Column(String, nullable=False)
     lateral_loading_protocol = Column(String, nullable=False)
     column_section = Column(String, nullable=False)

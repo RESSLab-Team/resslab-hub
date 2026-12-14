@@ -123,7 +123,7 @@ it, and `fieldGroups.spec.ts` fails on a column with none.
 | Loading details | 3 | `l_p_typ`, `n_d_n_pl_ten`, `n_d_n_pl_comp` |
 | Measured response | 1 | `fail_mode` |
 
-## Column bases, 136 columns in 14 groups
+## Column bases, 138 columns in 14 groups
 
 The lab sent its own groups with the data (#232). They were renamed or merged
 into the 14 below (resslab-hub-data#133). Only the SI columns are in the Hub.
@@ -131,7 +131,7 @@ into the 14 below (resslab-hub-data#133). Only the SI columns are in the Hub.
 | Group | n | Columns |
 |---|---:|---|
 | Experimental program details | 11 | `id`, `experimental_program`, `date`, `specimen_designation`, `region`, `connection_type`, `latitude`, `longitude`, `reference`, `link`, `data_curation_status` |
-| Loading details | 3 | `p_kn`, `lateral_loading_direction`, `lateral_loading_protocol` |
+| Loading details | 5 | `p_kn`, `p_kn_c`, `p_kn_t`, `lateral_loading_direction`, `lateral_loading_protocol` |
 | Column section properties | 17 | `column_section`, `column_shape`, `measured_geo_col`, and every `*_col_mm*` (`l_col_mm`, `d_col_mm`, `a_col_mm2`, `i_x_col_mm4`, ...) |
 | Column material properties | 7 | `steel_grade_col`, `notes_col_mat`, and every `*_col_mpa` |
 | Base plate geometric properties | 5 | `t_p_bp_mm`, `n_bp_mm`, `b_bp_mm`, `g_n_bp_mm`, `g_b_bp_mm` |

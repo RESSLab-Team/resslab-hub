@@ -4,7 +4,7 @@ import CommonDetail, { type DetailCarouselItem } from '@/components/commons/Comm
 import PropertyItem from '@/components/commons/PropertyItem.vue'
 import { useRecordFormat } from '@/composables/useRecordFormat'
 import { columnBasesApi } from '@/plugins/axios'
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n({ useScope: 'global' })
@@ -14,6 +14,16 @@ const props = defineProps<{
 }>()
 
 const formatNumber = useRecordFormat('column-bases')
+
+/**
+ * The axial load varied during the test: `p_kn` is empty, and the maximum
+ * compression and tension are in their own columns (#232).
+ */
+const hasVaryingAxialLoad = computed(
+  () =>
+    props.columnBase.p_kn == null &&
+    (props.columnBase.p_kn_c != null || props.columnBase.p_kn_t != null)
+)
 const emit = defineEmits<{
   (e: 'close'): void
 }>()
@@ -78,7 +88,25 @@ watch(
       >
         {{ columnBase.lateral_loading_direction }}
       </property-item>
-      <property-item column="p_kn" :name="$t('detail.column_base.axial_load')" unit="kN">
+      <template v-if="hasVaryingAxialLoad">
+        <property-item
+          v-if="columnBase.p_kn_c != null"
+          column="p_kn_c"
+          :name="$t('detail.column_base.axial_load_compression')"
+          unit="kN"
+        >
+          {{ formatNumber(columnBase, 'p_kn_c') }}
+        </property-item>
+        <property-item
+          v-if="columnBase.p_kn_t != null"
+          column="p_kn_t"
+          :name="$t('detail.column_base.axial_load_tension')"
+          unit="kN"
+        >
+          {{ formatNumber(columnBase, 'p_kn_t') }}
+        </property-item>
+      </template>
+      <property-item v-else column="p_kn" :name="$t('detail.column_base.axial_load')" unit="kN">
         {{ formatNumber(columnBase, 'p_kn') }}
       </property-item>
       <property-item column="column_section" :name="$t('detail.column_base.column_section')">
