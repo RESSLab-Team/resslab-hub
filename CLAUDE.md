@@ -61,7 +61,7 @@ pnpm run dev           # Vite dev server
 pnpm run build         # Production build (runs type-check + build-only in parallel)
 pnpm run type-check    # vue-tsc type check (no emit)
 pnpm run lint          # ESLint with auto-fix
-pnpm run format        # Prettier write on the whole frontend folder
+pnpm run format        # oxfmt on the whole frontend folder
 pnpm run test:unit     # Vitest unit tests
 pnpm run test:unit path/to/file.spec.ts  # Run a single test file
 pnpm run api           # Regenerate TypeScript client from openapi.json
@@ -214,5 +214,5 @@ See `docs/src/adding-a-new-tab.md` for the exhaustive end-to-end playbook (data 
 - **Git hooks**: [Lefthook](https://lefthook.dev) orchestrates `commit-msg` / `pre-commit` / `pre-push`. Config in `lefthook.yml` at the repo root; installed automatically by `make install` (or `make hooks`). Escape hatch: `LEFTHOOK=0 git commit ...`.
 - **Commits**: Conventional Commits enforced by commitlint on `commit-msg`; Release Please auto-manages versioning.
 - **Python formatting**: ruff (lint, `E W F I` rules) + ruff format, called directly by Lefthook (config in `backend/pyproject.toml`, version from `uv.lock`). Staged files are fixed at commit time; push and CI only check (`ruff format --check`). Lefthook and CI also run `scripts/check-yaml.sh` (yaml parses) and `scripts/check-large-files.sh` (no file over 500 kB, allowlist inside).
-- **Frontend formatting**: ESLint (Vue3 + TS + Prettier) + Prettier on staged files at commit time. `vue-tsc` type-check at push time and in CI.
-- **TypeScript**: strict mode; Prettier for formatting.
+- **Frontend formatting**: ESLint (Vue3 + TS) + oxfmt on staged files at commit time (config in `frontend/.oxfmtrc.json`). `vue-tsc` type-check at push time and in CI.
+- **TypeScript**: strict mode; oxfmt for formatting.

@@ -3,7 +3,7 @@
 #
 # Hooks installed:
 #   - commit-msg : enforce Conventional Commits (commitlint)
-#   - pre-commit : ESLint + Prettier on staged frontend files,
+#   - pre-commit : ESLint + oxfmt on staged frontend files,
 #                  ruff on staged backend Python files,
 #                  yaml and file-size checks on every staged file
 #   - pre-push   : worktree push guard (own branch only, never dev/stage/main),
@@ -39,10 +39,11 @@ pre-commit:
       run: pnpm exec eslint --fix {staged_files}
       stage_fixed: true
 
-    - name: frontend-prettier
+    - name: frontend-oxfmt
       glob: "frontend/**/*.{js,jsx,cjs,mjs,ts,tsx,cts,mts,vue,css,scss,html,json,md,yml,yaml}"
       root: "frontend/"
-      run: pnpm exec prettier --write --ignore-unknown {staged_files}
+      # The flag: no error when all the staged files are ignored ones (src/backend/)
+      run: pnpm exec oxfmt --no-error-on-unmatched-pattern {staged_files}
       stage_fixed: true
 
     - name: backend-ruff

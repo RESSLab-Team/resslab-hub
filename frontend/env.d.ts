@@ -10,10 +10,10 @@ interface ImportMeta {
 }
 
 declare module 'echarts-gl/charts' {
-  declare function SurfaceChart(registers: EChartsExtensionInstallRegisters): void
+  function SurfaceChart(registers: EChartsExtensionInstallRegisters): void
 }
 declare module 'echarts-gl/components' {
-  declare function Grid3DComponent(registers: EChartsExtensionInstallRegisters): void
+  function Grid3DComponent(registers: EChartsExtensionInstallRegisters): void
 }
 
 // https://vuetifyjs.com/en/styles/colors/#javascript-color-pack
