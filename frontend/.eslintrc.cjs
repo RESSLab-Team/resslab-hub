@@ -7,7 +7,8 @@ module.exports = {
     'plugin:vue/vue3-recommended',
     'eslint:recommended',
     '@vue/eslint-config-typescript',
-    '@vue/eslint-config-prettier/skip-formatting'
+    // Only turns off the style rules, oxfmt does the formatting.
+    'prettier'
   ],
   parserOptions: {
     ecmaVersion: 'latest'

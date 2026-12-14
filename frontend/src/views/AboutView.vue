@@ -429,7 +429,9 @@ a:focus-visible,
   background: var(--bg);
   border: 1px solid var(--border);
   color: var(--fg);
-  transition: border-color var(--t-fast), color var(--t-fast);
+  transition:
+    border-color var(--t-fast),
+    color var(--t-fast);
 }
 a.about-person:hover {
   border-color: var(--border-strong);
@@ -513,7 +515,9 @@ a.about-person:hover .about-person-name {
   font-weight: var(--w-semibold);
   font-size: var(--fs-sm);
   color: var(--fg);
-  transition: background-color var(--t-fast), color var(--t-fast);
+  transition:
+    background-color var(--t-fast),
+    color var(--t-fast);
 }
 .about-funding a:hover {
   background: var(--bg-subtle);

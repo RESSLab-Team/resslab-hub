@@ -160,27 +160,43 @@ export default defineConfig({
     }
   },
   build: {
-    rollupOptions: {
+    rolldownOptions: {
       output: {
         // Pin the heavy, rarely-updated libraries into their own chunks so an
         // app-code edit doesn't rename (and re-download) half a megabyte of
-        // framework on every deploy. Without this, rollup smears echarts across
-        // whichever app chunks first import it (SimpleTable, UnitChart, ...).
+        // framework on every deploy. Without this, the bundler smears echarts
+        // across whichever app chunks first import it (SimpleTable, UnitChart, ...).
         // echarts-gl/claygl are NOT pinned: they already isolate into the lazy
         // 3D-chart chunk, and pinning them here would load them eagerly with
         // every chart page.
-        manualChunks(id: string) {
-          if (!id.includes('node_modules')) return undefined
-          if (/node_modules\/(echarts|zrender|vue-echarts|resize-detector)\//.test(id)) {
-            return 'echarts'
-          }
-          // Vuetify is deliberately NOT pinned: rollup already splits the
-          // route-only components (VSelect, ...) into lazy chunks, and pinning
-          // it would pull them all into the eager path.
-          if (/node_modules\/(@vue|vue|vue-router|pinia|vue-i18n|@intlify|vue-demi)\//.test(id)) {
-            return 'vendor'
-          }
-          return undefined
+        codeSplitting: {
+          groups: [
+            // A group also takes the dependencies of its modules. vue-echarts
+            // imports vue, so vendor must be matched first (higher priority).
+            // If not, vue lands in the echarts chunk and every page loads it.
+            {
+              name: 'vendor',
+              test: /node_modules\/(@vue|vue|vue-router|pinia|vue-i18n|@intlify|vue-demi)\//,
+              priority: 3
+            },
+            // Only what the first page needs ($initial): the route-only
+            // components (VSelect, ...) stay in their lazy chunks. Our main
+            // sheet is in this group because it declares the cascade layers.
+            // If Vuetify's CSS is in another file that loads before it,
+            // vuetify.reset wins over the components and removes their padding
+            // (see src/assets/styles/index.css).
+            {
+              name: 'vuetify-base',
+              test: /node_modules\/vuetify\/|src\/assets\/styles\/index\.css/,
+              tags: ['$initial'],
+              priority: 2
+            },
+            {
+              name: 'echarts',
+              test: /node_modules\/(echarts|zrender|vue-echarts|resize-detector)\//,
+              priority: 1
+            }
+          ]
         }
       }
     }

@@ -84,7 +84,7 @@ const loading = ref(false)
 
 function kindLabel(key: string | undefined): string {
   const i18nKey = `contribute.timeseries.kind.${key}`
-  return key && te(i18nKey) ? t(i18nKey) : key ?? ''
+  return key && te(i18nKey) ? t(i18nKey) : (key ?? '')
 }
 
 function buildPreview(file: CurationFile, text: string): Preview | null {

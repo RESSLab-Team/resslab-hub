@@ -39,7 +39,7 @@ describe('SimpleTable select all', () => {
   beforeEach(() => {
     setActivePinia(createPinia())
     // jsdom has no matchMedia; the table reads it to pick the page size.
-    window.matchMedia = vi.fn().mockReturnValue({ matches: false }) as never
+    vi.stubGlobal('matchMedia', vi.fn().mockReturnValue({ matches: false }))
   })
 
   it('selects the whole page, then clears it on a second click', async () => {
@@ -82,7 +82,7 @@ describe('SimpleTable select all', () => {
 describe('SimpleTable keyboard and labels', () => {
   beforeEach(() => {
     setActivePinia(createPinia())
-    window.matchMedia = vi.fn().mockReturnValue({ matches: false }) as never
+    vi.stubGlobal('matchMedia', vi.fn().mockReturnValue({ matches: false }))
   })
 
   it('opens a row with Enter or Space, like a click', async () => {
@@ -116,7 +116,7 @@ describe('SimpleTable keyboard and labels', () => {
 describe('SimpleTable header menu', () => {
   beforeEach(() => {
     setActivePinia(createPinia())
-    window.matchMedia = vi.fn().mockReturnValue({ matches: false }) as never
+    vi.stubGlobal('matchMedia', vi.fn().mockReturnValue({ matches: false }))
   })
 
   // #330: the header menu is the glossary entry of the column.

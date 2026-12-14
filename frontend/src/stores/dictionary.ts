@@ -102,7 +102,7 @@ export const useDictionaryStore = defineStore('dictionary', () => {
   const ready = computed(() => state.value === 'ready')
 
   function columnsFor(database: DatabaseId | null): DictColumn[] {
-    return database ? columns.value[database] ?? [] : []
+    return database ? (columns.value[database] ?? []) : []
   }
 
   function columnFor(database: DatabaseId, name: string): DictColumn | undefined {

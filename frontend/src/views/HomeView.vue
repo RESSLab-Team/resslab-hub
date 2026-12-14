@@ -222,9 +222,7 @@ onMounted(() => {
         <div class="hero-eyebrow"><eyebrow-text text="EPFL · RESSLab" /></div>
         <h1 class="hero-title">
           <i18n-t keypath="home.hero.title" tag="span" scope="global">
-            <template #emphasis
-              ><em>{{ t('home.hero.titleEmphasis') }}</em></template
-            >
+            <template #emphasis><em>{{ t('home.hero.titleEmphasis') }}</em></template>
             <template #break><br /></template>
           </i18n-t>
         </h1>

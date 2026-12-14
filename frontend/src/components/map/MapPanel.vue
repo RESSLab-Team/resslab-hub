@@ -74,7 +74,7 @@ const rows = computed(() =>
 )
 
 const site = computed(() =>
-  props.selection.kind === 'site' ? props.sitesById.get(props.selection.sid) ?? null : null
+  props.selection.kind === 'site' ? (props.sitesById.get(props.selection.sid) ?? null) : null
 )
 const label = computed(() => (site.value ? labelFor(site.value) : null))
 const programs = computed(() => (site.value ? visiblePrograms(site.value, props.hidden) : []))
@@ -314,7 +314,9 @@ const treeHeight = computed(() => (Object.keys(counts.value).length > 1 ? 112 : 
   background: var(--bg);
   color: var(--fg);
   cursor: pointer;
-  transition: border-color var(--t-fast), color var(--t-fast);
+  transition:
+    border-color var(--t-fast),
+    color var(--t-fast);
 }
 .mpn-x:hover {
   border-color: var(--fg);

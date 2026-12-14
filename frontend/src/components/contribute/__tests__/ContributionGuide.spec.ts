@@ -2,7 +2,7 @@ import ContributionGuide from '@/components/contribute/ContributionGuide.vue'
 import en from '@/locales/en.json'
 import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createI18n } from 'vue-i18n'
 
 // The README fetch: no guide uploaded, the rail still shows the layout.
@@ -24,6 +24,9 @@ function mountGuide() {
 
 describe('ContributionGuide, AI agent block', () => {
   beforeEach(() => setActivePinia(createPinia()))
+  afterEach(() => {
+    Reflect.deleteProperty(navigator, 'clipboard')
+  })
 
   it('shows a prompt that points to the agent guide of the database', async () => {
     const wrapper = mountGuide()

@@ -292,7 +292,7 @@ export const TIME_SERIES_KINDS: Partial<Record<DatabaseId, TimeSeriesKind[]>> = 
 }
 
 export function timeSeriesKindsFor(database: DatabaseId | null): TimeSeriesKind[] {
-  return database ? TIME_SERIES_KINDS[database] ?? [] : []
+  return database ? (TIME_SERIES_KINDS[database] ?? []) : []
 }
 
 /**

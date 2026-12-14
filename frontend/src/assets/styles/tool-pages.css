@@ -243,7 +243,9 @@
   cursor: pointer;
   text-align: left;
   font-family: inherit;
-  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+  transition:
+    border-color var(--t-fast),
+    box-shadow var(--t-fast);
 }
 .tool-page .mat-thumb:hover {
   border-color: var(--fg);

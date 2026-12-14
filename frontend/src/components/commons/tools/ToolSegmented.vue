@@ -97,7 +97,9 @@ async function onKeydown(event: KeyboardEvent): Promise<void> {
   background: var(--bg);
   color: var(--fg-muted);
   cursor: pointer;
-  transition: background var(--t-fast), color var(--t-fast);
+  transition:
+    background var(--t-fast),
+    color var(--t-fast);
 }
 /* Full width: equal segments, as before. */
 .tseg-full .tseg-btn {
