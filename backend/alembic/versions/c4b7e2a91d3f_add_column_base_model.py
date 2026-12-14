@@ -5,7 +5,7 @@ its two response tables (base moment versus base rotation, lateral
 force versus column drift ratio).
 
 Revision ID: c4b7e2a91d3f
-Revises: 7d2e9a4c1b85
+Revises: 9e3c5b7a2d41
 Create Date: 2026-12-11 16:00:00.000000
 
 """
@@ -16,7 +16,7 @@ from alembic import op
 
 # revision identifiers, used by Alembic.
 revision = "c4b7e2a91d3f"
-down_revision = "7d2e9a4c1b85"
+down_revision = "9e3c5b7a2d41"
 branch_labels = None
 depends_on = None
 
