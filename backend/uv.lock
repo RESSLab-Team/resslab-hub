@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12, <3.14"
 
 [[package]]
@@ -551,8 +551,8 @@ wheels = [
 
 [[package]]
 name = "enacit4r-contrib"
-version = "0.6.1"
-source = { git = "https://github.com/EPFL-ENAC/enacit4r-contrib?tag=0.6.1#b07d249dddb819aa71a3f5f7bb1fc3162ae5612d" }
+version = "0.9.0"
+source = { git = "https://github.com/EPFL-ENAC/enacit4r-contrib?tag=0.9.0#b565da902c11b3a9b94580ca1e94e4affeaf29ac" }
 dependencies = [
     { name = "fastapi" },
     { name = "pydantic" },
@@ -1730,7 +1730,7 @@ requires-dist = [
     { name = "chardet", specifier = ">=7.7.0,<8" },
     { name = "dynaconf", specifier = ">=3.1.7,<4" },
     { name = "email-validator", specifier = ">=2,<3" },
-    { name = "enacit4r-contrib", extras = ["github"], git = "https://github.com/EPFL-ENAC/enacit4r-contrib?tag=0.6.1" },
+    { name = "enacit4r-contrib", extras = ["github"], git = "https://github.com/EPFL-ENAC/enacit4r-contrib?tag=0.9.0" },
     { name = "fastapi", specifier = ">=0.162,<1" },
     { name = "fastapi-pagination", specifier = ">=0.16,<1" },
     { name = "githubkit", extras = ["auth-app"], specifier = ">=0.12,<0.18" },

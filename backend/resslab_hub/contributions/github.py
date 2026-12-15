@@ -360,11 +360,11 @@ class DataRepoClient:
         go in the tree after the uploads.
 
         `existing` maps a repo path to the blob sha already at `parent_sha`.
-        A file whose content hashes to the same sha needs no upload and no
-        tree entry: it is already in the parent's tree. An edit that only
-        touches one row of the CSV then sends one blob instead of the whole
-        batch. With nothing to write, the answer is `parent_sha` and the
-        callers leave the ref where it is.
+        A file whose content hashes to the same sha needs no tree entry: it
+        is already in the parent's tree. An edit that only touches one row of
+        the CSV then sends one file instead of the whole batch. With nothing
+        to write, the answer is `parent_sha` and the callers leave the ref
+        where it is.
         """
         return await self._repo.commit_tree(
             parent_sha,
