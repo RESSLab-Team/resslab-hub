@@ -7,6 +7,7 @@ MAX_KB=500
 ALLOWED=(
   backend/uv.lock
   frontend/src/backend/api.ts
+  openapi.json
   frontend/public/video/steel-mrf-front-page.mp4
 )
 failed=0

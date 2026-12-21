@@ -10,7 +10,7 @@
   "extensions": {
     "recommendations": [
       "dbaeumer.vscode-eslint",
-      "esbenp.prettier-vscode",
+      "oxc.oxc-vscode",
       "ms-azuretools.vscode-docker",
       "ms-python.python",
       "ms-python.vscode-pylance",

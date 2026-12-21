@@ -51,6 +51,7 @@ DATABASE_TYPES: Dict[str, Type] = {
     "tensile": Type.ALL_TENSILE_COUPON,
     "ductile-fracture": Type.ALL_DUCTILE_FRACTURE,
     "residuals": Type.ALL_RESIDUAL_STRESS,
+    "column-bases": Type.ALL_COLUMN_BASE,
 }
 
 METHOD = Template((Path(__file__).parent / "guide.md").read_text(encoding="utf-8"))

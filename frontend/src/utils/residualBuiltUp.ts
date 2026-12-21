@@ -18,6 +18,7 @@
  * Tested against curves computed with the lab's Python
  * (`__tests__/residualBuiltUp.spec.ts`).
  */
+import { MARKERS_ONLY } from '@/plugins/echarts-theme'
 import i18n from '@/plugins/i18n'
 import { colorPalette } from '@/utils/palette'
 import type { LineSeriesOption } from 'echarts'
@@ -672,14 +673,13 @@ export function createBuiltUpLineSeries(
   const flangePoints = (plate: 'F1' | 'F2', points: number[][]) =>
     points.map(([x, stress]) => [x - half(plate), stress])
   const measured = i18n.global.t('enum.measuredResidualStresses')
-  const measuredStyle = { showSymbol: true, lineStyle: { width: 3 } }
 
   const flange1: LineSeriesOption[] = []
   const flange2: LineSeriesOption[] = []
   const web: LineSeriesOption[] = []
   if (distributionF1.length) {
     flange1.push({
-      ...measuredStyle,
+      ...MARKERS_ONLY,
       type: 'line',
       name: measured + (twoFlanges && !separateFlanges ? ' F1' : ''),
       color: MEASURED_F1_COLOR,
@@ -688,7 +688,7 @@ export function createBuiltUpLineSeries(
   }
   if (twoFlanges && distributionF2.length) {
     ;(separateFlanges ? flange2 : flange1).push({
-      ...measuredStyle,
+      ...MARKERS_ONLY,
       type: 'line',
       name: separateFlanges ? measured : i18n.global.t('enum.measuredResidualStressesF2'),
       color: separateFlanges ? MEASURED_F1_COLOR : MEASURED_F2_COLOR,
@@ -697,11 +697,10 @@ export function createBuiltUpLineSeries(
   }
   if (distributionW1.length) {
     web.push({
-      ...measuredStyle,
+      ...MARKERS_ONLY,
       type: 'line',
       name: measured,
       color: MEASURED_F1_COLOR,
-      triggerLineEvent: true,
       data: distributionW1.map(([y, stress]) => [stress, y])
     })
   }

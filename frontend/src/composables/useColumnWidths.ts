@@ -179,10 +179,10 @@ export function measureColumnIdeals(
       column.cellVariant === 'mono'
         ? 'mono'
         : isTag
-        ? 'tag'
-        : column.cellVariant === 'strong'
-        ? 'strong'
-        : 'body'
+          ? 'tag'
+          : column.cellVariant === 'strong'
+            ? 'strong'
+            : 'body'
     const tagExtra = isTag ? TAG_EXTRA : 0
     let contentW = 0
     for (const row of rows) {

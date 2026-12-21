@@ -190,7 +190,7 @@ cohort only takes verified rows (`data_curation_status:verified,` is added to
 its query), or the rows under review would be compared with themselves. The
 quality flags follow the same rule: they are the submission checks with
 `live_rows` on (`build_validation`), so there is no "id already exists"
-error, and the range warnings compare with the verified rows only. Without
+error (an id twice in the batch still is one), and the range warnings compare with the verified rows only. Without
 that, an outlier would set the range itself and never be flagged. The rail
 has **Mark all as verified** and, for a batch of several, a button that
 marks only the selected row. A row already in a pull request is greyed in

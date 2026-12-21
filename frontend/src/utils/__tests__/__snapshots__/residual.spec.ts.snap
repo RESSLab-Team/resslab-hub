@@ -91,7 +91,7 @@ exports[`residual.createLineSeries keeps the hot-rolled curves > Ketter_1958_W4x
         ],
       ],
       "lineStyle": {
-        "width": 3,
+        "width": 0,
       },
       "name": "Measured residual stresses",
       "showSymbol": true,
@@ -1702,11 +1702,10 @@ exports[`residual.createLineSeries keeps the hot-rolled curves > Ketter_1958_W4x
         ],
       },
       "lineStyle": {
-        "width": 3,
+        "width": 0,
       },
       "name": "Measured residual stresses",
       "showSymbol": true,
-      "triggerLineEvent": true,
     },
     {
       "data": [
@@ -4369,7 +4368,7 @@ exports[`residual.createLineSeries keeps the hot-rolled curves > Sousa_and_Ligno
         ],
       ],
       "lineStyle": {
-        "width": 3,
+        "width": 0,
       },
       "name": "Measured residual stresses F1",
       "showSymbol": true,
@@ -4407,7 +4406,7 @@ exports[`residual.createLineSeries keeps the hot-rolled curves > Sousa_and_Ligno
         ],
       ],
       "lineStyle": {
-        "width": 3,
+        "width": 0,
       },
       "name": "Measured residual stresses F2",
       "showSymbol": true,
@@ -6678,11 +6677,10 @@ exports[`residual.createLineSeries keeps the hot-rolled curves > Sousa_and_Ligno
         ],
       },
       "lineStyle": {
-        "width": 3,
+        "width": 0,
       },
       "name": "Measured residual stresses",
       "showSymbol": true,
-      "triggerLineEvent": true,
     },
     {
       "data": [

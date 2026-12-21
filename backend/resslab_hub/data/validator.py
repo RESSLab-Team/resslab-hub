@@ -43,6 +43,7 @@ from resslab_hub.data.common import (
 )
 from resslab_hub.data.count_flags import COUNT_FLAGS
 from resslab_hub.data.curation_status import ALLOWED, STATUS_COLUMN, VERIFIED
+from resslab_hub.data.hub_filled import optional_for_contributor
 from resslab_hub.data.not_reported import NOT_REPORTED_COLUMN
 from resslab_hub.data.residual_stress_qp import (
     BUILT_UP_QP_COLUMNS,
@@ -59,6 +60,7 @@ from resslab_hub.data.uploader import (
 )
 from resslab_hub.models.database.brace import Brace
 from resslab_hub.models.database.column import ColumnEntity
+from resslab_hub.models.database.column_base import ColumnBase
 from resslab_hub.models.database.connection import Connection
 from resslab_hub.models.database.ductile_fracture import DuctileFracture
 from resslab_hub.models.database.eccentric_braced_frame import EccentricBracedFrame
@@ -282,9 +284,11 @@ class TableValidator(Validator):
     ):
         self.base_model = base_model
         self.id_column_key = id_column_key
-        # Opt-in (contribution checks only): the data-repo CI validates the
-        # full repo CSVs, whose ids are all already in the database — flagging
-        # those as duplicates would make that CI permanently red.
+        # Opt-in: also refuse an id that is already in the database
+        # (contribution checks only). The data-repo CI validates the full repo
+        # CSVs, whose ids are all in the database already, so it keeps this
+        # off. An id twice in the same file is refused either way (a bad
+        # merge left 19 brace ids twice, resslab-hub-data#101).
         self.check_duplicate_ids = check_duplicate_ids
         # The range warnings compare with verified rows only (#253). For a
         # verification: the unverified rows under review are in the table, so
@@ -379,7 +383,8 @@ class TableValidator(Validator):
         self.file_dir = path.dirname(file_path)
         range_stats = self._range_stats()
         existing_ids = self._existing_ids() if self.check_duplicate_ids else set()
-        seen_ids: set = set()
+        # id -> first row. An id twice in the same file is always an error.
+        seen_ids: dict = {}
 
         try:
             with open(file_path, "rb") as handle:
@@ -487,24 +492,24 @@ class TableValidator(Validator):
                         self._check_id_form(
                             result, row_num, column_name, value, specimen_id
                         )
-                        if self.check_duplicate_ids:
-                            if specimen_id in existing_ids:
-                                result.add_error(
-                                    row_num,
-                                    column_name,
-                                    value,
-                                    f"Specimen id '{specimen_id}' already "
-                                    f"exists in the database.",
-                                )
-                            elif specimen_id in seen_ids:
-                                result.add_error(
-                                    row_num,
-                                    column_name,
-                                    value,
-                                    f"Specimen id '{specimen_id}' appears more "
-                                    f"than once in this contribution.",
-                                )
-                            seen_ids.add(specimen_id)
+                        if specimen_id in existing_ids:
+                            result.add_error(
+                                row_num,
+                                column_name,
+                                value,
+                                f"Specimen id '{specimen_id}' already "
+                                f"exists in the database.",
+                            )
+                        elif specimen_id in seen_ids:
+                            first = seen_ids[specimen_id]
+                            result.add_error(
+                                row_num,
+                                column_name,
+                                value,
+                                f"Specimen id '{specimen_id}' appears more "
+                                f"than once (first on row {first}).",
+                            )
+                        seen_ids.setdefault(specimen_id, row_num)
 
                     self._validate_row(result, row_num, values)
 
@@ -565,8 +570,9 @@ class TableValidator(Validator):
         ``NA`` (not applicable) and ``NR`` (not reported) are accepted in a
         nullable column. In a mandatory column they become NULL at upload and
         the whole file is skipped, except for text columns where they are
-        stored as words. Returns True when the cell holds no value, so the
-        caller skips the type checks.
+        stored as words. A column the Hub fills counts as nullable here.
+        Returns True when the cell holds no value, so the caller skips the
+        type checks.
         """
         text = (value or "").strip()
         marker = text.upper()
@@ -574,9 +580,10 @@ class TableValidator(Validator):
             return False
 
         is_text = isinstance(column.type, String)
+        optional = optional_for_contributor(column.key, column.nullable)
 
         if not text:
-            if column.nullable:
+            if optional:
                 result.add_warning(
                     row,
                     column.key,
@@ -593,7 +600,7 @@ class TableValidator(Validator):
             return True
 
         if marker == "NAN":
-            if column.nullable:
+            if optional:
                 result.add_warning(
                     row,
                     column.key,
@@ -610,7 +617,7 @@ class TableValidator(Validator):
                 )
             return True
 
-        if column.nullable:
+        if optional:
             return True
 
         if is_text:
@@ -1095,6 +1102,8 @@ def validate_one_file(input_type: Type, filename: str) -> Validator:
             validator = ResidualStressTableValidator(ResidualStress)
         case Type.HSS_COLUMN:
             validator = TableValidator(HSSColumn)
+        case Type.COLUMN_BASE:
+            validator = TableValidator(ColumnBase)
         case Type.ECCENTRIC_BRACED_FRAME:
             validator = EccentricBracedFrameTableValidator(EccentricBracedFrame)
         case Type.DUCTILE_FRACTURE:
@@ -1199,6 +1208,18 @@ def validate_one_file(input_type: Type, filename: str) -> Validator:
                 ["rotation (rad)", "moment (kN.m)"],
                 "id",
             )
+        case Type.COLUMN_BASE_MOMENT_ROTATION:
+            validator = CsvFileValidator(
+                ColumnBase,
+                ["Base Rotation [rad]", "Base Moment [kN-m]"],
+                "id",
+            )
+        case Type.COLUMN_BASE_FORCE_DRIFT:
+            validator = CsvFileValidator(
+                ColumnBase,
+                ["Column Drift Ratio [%]", "Lateral Force [kN]"],
+                "id",
+            )
         case Type.ECCENTRIC_BRACED_FRAME_SHEAR_LINK_ANGLE:
             validator = CsvFileValidator(
                 EccentricBracedFrame,
@@ -1281,6 +1302,8 @@ PRIMARY_TYPE_MAP = {
     Type.DUCTILE_FRACTURE_EPEQ_SIMULATION: Type.DUCTILE_FRACTURE,
     Type.DUCTILE_FRACTURE_LODE_SIMULATION: Type.DUCTILE_FRACTURE,
     Type.DUCTILE_FRACTURE_TRIAX_SIMULATION: Type.DUCTILE_FRACTURE,
+    Type.COLUMN_BASE_MOMENT_ROTATION: Type.COLUMN_BASE,
+    Type.COLUMN_BASE_FORCE_DRIFT: Type.COLUMN_BASE,
 }
 
 #: The record-per-experiment tables; every other validated type is a

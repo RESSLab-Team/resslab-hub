@@ -26,6 +26,7 @@ class MapCategory(str, Enum):
     residual_stress = "residual-stress"
     hss_column = "hss-column"
     eccentric_braced_frame = "eccentric-braced-frame"
+    column_bases = "column-bases"
 
 
 class MapProgram(BaseModel):

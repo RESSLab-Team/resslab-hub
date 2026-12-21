@@ -46,7 +46,7 @@ describe('mapStyle.graticule', () => {
 describe('mapStyle.sitesSource', () => {
   it('sums every category over a cluster', () => {
     const props = clusterProperties()
-    expect(Object.keys(props)).toEqual(['t0', 't1', 't2', 't3', 't4', 't5', 't6', 't7', 't8'])
+    expect(Object.keys(props)).toEqual(['t0', 't1', 't2', 't3', 't4', 't5', 't6', 't7', 't8', 't9'])
     expect(props.t3).toEqual(['+', ['get', 't3']])
   })
 

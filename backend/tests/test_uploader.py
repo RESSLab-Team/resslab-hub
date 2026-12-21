@@ -34,6 +34,7 @@ from resslab_hub.data.uploader import (
 )
 from resslab_hub.models.database.brace import Brace, BraceDisplacement
 from resslab_hub.models.database.column import ColumnEntity
+from resslab_hub.models.database.ductile_fracture import DuctileFracture
 from resslab_hub.models.database.residual_stress import (
     ResidualStress,
     ResidualStressQPCoefficient,
@@ -79,6 +80,17 @@ def test_boolean_yes_no_and_invalid():
     assert convert(Boolean(), "No") is False
     with pytest.raises(ValueError):
         convert(Boolean(), "maybe")
+
+
+@pytest.mark.parametrize("cell", ["NR", "nr", "NA", "NaN", ""])
+def test_has_sem_without_a_value_is_false(cell):
+    column = DuctileFracture.__table__.c.has_sem
+    headers = ["id", "has_sem"]
+
+    assert get_value(column, headers, ["D1", cell]) is False
+    assert get_value(column, headers, ["D1", "yes"]) is True
+    # It has a value, so it is not "not reported".
+    assert not_reported_columns(DuctileFracture, headers, ["D1", cell]) == []
 
 
 def test_date_two_supported_formats():
@@ -673,3 +685,19 @@ def test_cap_series_caps_measurements_but_keeps_everything_else():
     assert (Type.BRACE_DISPLACEMENT, "braces/force_displacement/b.csv") not in capped
     assert (Type.COLUMN_MOMENT_STRONG, "columns/moment_rotation_strong/x.csv") in capped
     assert len(capped) == 7
+
+
+def test_every_uploaded_dictionary_has_a_database_id():
+    # A dictionary file with no entry in DICTIONARY_DATABASES is skipped on
+    # upload, with no error, and the filter rail of its tab stays empty.
+    from os import path
+
+    from resslab_hub.data.uploader import DICTIONARY_DATABASES, Type, get_args_all
+
+    dictionaries = {
+        path.basename(file)
+        for kind, file in get_args_all(Type.ALL, "data")
+        if kind == Type.DICTIONARY
+    }
+    assert dictionaries, "get_args_all(ALL) lists no dictionary"
+    assert dictionaries - set(DICTIONARY_DATABASES) == set()

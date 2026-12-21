@@ -151,4 +151,28 @@ describe('residualBuiltUp.createBuiltUpLineSeries', () => {
     expect(names(one.flange1)).not.toContain('Measured residual stresses F2')
     expect(names(two.flange1)).toContain('Measured residual stresses F2')
   })
+
+  it.each([
+    ['one chart per flange', 'Schaper_et_al_2022_150x150x170x8x8x8_103'],
+    ['both flanges on one chart', 'Zhu_et_al_2017_314x312x12x25_86']
+  ])('draws the measured values as markers only, %s (#519)', (_, id) => {
+    const { record, qp } = byId(id)
+    const {
+      flange1,
+      flange2,
+      web: webSeries
+    } = createBuiltUpLineSeries({ ...record, flange_nr_data: 2 }, qp, flange, flange, web)
+    const all = [...flange1, ...flange2, ...webSeries]
+    const isMeasured = ({ name }: { name?: unknown }) => String(name).startsWith('Measured')
+    expect(all.filter(isMeasured)).toHaveLength(3)
+    for (const series of all) {
+      if (isMeasured(series)) {
+        expect(series.showSymbol).toBe(true)
+        expect(series.lineStyle?.width).toBe(0)
+      } else {
+        expect(series.showSymbol).not.toBe(true)
+        expect(Number(series.lineStyle?.width)).toBeGreaterThan(0)
+      }
+    }
+  })
 })

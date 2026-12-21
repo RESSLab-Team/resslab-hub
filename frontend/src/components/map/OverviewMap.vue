@@ -631,8 +631,8 @@ onBeforeUnmount(() => {
           noWebgl
             ? t('map.no_webgl')
             : loadState === 'error'
-            ? t('map.load_error')
-            : t('map.loading')
+              ? t('map.load_error')
+              : t('map.loading')
         }}
       </div>
 
@@ -837,7 +837,9 @@ onBeforeUnmount(() => {
   background: var(--bg);
   color: var(--fg);
   cursor: pointer;
-  transition: background var(--t-fast), color var(--t-fast);
+  transition:
+    background var(--t-fast),
+    color var(--t-fast);
 }
 .om-ctrl button + button {
   border-top: 1px solid var(--border);

@@ -146,7 +146,7 @@ class Connection(Base):  # type: ignore
     f_yc_avg = Column(DecimalFloat, nullable=True)
     h_c = Column(DecimalFloat, nullable=True)
     backing_bar = Column(Boolean, nullable=True)
-    electrode = Column(String, nullable=False)
+    electrode = Column(String, nullable=True)
     d_electrode = Column(DecimalFloat, nullable=True)
     cvn_0f = Column(DecimalFloat, nullable=True)
     cvn_minus20f = Column(DecimalFloat, nullable=True)
@@ -228,7 +228,7 @@ class Connection(Base):  # type: ignore
     reference = Column(String, nullable=False)
     link = Column(String, nullable=True)
     latitude = Column(DecimalFloat, nullable=True)
-    longitude = Column(DecimalFloat, nullable=False)
+    longitude = Column(DecimalFloat, nullable=True)
     data_curation_status = Column(String, nullable=False)
     # END_OF_GENERATED_CODE
 

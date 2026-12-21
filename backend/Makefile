@@ -60,7 +60,7 @@ sample-data:            ## test batches for /contribute/new, rows from real DB r
 validate-data:          ## list the validate-<type> targets
 	@echo "Usage: make validate-<type>, with the backend running on BACKEND_PORT"
 	@echo "Types: braces, columns, connections, material, residual-stresses, hss-columns,"
-	@echo "       eccentric-braced-frames, tensile-coupons, ductile-fractures"
+	@echo "       eccentric-braced-frames, tensile-coupons, ductile-fractures, column-bases"
 
 # the three material types live under material/, the other folders match the type name
 VALIDATE_DIR_material = material/cyclic_coupons
@@ -127,6 +127,9 @@ upload-hss-column:      ## upload HSS columns
 upload-eccentric-braced-frame: ## upload EBF links
 	DOTENV_PATH_FOR_DYNACONF="../secrets/.env" uv run python -m resslab_hub.data.uploader all-eccentric-braced-frames $(RESSLAB_DATA_DIR)
 
+upload-column-base:     ## upload column base connections
+	DOTENV_PATH_FOR_DYNACONF="../secrets/.env" uv run python -m resslab_hub.data.uploader all-column-bases $(RESSLAB_DATA_DIR)
+
 upload-tensile-coupon:  ## upload tensile coupons
 	DOTENV_PATH_FOR_DYNACONF="../secrets/.env" uv run python -m resslab_hub.data.uploader all-tensile-coupons $(RESSLAB_DATA_DIR)
 
@@ -190,4 +193,8 @@ generate-model:         ## regenerate ORM models and Pydantic schemas from the d
 		$(RESSLAB_DATA_DIR)/material/ductile_fracture/ductile_fracture_data_dictionary.csv \
 		resslab_hub/models/database/ductile_fracture.py \
 		resslab_hub/models/api.py ductile_fracture
+	uv run python data/generate_model.py \
+		$(RESSLAB_DATA_DIR)/column_bases/column_bases_data_dictionary.csv \
+		resslab_hub/models/database/column_base.py \
+		resslab_hub/models/api.py column_base
 	uv run python -m resslab_hub.data.columns ../database-columns.json

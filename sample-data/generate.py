@@ -81,6 +81,7 @@ from resslab_hub.data.validator import (
 )
 from resslab_hub.models.database.brace import Brace
 from resslab_hub.models.database.column import ColumnEntity
+from resslab_hub.models.database.column_base import ColumnBase
 from resslab_hub.models.database.connection import Connection
 from resslab_hub.models.database.ductile_fracture import DuctileFracture
 from resslab_hub.models.database.eccentric_braced_frame import EccentricBracedFrame
@@ -139,6 +140,9 @@ DATABASES = {
         "eccentric_braced_frames/eccentric_braced_frames.csv",
         "EBF",
         Type.ALL_ECCENTRIC_BRACED_FRAME,
+    ),
+    "column_bases": Database(
+        ColumnBase, "column_bases/column_bases.csv", "CB", Type.ALL_COLUMN_BASE
     ),
 }
 
@@ -1320,6 +1324,29 @@ TIME_SERIES: dict[str, list[Series]] = {
             required=True,
             prefix="id",
         )
+    ],
+    "column_bases": [
+        # Base moment against base rotation of the connection, every test.
+        Series(
+            "column_bases/base_moment_rotation",
+            ["Base Rotation [rad]", "Base Moment [kN-m]"],
+            "hysteresis",
+            x_peak=0.05,
+            y_peak=300,
+            rows=300,
+            cycles=8,
+            required=True,
+        ),
+        # Lateral force against column drift ratio, cantilever tests only.
+        Series(
+            "column_bases/lateral_force_drift",
+            ["Column Drift Ratio [%]", "Lateral Force [kN]"],
+            "hysteresis",
+            x_peak=5,
+            y_peak=150,
+            rows=300,
+            cycles=8,
+        ),
     ],
     "ductile_fracture": [
         # The measured pull, and the calibrated simulation of the same test.

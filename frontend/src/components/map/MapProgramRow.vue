@@ -57,22 +57,12 @@ function openData() {
         <img :src="image" :alt="t(category.altKey)" loading="lazy" />
       </div>
       <div class="mp-kv">
-        <div>
-          <span>{{ t('map.database') }}</span
-          ><span>{{ t(category.labelKey) }}</span>
-        </div>
-        <div v-if="figure">
-          <span>{{ t('map.configuration') }}</span
-          ><span>{{ figure }}</span>
-        </div>
+        <div><span>{{ t('map.database') }}</span><span>{{ t(category.labelKey) }}</span></div>
+        <div v-if="figure"><span>{{ t('map.configuration') }}</span><span>{{ figure }}</span></div>
         <div v-if="program.year">
-          <span>{{ t('map.year') }}</span
-          ><span>{{ program.year }}</span>
+          <span>{{ t('map.year') }}</span><span>{{ program.year }}</span>
         </div>
-        <div>
-          <span>{{ t('map.specimens') }}</span
-          ><span>{{ formatCount(program.n) }}</span>
-        </div>
+        <div><span>{{ t('map.specimens') }}</span><span>{{ formatCount(program.n) }}</span></div>
       </div>
       <p v-if="program.reference" class="mp-cite">{{ program.reference }}</p>
       <div class="mp-a">

@@ -413,12 +413,12 @@ async function confirmSubmit(): Promise<void> {
                 statusClass === 'pass'
                   ? mdiCheck
                   : statusClass === 'running'
-                  ? mdiShieldCheckOutline
-                  : statusClass === 'drafting'
-                  ? mdiPencilOutline
-                  : statusClass === 'awaiting'
-                  ? mdiTrayArrowUp
-                  : mdiAlertOutline
+                    ? mdiShieldCheckOutline
+                    : statusClass === 'drafting'
+                      ? mdiPencilOutline
+                      : statusClass === 'awaiting'
+                        ? mdiTrayArrowUp
+                        : mdiAlertOutline
               "
               size="15"
             />
@@ -484,8 +484,8 @@ async function confirmSubmit(): Promise<void> {
                 store.submitStatus === 'submitting'
                   ? $t('contribute.submitting')
                   : store.editing
-                  ? $t('contribute.edit.submit')
-                  : $t('contribute.submit')
+                    ? $t('contribute.edit.submit')
+                    : $t('contribute.submit')
               }}
             </button>
           </div>
@@ -510,8 +510,7 @@ async function confirmSubmit(): Promise<void> {
                     <!-- What the problem is about, the way the card shows it: the CSV
                          column, or the file kind. -->
                     <template v-if="entry.issues[0].column"
-                      ><code class="col-name">{{ entry.issues[0].column }}</code
-                      >:
+                      ><code class="col-name">{{ entry.issues[0].column }}</code>:
                     </template>
                     <template v-else-if="entry.issues[0].kindKey"
                       >{{ $t(`contribute.timeseries.kind.${entry.issues[0].kindKey}`) }}:
@@ -788,7 +787,9 @@ async function confirmSubmit(): Promise<void> {
   text-align: left;
   cursor: pointer;
   border-radius: var(--radius);
-  transition: border-color var(--t-fast), background var(--t-fast);
+  transition:
+    border-color var(--t-fast),
+    background var(--t-fast);
 }
 .db-top {
   display: flex;

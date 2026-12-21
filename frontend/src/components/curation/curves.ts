@@ -157,6 +157,8 @@ export const EXISTING_COLOR = EXISTING
 export const SUBMITTED_WIDTH = 1.6
 /** Stroke of an existing curve: thinner, so the submission leads. */
 export const EXISTING_WIDTH = 0.9
+/** The same for a kind drawn as points only: the submission keeps the theme's 7. */
+export const EXISTING_MARKER_SIZE = 5
 /** Opacity of an existing curve on the response-curve frames. */
 export const EXISTING_OPACITY = 0.85
 

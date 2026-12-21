@@ -52,6 +52,11 @@ export interface TimeSeriesKind {
    * component models are fitted on); the rest is welcome when measured.
    */
   required: boolean
+  /**
+   * Separate measurements, not a continuous record: a chart draws the points
+   * only, with no line between them (#519).
+   */
+  markers?: boolean
   /** Archive filename stem for a specimen id; `<id>` unless overridden. */
   fileStem?: (id: string) => string
 }
@@ -179,19 +184,22 @@ export const TIME_SERIES_KINDS: Partial<Record<DatabaseId, TimeSeriesKind[]>> = 
       key: 'distribution_f1',
       directory: 'residual_stresses/Distributions/Distributions_F1',
       columns: [COORDINATE, RESIDUAL_STRESS],
-      required: false
+      required: false,
+      markers: true
     },
     {
       key: 'distribution_f2',
       directory: 'residual_stresses/Distributions/Distributions_F2',
       columns: [COORDINATE, RESIDUAL_STRESS],
-      required: false
+      required: false,
+      markers: true
     },
     {
       key: 'distribution_w1',
       directory: 'residual_stresses/Distributions/Distributions_W1',
       columns: [COORDINATE, RESIDUAL_STRESS],
-      required: false
+      required: false,
+      markers: true
     },
     {
       key: 'qp_coefficient',
@@ -207,6 +215,24 @@ export const TIME_SERIES_KINDS: Partial<Record<DatabaseId, TimeSeriesKind[]>> = 
       directory: 'material/tensile_coupons/stress_strain',
       columns: [STRAIN_ENG, STRESS_ENG],
       required: true
+    }
+  ],
+  'column-bases': [
+    {
+      key: 'base_moment_rotation',
+      directory: 'column_bases/base_moment_rotation',
+      columns: [
+        col('Base Rotation [rad]', 'rad', ROTATION),
+        col('Base Moment [kN-m]', 'kN·m', 600)
+      ],
+      required: true
+    },
+    {
+      // Only for a cantilever column with a known height (README of the data repo).
+      key: 'lateral_force_drift',
+      directory: 'column_bases/lateral_force_drift',
+      columns: [col('Column Drift Ratio [%]', '%', 20), col('Lateral Force [kN]', 'kN', 400)],
+      required: false
     }
   ],
   ebf: [
@@ -266,7 +292,7 @@ export const TIME_SERIES_KINDS: Partial<Record<DatabaseId, TimeSeriesKind[]>> = 
 }
 
 export function timeSeriesKindsFor(database: DatabaseId | null): TimeSeriesKind[] {
-  return database ? TIME_SERIES_KINDS[database] ?? [] : []
+  return database ? (TIME_SERIES_KINDS[database] ?? []) : []
 }
 
 /**

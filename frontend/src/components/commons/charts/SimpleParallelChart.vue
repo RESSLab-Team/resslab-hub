@@ -106,8 +106,8 @@ function axisIdOf(field: ParallelField<F>): string {
   return typeof field.id === 'string'
     ? field.id
     : isDivision(field.id)
-    ? `${field.id.dividend}/${field.id.divisor}`
-    : field.id.key
+      ? `${field.id.dividend}/${field.id.divisor}`
+      : field.id.key
 }
 
 // Per-axis brush metadata: which query key a brushed interval translates to

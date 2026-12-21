@@ -441,12 +441,16 @@ code.col-name {
    which was the flicker of #404. visibility waits for the fade to end, then
    the browser no longer draws the image. */
 .hero-poster {
-  transition: opacity var(--t-base), visibility 0s linear 0s;
+  transition:
+    opacity var(--t-base),
+    visibility 0s linear 0s;
 }
 .hero-poster--hidden {
   opacity: 0;
   visibility: hidden;
-  transition: opacity var(--t-base), visibility 0s linear 0.2s;
+  transition:
+    opacity var(--t-base),
+    visibility 0s linear 0.2s;
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-poster {
@@ -679,7 +683,9 @@ code.col-name {
   cursor: pointer;
   text-decoration: none;
   color: var(--fg);
-  transition: background var(--t-fast), border-color var(--t-fast);
+  transition:
+    background var(--t-fast),
+    border-color var(--t-fast);
 }
 /* Flat by design (--radius is 0 and the system avoids shadows) — a card lifts
    by darkening its edge, the same cue as .mat-thumb on the tool pages. */
@@ -744,7 +750,9 @@ code.col-name {
   width: 16px;
   height: 16px;
   color: var(--fg-muted);
-  transition: transform var(--t-fast), color var(--t-fast);
+  transition:
+    transform var(--t-fast),
+    color var(--t-fast);
 }
 
 /* ================ HOME TUTORIAL + MAP ================ */

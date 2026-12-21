@@ -149,11 +149,14 @@ function buttonWith(wrapper: Awaited<ReturnType<typeof openApp>>['wrapper'], lab
 describe('ContributeView after a submit (#403)', () => {
   beforeEach(() => {
     // jsdom has no matchMedia; the view reads it to dock the guide.
-    window.matchMedia = vi.fn().mockReturnValue({
-      matches: false,
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn()
-    }) as never
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn().mockReturnValue({
+        matches: false,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn()
+      })
+    )
     vi.mocked(postContribution).mockReset()
     vi.mocked(defaultApi.getContribution).mockReset()
     vi.mocked(defaultApi.getContributionCurves).mockReset()

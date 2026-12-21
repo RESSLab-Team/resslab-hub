@@ -39,8 +39,8 @@ const parallelFilterFields: string[] = [
     typeof f.id === 'string'
       ? [f.id]
       : 'dividend' in f.id
-      ? [`${f.id.dividend}/${f.id.divisor}`]
-      : []
+        ? [`${f.id.dividend}/${f.id.divisor}`]
+        : []
   )
 ]
 const profileFields: DoubleFields<ResidualStressField> = [

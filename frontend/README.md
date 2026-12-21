@@ -21,13 +21,19 @@ Run them from `frontend/`, or through the root `Makefile` (`make help`).
 | `pnpm run dev`           | Vite dev server on http://127.0.0.1:5173 (`FRONTEND_PORT` in a worktree). It proxies `/api` to the backend, open the app here and not on the backend port, or the session cookie is not first-party |
 | `pnpm run build`         | type-check + production build, in parallel                                                                                                                                                          |
 | `pnpm run type-check`    | `vue-tsc`, no emit                                                                                                                                                                                  |
-| `pnpm run lint`          | ESLint (Vue 3 + TS + Prettier rules) with auto-fix                                                                                                                                                  |
-| `pnpm run format`        | Prettier on the whole `frontend/` folder (minus `.prettierignore`), README included                                                                                                                 |
+| `pnpm run lint`          | ESLint (Vue 3 + TS rules) with auto-fix. Its cache is in `node_modules/.cache/eslint/`                                                                                                              |
+| `pnpm run format`        | oxfmt on the whole `frontend/` folder (minus the `ignorePatterns` of `.oxfmtrc.json`), README included                                                                                              |
 | `pnpm run format:check`  | same, read-only. CI runs it, so run it before pushing                                                                                                                                               |
 | `pnpm run test:unit`     | Vitest in watch mode. One run: `pnpm run test:unit run` (what `make test` does)                                                                                                                     |
 | `pnpm run test:coverage` | Vitest with coverage, report in `coverage/`                                                                                                                                                         |
 | `pnpm run api`           | regenerate `src/backend/` from `../openapi.json` (use `make api` at the root, it regenerates the spec first)                                                                                        |
 | `pnpm run kpi:snapshot`  | refresh `src/assets/kpi-snapshot.json`, the home page numbers shown before the live fetch (hits production by default)                                                                              |
+
+The spec files share one environment (`isolate: false`), it is twice as fast.
+`vitest.setup.ts` cleans the modules, the storage, the page and the `vi.stubGlobal`
+stubs before each file. To fake a browser API, use `vi.stubGlobal`, not
+`window.x = ...`, or the next file gets the fake one. If a spec fails only in the
+full run, try random orders: `pnpm run test:unit run --sequence.shuffle.files`.
 
 Node 24 is the safe choice for the tests: Node 26 with the current jsdom kills
 the specs that import i18n.

@@ -31,8 +31,8 @@ const reason = computed(() => queryValue('reason'))
         reason === 'not_yours'
           ? $t('auth.forbidden.not_yours')
           : needed
-          ? $t('auth.forbidden.needs_role', { role: $t(`auth.roles.${needed}`) })
-          : $t('auth.forbidden.lede')
+            ? $t('auth.forbidden.needs_role', { role: $t(`auth.roles.${needed}`) })
+            : $t('auth.forbidden.lede')
       }}
     </p>
     <p v-if="needed === 'contributor'" class="forbidden-hint">

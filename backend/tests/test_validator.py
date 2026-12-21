@@ -10,6 +10,8 @@ database (they seed existing data to compare against).
 import csv
 from pathlib import Path
 
+import pytest
+
 from resslab_hub.data.residual_stress_qp import BUILT_UP_QP_COLUMNS
 from resslab_hub.data.uploader import Type, get_args_all, upload_one
 from resslab_hub.data.validator import (
@@ -25,6 +27,7 @@ from resslab_hub.data.validator import (
     validate_one_file,
 )
 from resslab_hub.models.database.brace import Brace
+from resslab_hub.models.database.column_base import ColumnBase
 from resslab_hub.models.database.ductile_fracture import DuctileFracture
 from resslab_hub.models.database.eccentric_braced_frame import EccentricBracedFrame
 from resslab_hub.models.database.material import Material
@@ -223,6 +226,48 @@ class TestTensileCoupons:
         file_path = tmp_path / "tensile_coupons.csv"
         write_main_csv(file_path, TensileCoupon, [{"id": "batch1-bfl-A3"}])
         result = TableValidator(TensileCoupon).validate_one(str(file_path))
+        assert result.is_valid(), result.errors
+
+
+class TestColumnBases:
+    """Column base connections: a record table plus two response files per
+    test, keyed by ``<id>.csv`` (#232)."""
+
+    def test_record_table_dispatches_to_the_model(self):
+        validator = validate_one_file(Type.COLUMN_BASE, "column_bases.csv")
+        assert isinstance(validator, TableValidator)
+        assert validator.base_model is ColumnBase
+
+    def test_responses_require_the_uploader_columns(self):
+        expected = {
+            Type.COLUMN_BASE_MOMENT_ROTATION: {
+                "Base Rotation [rad]",
+                "Base Moment [kN-m]",
+            },
+            Type.COLUMN_BASE_FORCE_DRIFT: {
+                "Column Drift Ratio [%]",
+                "Lateral Force [kN]",
+            },
+        }
+        for series_type, columns in expected.items():
+            validator = validate_one_file(series_type, "Adany_2000_CB1R.csv")
+            assert isinstance(validator, CsvFileValidator)
+            assert validator.base_model is ColumnBase
+            assert set(validator.required_columns) == columns
+            assert PRIMARY_TYPE_MAP[series_type] is Type.COLUMN_BASE
+        assert Type.COLUMN_BASE in PRIMARY_TYPES
+
+    def test_every_uploaded_type_has_a_validator(self):
+        for arg_type, _ in get_args_all(Type.ALL_COLUMN_BASE, ""):
+            if arg_type in (Type.DICTIONARY, Type.README):
+                continue
+            validate_one_file(arg_type, "x.csv")
+
+    def test_well_formed_record_is_valid(self, tmp_path: Path, monkeypatch):
+        monkeypatch.setattr(TableValidator, "_range_stats", lambda self: {})
+        file_path = tmp_path / "column_bases.csv"
+        write_main_csv(file_path, ColumnBase, [{"id": "Adany_2000_CB1R"}])
+        result = TableValidator(ColumnBase).validate_one(str(file_path))
         assert result.is_valid(), result.errors
 
 
@@ -953,6 +998,16 @@ class TestDuctileFracture:
         assert result.is_valid()
         assert any("SEM images" in m for m in messages(result.warnings, "has_sem"))
 
+    @pytest.mark.parametrize("cell", ["NR", "NA", ""])
+    def test_has_sem_can_be_left_without_a_value(self, tmp_path: Path, cell: str):
+        # Mandatory in the database, but the hub fills it.
+        assert DuctileFracture.__table__.c.has_sem.nullable is False
+
+        result = self._validate(tmp_path, {"has_sem": cell})
+
+        assert result.is_valid()
+        assert messages(result.errors, "has_sem") == []
+
 
 class TestEccentricBracedFrames:
     """EBF ids are running integers and its files are named ``id<id>.csv``."""
@@ -979,6 +1034,22 @@ class TestEccentricBracedFrames:
 
         assert not result.is_valid()
         assert any("whole number" in m for m in messages(result.errors, "id"))
+
+    @pytest.mark.parametrize("cell", ["NR", "NA", ""])
+    def test_nominal_dimensions_are_optional(self, tmp_path: Path, cell: str):
+        names = ("h_n", "tw_n", "bf_n", "tf_n", "hw_n", "af_n", "aw_n", "a_n")
+        file_path = write_main_csv(
+            tmp_path / "eccentric_braced_frames.csv",
+            EccentricBracedFrame,
+            [{"id": "74", **dict.fromkeys(names, cell)}],
+        )
+
+        result = EccentricBracedFrameTableValidator(EccentricBracedFrame).validate_one(
+            str(file_path)
+        )
+
+        assert result.is_valid()
+        assert [m for name in names for m in messages(result.errors, name)] == []
 
     def test_processed_file_is_matched_through_its_id_prefix(self, tmp_path: Path):
         primary = self._record(tmp_path, "74")
@@ -1021,3 +1092,24 @@ def test_validate_all_keeps_the_root_log_level(tmp_path):
         assert root.level == logging.WARNING
     finally:
         root.setLevel(before)
+
+
+def test_validate_all_refuses_an_id_twice_by_default(tmp_path, monkeypatch):
+    """The data CI calls /validate without check_duplicates: an id twice in the
+    main CSV must still fail (resslab-hub-data#101 left 19 brace ids twice)."""
+    from resslab_hub.data.validator import validate_all
+
+    monkeypatch.setattr(TableValidator, "_range_stats", lambda self: {})
+    primary = tmp_path / "braces" / "steel_braces.csv"
+    primary.parent.mkdir()
+    write_main_csv(primary, Brace, [{"id": "B1"}, {"id": "B2"}, {"id": "B1"}])
+
+    results = validate_all(Type.ALL_BRACE, [str(tmp_path)], cpu=1)
+
+    errors = [
+        error
+        for result in results
+        for error in result.errors
+        if "more than once" in error.message
+    ]
+    assert [(error.row, error.value) for error in errors] == [(3, "B1")]
