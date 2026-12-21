@@ -1,5 +1,40 @@
 # Changelog
 
+## [2.8.0](https://github.com/RESSLab-Team/resslab-hub/compare/v2.7.2...v2.8.0) (2026-12-21)
+
+
+### Features
+
+* **column-bases:** add column bases to overview map [#232](https://github.com/RESSLab-Team/resslab-hub/issues/232) ([25afe37](https://github.com/RESSLab-Team/resslab-hub/commit/25afe3721b89ff70f8e5e1260297bbcc20d88e68))
+* **column-bases:** add field groups, contribution and sample data [#232](https://github.com/RESSLab-Team/resslab-hub/issues/232) ([4b4a023](https://github.com/RESSLab-Team/resslab-hub/commit/4b4a02320385db79173935b73223caa5206473cf))
+* **column-bases:** add p_kn_c and p_kn_t for a varying axial load ([c8182aa](https://github.com/RESSLab-Team/resslab-hub/commit/c8182aa7665682c89559c6476e1e6c6340405b9c)), refs [#232](https://github.com/RESSLab-Team/resslab-hub/issues/232)
+* **column-bases:** add p_kn_c and p_kn_t for a varying axial load ([#525](https://github.com/RESSLab-Team/resslab-hub/issues/525)) ([dfee4f0](https://github.com/RESSLab-Team/resslab-hub/commit/dfee4f00671aeb855f0d166736f42734124852a3))
+* **column-bases:** add uploader & validator [#232](https://github.com/RESSLab-Team/resslab-hub/issues/232) ([68a5f3a](https://github.com/RESSLab-Team/resslab-hub/commit/68a5f3afca1006fb2ba7124ba3f7ef8f682f648c))
+* **column-bases:** anchor rods go into the footing on the icon [#232](https://github.com/RESSLab-Team/resslab-hub/issues/232) ([7e17f6d](https://github.com/RESSLab-Team/resslab-hub/commit/7e17f6df14006195df8d700cb72c9c341fad1f0e))
+* **column-bases:** create column base api & router [#232](https://github.com/RESSLab-Team/resslab-hub/issues/232) ([307d35a](https://github.com/RESSLab-Team/resslab-hub/commit/307d35aacd39271df7c5da5e4dda38240de909fd))
+* **column-bases:** create column base views & dashboard [#232](https://github.com/RESSLab-Team/resslab-hub/issues/232) ([c57c402](https://github.com/RESSLab-Team/resslab-hub/commit/c57c402ef35d6e7e7e561fd7d0be410a1a320ef4))
+* **column-bases:** generate column base model & alembic revision [#232](https://github.com/RESSLab-Team/resslab-hub/issues/232) ([0e3db93](https://github.com/RESSLab-Team/resslab-hub/commit/0e3db9346b51d91e69c2375335cb3d7ea4cc9c39))
+* **column-bases:** generate open api files [#232](https://github.com/RESSLab-Team/resslab-hub/issues/232) ([5e770af](https://github.com/RESSLab-Team/resslab-hub/commit/5e770af35723cd7e77c08e048ca3a80e6a6c48d7))
+* **column-bases:** simpler column base icon [#232](https://github.com/RESSLab-Team/resslab-hub/issues/232) ([f7c6d26](https://github.com/RESSLab-Team/resslab-hub/commit/f7c6d268f278cdd30e22a7ea2695b7df4a3a7edc))
+* **column-bases:** top view icon with four anchor rods [#232](https://github.com/RESSLab-Team/resslab-hub/issues/232) ([1c90595](https://github.com/RESSLab-Team/resslab-hub/commit/1c905956ab02b6afffff7fba7eff65c13490acf4))
+
+
+### Bug Fixes
+
+* **braces:** rename the column _8t to l_8t ([0c67f58](https://github.com/RESSLab-Team/resslab-hub/commit/0c67f583f3d4f435d8431e1611720ca550ad5a76))
+* **braces:** rename the column _8t to l_8t ([#524](https://github.com/RESSLab-Team/resslab-hub/issues/524)) ([d906bae](https://github.com/RESSLab-Team/resslab-hub/commit/d906bae34b375e99287db9f473830b0ca5fcfc04))
+* **charts:** more digits on the labels of a small axis [#232](https://github.com/RESSLab-Team/resslab-hub/issues/232) ([138a5bb](https://github.com/RESSLab-Team/resslab-hub/commit/138a5bbed35ac01d20d33b4e7bce555e707aea5b))
+* **charts:** show a square in the legend for markers only ([aa0ba78](https://github.com/RESSLab-Team/resslab-hub/commit/aa0ba788ec4370c89a0726ba0c6687599d0b6d30))
+* **column-bases:** run the migration after the one of [#522](https://github.com/RESSLab-Team/resslab-hub/issues/522) ([2ac5ff9](https://github.com/RESSLab-Team/resslab-hub/commit/2ac5ff9727f970e34974c145eb190ada294a68cb))
+* **column-bases:** ten datasets on the home page, 26 sources [#232](https://github.com/RESSLab-Team/resslab-hub/issues/232) ([a0555db](https://github.com/RESSLab-Team/resslab-hub/commit/a0555dbc036c7517de5c13b25802dd086ae6ff44))
+* **column-bases:** upload the column base dictionary [#232](https://github.com/RESSLab-Team/resslab-hub/issues/232) ([797b078](https://github.com/RESSLab-Team/resslab-hub/commit/797b0780aaf221b80fd9a472660c262525a51236))
+* **ebf:** find the sketch of the TF2C link configuration ([009a958](https://github.com/RESSLab-Team/resslab-hub/commit/009a958b3d61bee81b40890c3564f20a99a93992))
+* **models:** sync the optional columns with the data dictionaries ([b714cc2](https://github.com/RESSLab-Team/resslab-hub/commit/b714cc2f211bb321194478b18aa23a2c4344781f))
+* **residual-stress:** draw the measured values as markers only ([d4a4d7d](https://github.com/RESSLab-Team/resslab-hub/commit/d4a4d7d310ace9c81a8c2c007d56e0fd41593959)), refs [#519](https://github.com/RESSLab-Team/resslab-hub/issues/519)
+* sync the models with the data dictionaries, EBF sketch and residual markers ([#522](https://github.com/RESSLab-Team/resslab-hub/issues/522)) ([56c64a2](https://github.com/RESSLab-Team/resslab-hub/commit/56c64a2af699d824bd9cc57e9bc86b5f8cc4ff04))
+* **validator:** always refuse an id twice in the same file ([be60d9e](https://github.com/RESSLab-Team/resslab-hub/commit/be60d9e7ee08e86644311584f28a2f0a1c4d40bd))
+* **validator:** always refuse an id twice in the same file ([#520](https://github.com/RESSLab-Team/resslab-hub/issues/520)) ([0b2862e](https://github.com/RESSLab-Team/resslab-hub/commit/0b2862e143926ba6a94ddb007cba5e73caa4fb04))
+
 ## [2.7.2](https://github.com/RESSLab-Team/resslab-hub/compare/v2.7.1...v2.7.2) (2026-12-01)
 
 
