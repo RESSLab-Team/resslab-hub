@@ -108,7 +108,11 @@ describe('DistributionBrush drag', () => {
     HTMLElement.prototype.setPointerCapture = () => undefined
     HTMLElement.prototype.releasePointerCapture = () => undefined
   })
-  afterEach(() => vi.unstubAllGlobals())
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    Reflect.deleteProperty(HTMLElement.prototype, 'setPointerCapture')
+    Reflect.deleteProperty(HTMLElement.prototype, 'releasePointerCapture')
+  })
 
   function mountTriax(modelValue: [number, number]) {
     const wrapper = mount(DistributionBrush, {
@@ -117,7 +121,7 @@ describe('DistributionBrush drag', () => {
     })
     const overlay = wrapper.find('.dist-brush__overlay')
     overlay.element.getBoundingClientRect = () =>
-      ({ left: 0, top: 0, width: 400, height: 40, right: 400, bottom: 40 } as DOMRect)
+      ({ left: 0, top: 0, width: 400, height: 40, right: 400, bottom: 40 }) as DOMRect
     return { wrapper, overlay }
   }
 

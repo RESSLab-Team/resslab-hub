@@ -23,6 +23,7 @@ const fetcherFor: Record<DatabaseId, (apis: Apis) => Promise<{ data: number }>> 
   braces: (apis) => apis.bracesApi.getBracesDistinct(),
   hss: (apis) => apis.hssApi.getHssColumnsDistinct(),
   ebf: (apis) => apis.ebfApi.getEccentricBracedFramesDistinct(),
+  'column-bases': (apis) => apis.columnBasesApi.getColumnBasesDistinct(),
   cyclic: (apis) => apis.materialsApi.getMaterialsDistinct(),
   tensile: (apis) => apis.tensileCouponApi.getTensileCouponsDistinct(),
   'ductile-fracture': (apis) => apis.ductileFractureApi.getDuctileFracturesDistinct(),
@@ -39,6 +40,7 @@ const sourcesFetcherFor: Record<DatabaseId, (apis: Apis) => Promise<{ data: numb
   braces: (apis) => apis.bracesApi.getBracesDistinct(['investigator']),
   hss: (apis) => apis.hssApi.getHssColumnsDistinct(['reference']),
   ebf: (apis) => apis.ebfApi.getEccentricBracedFramesDistinct(['investigator']),
+  'column-bases': (apis) => apis.columnBasesApi.getColumnBasesDistinct(['experimental_program']),
   cyclic: (apis) => apis.materialsApi.getMaterialsDistinct(['experimental_program']),
   tensile: (apis) => apis.tensileCouponApi.getTensileCouponsDistinct(['experimental_program']),
   'ductile-fracture': (apis) =>
@@ -226,8 +228,8 @@ export const useCountsStore = defineStore('counts', () => {
     countsSettled.value < Object.keys(fetcherFor).length
       ? 'loading'
       : countsFailed.value > 0
-      ? 'stale'
-      : 'live'
+        ? 'stale'
+        : 'live'
   )
 
   const total = computed<number | undefined>(() => {

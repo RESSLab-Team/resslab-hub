@@ -3,7 +3,7 @@ import { useContributionStore } from '@/stores/contribution'
 import { useDictionaryStore, type DictColumn } from '@/stores/dictionary'
 import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createI18n } from 'vue-i18n'
 import { createVuetify } from 'vuetify'
 
@@ -21,6 +21,10 @@ function column(name: string, description = ''): DictColumn {
 }
 
 describe('ExperimentCards field names', () => {
+  afterEach(() => {
+    Reflect.deleteProperty(Element.prototype, 'scrollIntoView')
+  })
+
   it('shows the raw CSV header in monospace, where the contributor types it', async () => {
     // jsdom has no layout: opening a card scrolls it into view.
     Element.prototype.scrollIntoView = vi.fn()

@@ -349,8 +349,8 @@ async function invite(): Promise<void> {
                         user.disabled
                           ? $t('admin.members.enable')
                           : confirming === user.id
-                          ? $t('admin.members.confirm_disable')
-                          : $t('admin.members.disable')
+                            ? $t('admin.members.confirm_disable')
+                            : $t('admin.members.disable')
                       }}
                     </button>
                   </td>

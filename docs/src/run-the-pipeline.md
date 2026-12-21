@@ -51,7 +51,7 @@ All three are in `.github/workflows/` of the data repository.
 
 | Workflow | When | What it does |
 | --- | --- | --- |
-| `data-validation.yml` | Each pull request into `main` | Sends the files that the pull request adds or changes, from the base commit to the head, to `POST /api/validate` of the production hub. Fails when the data is not valid. |
+| `data-validation.yml` | Each pull request into `main` | Sends the files that the pull request adds or changes, from the base commit to the head, to `POST /api/validate` of the production hub. Its job `tables` also reads the main table and the dictionary of each changed folder: no id twice, one cell per header, the same names as the dictionary, a valid dictionary. Fails when the data is not valid. |
 | `upload.yml` | Each push on `main` | Sends the `*.csv` and `*/README.md` files that the push added or changed to `POST /api/upload?type=all` of each hub in `UPLOAD_TARGETS`. |
 | `build-data-image.yml` | Each push on `main`, or by hand | Builds the image `ghcr.io/resslab-team/resslab-hub-data:main` with all the data. The nightly rebuild reads it. |
 

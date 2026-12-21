@@ -528,6 +528,24 @@ async def test_validate_ignores_readme_files(client, tmp_path):
 # ---------------------------------------------------------------------------
 # /dictionary
 # ---------------------------------------------------------------------------
+async def test_dictionary_shows_hub_filled_columns_as_optional(client, tmp_path):
+    from resslab_hub.data.uploader import upload_one as upload
+
+    file_path = tmp_path / "ductile_fracture_data_dictionary.csv"
+    file_path.write_text(
+        "column_name,description,symbol,unit,type,example_value,nullable,group\n"
+        "id,Unique identifier,,-,String,D1,False,Experimental program details\n"
+        "has_sem,SEM images,,-,Boolean,YES/NO,False,Experimental program details\n",
+        encoding="utf-8",
+    )
+    upload(Type.DICTIONARY, str(file_path))
+
+    body = (await client.get("/dictionary")).json()
+
+    columns = body["ductile-fracture"]
+    assert {c["name"]: c["nullable"] for c in columns} == {"id": False, "has_sem": True}
+
+
 async def test_dictionary_endpoint_groups_by_database(client, tmp_path):
     from resslab_hub.data.uploader import upload_one as upload
 

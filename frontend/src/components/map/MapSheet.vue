@@ -150,7 +150,9 @@ defineExpose({ height: () => root.value?.offsetHeight ?? 0 })
   font: inherit;
   font-size: 12.5px;
   cursor: pointer;
-  transition: background var(--t-fast), color var(--t-fast);
+  transition:
+    background var(--t-fast),
+    color var(--t-fast);
 }
 .ms-a button + button {
   border-left: 1px solid var(--border);

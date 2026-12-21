@@ -37,6 +37,16 @@ export const rlIcons: Record<string, string> = {
     '<path d="M2 19.5 H6 M18 19.5 H22"/>',
     '<path d="M4.75 18.75 L10.5 4.5 M19.25 18.75 L13.5 4.5"/>'
   ].join(''),
+  // Exposed column base from above: the base plate, the I-section of the
+  // column, and one anchor rod in each corner. Picked by the lab (#232).
+  'column-bases': [
+    '<rect x="3.5" y="3.5" width="17" height="17"/>',
+    '<path d="M8.5 8 H15.5 M8.5 16 H15.5 M12 8 V16"/>',
+    '<circle cx="6.25" cy="6.25" r="1" style="fill:currentColor;stroke:none"/>',
+    '<circle cx="17.75" cy="6.25" r="1" style="fill:currentColor;stroke:none"/>',
+    '<circle cx="6.25" cy="17.75" r="1" style="fill:currentColor;stroke:none"/>',
+    '<circle cx="17.75" cy="17.75" r="1" style="fill:currentColor;stroke:none"/>'
+  ].join(''),
   // Hysteresis loop over centred stress–strain axes.
   cyclic: [
     '<path d="M12 3.5 V20.5 M3.5 12 H20.5"/>',

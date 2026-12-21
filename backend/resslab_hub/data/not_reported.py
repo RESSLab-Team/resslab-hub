@@ -17,6 +17,8 @@ from typing import List
 
 from sqlalchemy import String
 
+from resslab_hub.data.hub_filled import HUB_FILLED
+
 NOT_REPORTED_COLUMN = "not_reported"
 
 
@@ -29,11 +31,13 @@ def not_reported_columns(model, headers: List[str], row: List[str]) -> List[str]
     """The non-text columns of `model` whose cell in `row` is `nr` or blank.
 
     In model order. A column with no header in the file is left out: the file
-    says nothing about it.
+    says nothing about it. So is a column the Hub fills, it always has a value.
     """
     names = []
     for column in model.__table__.c:
         if isinstance(column.type, String) or column.key not in headers:
+            continue
+        if column.key in HUB_FILLED:
             continue
         index = headers.index(column.key)
         value = row[index] if index < len(row) else ""

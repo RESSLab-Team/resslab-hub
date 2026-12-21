@@ -112,6 +112,13 @@ describe('component.getEbfImage', () => {
     expect(getEbfImage('TF5')).toMatch(/img\/ebf\/EBF_7\.png$/)
   })
 
+  it('finds the sketch whatever the case of the last letter', () => {
+    expect(getEbfImage('TF2C')).toMatch(/img\/ebf\/EBF_3\.png$/)
+    expect(getEbfImage('TF2c')).toMatch(/img\/ebf\/EBF_3\.png$/)
+    expect(getEbfImage('TF3c')).toMatch(/img\/ebf\/EBF_4\.png$/)
+    expect(getEbfImage('TF4c')).toMatch(/img\/ebf\/EBF_6\.png$/)
+  })
+
   it('warns and returns an empty string for an unknown configuration', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
     expect(getEbfImage('nope')).toBe('')

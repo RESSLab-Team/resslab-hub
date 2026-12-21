@@ -91,7 +91,7 @@ const option = computed<EChartsOption>(
         lineStyle: { width: 1, ...serie.lineStyle }
       })),
       color: props.colors.map((color) => color.base)
-    } as EChartsOption)
+    }) as EChartsOption
 )
 </script>
 

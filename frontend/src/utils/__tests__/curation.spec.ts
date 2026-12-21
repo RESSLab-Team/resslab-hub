@@ -226,7 +226,7 @@ describe('loading a submission back into the editor', () => {
         { id: 'B10', cells: { id: 'B10', f_y: 'NR' } }
       ],
       files
-    } as unknown as CurationDetail)
+    }) as unknown as CurationDetail
 
   describe('toEditorCells', () => {
     it('empties the NR placeholder and keeps everything else', () => {

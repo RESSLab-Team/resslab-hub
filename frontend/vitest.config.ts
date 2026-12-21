@@ -17,6 +17,12 @@ export default mergeConfig(
         }
       },
       environment: 'jsdom',
+      // One environment per worker, not per file: twice as fast.
+      // vitest.setup.ts cleans it before each file.
+      isolate: false,
+      // More workers only repeat the same loading: 4 is as fast as 15.
+      maxWorkers: 4,
+      setupFiles: ['./vitest.setup.ts'],
       // Node 25+ has its own global localStorage, undefined without
       // --localstorage-file, and it hides the jsdom one. Turn it off so the
       // specs see jsdom's storage on every Node version.

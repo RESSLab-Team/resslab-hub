@@ -35,7 +35,7 @@ jobs:
       - run: pnpm run lint
       - run: pnpm run format:check
       - run: pnpm run test:unit run
-      - run: pnpm run build
+      - run: pnpm run build-only
   check-api-client:
     # Guards against a stale generated client: regenerate frontend/src/backend
     # from the committed openapi.json and fail if it differs from what's checked in.

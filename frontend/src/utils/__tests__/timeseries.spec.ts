@@ -165,6 +165,14 @@ describe('the built-up QP format (#228)', () => {
     expect(report.errors[0]).toContain('qp_coefficient')
   })
 
+  it('draws only the residual stress distributions as markers (#519)', () => {
+    const markers = Object.values(TIME_SERIES_KINDS)
+      .flat()
+      .filter((kind) => kind?.markers)
+      .map((kind) => kind?.key)
+    expect(markers).toEqual(['distribution_f1', 'distribution_f2', 'distribution_w1'])
+  })
+
   it('requires no residual stress distribution', () => {
     expect(timeSeriesKindsFor('residuals').filter((kind) => kind.required)).toEqual([])
   })

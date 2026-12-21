@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "semi": false,
+  "tabWidth": 2,
+  "singleQuote": true,
+  "printWidth": 100,
+  "trailingComma": "none",
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    "dist/",
+    "dist-ssr/",
+    "coverage/",
+    // Generated API client (`make api`). Formatting it would be undone by the next run.
+    "src/backend/",
+    "pnpm-lock.yaml"
+  ]
+}

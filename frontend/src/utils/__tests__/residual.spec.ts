@@ -46,7 +46,8 @@ describe('residual.createResidualModels', () => {
 
 // Two real hot-rolled records of the data repo, with their files. The snapshot
 // was taken before the built-up sections (#228): the hot-rolled curves must
-// not move. Only the "QP fit" series is new, so it is left out here.
+// not move. Since #519 the measured values are markers only. The "QP fit" series
+// came later, so it is left out here.
 const KETTER = {
   record: {
     id: 'Ketter_1958_W4x13_1',
@@ -191,5 +192,33 @@ describe('residual.createLineSeries adds the saved QP fit', () => {
     )
     expect(flangeSeries.some((s) => s.name === QP_FIT_NAME)).toBe(false)
     expect(webSeries.some((s) => s.name === QP_FIT_NAME)).toBe(false)
+  })
+})
+
+describe('residual.createLineSeries draws the measured values as markers only (#519)', () => {
+  it.each([
+    ['one flange', KETTER, 1],
+    ['two flanges', SOUSA, 2]
+  ])('%s', (_, fixture, flanges) => {
+    const copy = (rows: number[][]) => rows.map((row) => [...row])
+    const { flangeSeries, webSeries } = createLineSeries(
+      fixture.record as unknown as ResidualStressModel,
+      copy(fixture.qp),
+      copy(fixture.f1),
+      copy(fixture.w1),
+      copy(fixture.f2)
+    )
+    const isMeasured = (s: LineSeriesOption) => String(s.name).startsWith('Measured')
+    const all = [...flangeSeries, ...webSeries] as LineSeriesOption[]
+    expect(all.filter(isMeasured)).toHaveLength(flanges + 1)
+    for (const series of all) {
+      if (isMeasured(series)) {
+        expect(series.showSymbol).toBe(true)
+        expect(series.lineStyle?.width).toBe(0)
+      } else {
+        expect(series.showSymbol).not.toBe(true)
+        expect(series.lineStyle?.width).not.toBe(0)
+      }
+    }
   })
 })

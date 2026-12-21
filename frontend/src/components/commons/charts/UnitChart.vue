@@ -66,10 +66,19 @@ function absMax(series: SeriesOption[] | undefined, index: 0 | 1, ratio: number)
   return max
 }
 
-function axisLabelFormatter(compact: boolean) {
+// A small axis needs more digits: a base rotation that stays under 0.005 rad
+// would show "0" on every tick with 2 digits. Keep 2 significant digits past
+// the first one that is not zero.
+function axisDigits(max: number): number {
+  if (!(max > 0) || max >= 1) return axisLabelMaxDigits
+  return Math.max(axisLabelMaxDigits, Math.ceil(-Math.log10(max)) + 2)
+}
+
+function axisLabelFormatter(compact: boolean, max: number) {
+  const digits = axisDigits(max)
   return compact
     ? (value: number) => compactNumber.format(value)
-    : (value: number) => `${round(value, axisLabelMaxDigits)}`
+    : (value: number) => `${round(value, digits)}`
 }
 
 // The legend swatch is a flat 18x2 rectangle, so a dashed series (a model
@@ -78,12 +87,21 @@ function axisLabelFormatter(compact: boolean) {
 // and fills it with the series colour, like the plain `rect`.
 const DASHED_SWATCH = 'path://M0,0h5v2h-5z M6.5,0h5v2h-5z M13,0h5v2h-5z'
 
-/** Legend entries in series order, with a dashed swatch for dashed series. */
+// A series drawn as points only (MARKERS_ONLY) gets a square, like its markers.
+// The swatch box is only 2px high, so the square is a 2px one plus its border.
+const MARKER_SWATCH = {
+  icon: 'path://M0,0h2v2h-2z',
+  itemStyle: { borderColor: 'auto', borderWidth: 5 },
+  inactiveBorderWidth: 5
+}
+
+/** Legend entries in series order, with a swatch that looks like the series. */
 function legendData(series: SeriesOption[] | undefined) {
   return (series ?? [])
     .filter((serie) => serie.name !== undefined)
     .map((serie) => {
-      const lineStyle = (serie as { lineStyle?: { type?: unknown } }).lineStyle
+      const lineStyle = (serie as { lineStyle?: { type?: unknown; width?: unknown } }).lineStyle
+      if (lineStyle?.width === 0) return { name: String(serie.name), ...MARKER_SWATCH }
       return lineStyle?.type === 'dashed'
         ? { name: String(serie.name), icon: DASHED_SWATCH }
         : { name: String(serie.name) }
@@ -105,8 +123,10 @@ const actualOption = computed<EChartsOption>(() => {
   const xAXisOption: XAXisOption = props.option.xAxis as XAXisOption
   const yAXisOption: YAXisOption = props.option.yAxis as YAXisOption
   const allSeries = props.option.series as SeriesOption[] | undefined
-  const compactX = absMax(allSeries, 0, xRatio.value) >= compactFrom
-  const compactY = absMax(allSeries, 1, yRatio.value) >= compactFrom
+  const maxX = absMax(allSeries, 0, xRatio.value)
+  const maxY = absMax(allSeries, 1, yRatio.value)
+  const compactX = maxX >= compactFrom
+  const compactY = maxY >= compactFrom
   const defaultOption: EChartsOption = {
     grid: {
       // The rotated y-axis name sits at `left - nameGap` from the container
@@ -137,7 +157,7 @@ const actualOption = computed<EChartsOption>(() => {
       nameGap: 26,
       max: xAXisOption?.max,
       axisLabel: {
-        formatter: axisLabelFormatter(compactX),
+        formatter: axisLabelFormatter(compactX, maxX),
         hideOverlap: true
       }
     },
@@ -147,7 +167,7 @@ const actualOption = computed<EChartsOption>(() => {
       nameGap: 44,
       max: yAXisOption?.max,
       axisLabel: {
-        formatter: axisLabelFormatter(compactY),
+        formatter: axisLabelFormatter(compactY, maxY),
         hideOverlap: true
       }
     },
@@ -209,7 +229,7 @@ const actualOption = computed<EChartsOption>(() => {
           v[0] / xRatio.value,
           v[1] / yRatio.value
         ])
-      } as SeriesOption)
+      }) as SeriesOption
   )
   return merged
 })

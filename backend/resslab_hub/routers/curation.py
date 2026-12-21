@@ -403,7 +403,8 @@ async def build_validation(
     The rows are ``experiments`` and the curves are read at ``ref``: a
     submission's head here, the base branch for a verification (#253).
     ``live_rows`` is for a verification, whose rows are in the database
-    already: no "id already exists" check, and the range warnings compare
+    already: no "id already exists" check (an id twice in the batch is
+    still an error), and the range warnings compare
     with the verified rows only, or an outlier would set the range itself.
     """
     layout = _layout_for(input_type)

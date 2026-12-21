@@ -66,9 +66,7 @@ function onInput(event: Event): void {
     <div class="tslider-head">
       <!-- eslint-disable-next-line vue/no-v-html -->
       <span class="tslider-label" v-html="label" />
-      <span class="tslider-val"
-        >{{ valueText }}<em v-if="unitLabel"> {{ unitLabel }}</em></span
-      >
+      <span class="tslider-val">{{ valueText }}<em v-if="unitLabel"> {{ unitLabel }}</em></span>
     </div>
     <div class="tslider-track">
       <div class="tslider-fill" :style="{ width: fillPercent + '%' }" />

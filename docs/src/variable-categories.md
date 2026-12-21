@@ -89,7 +89,7 @@ it, and `fieldGroups.spec.ts` fails on a column with none.
 | Specimen details | 5 | `configuration`, `brace_angle`, `l_b`, `l_b_clear`, `boundary_condition` |
 | Material properties | 5 | `steel`, `e`, `f_yn`, `fy_m`, `f_um` |
 | Brace member geometric properties | 5 | `l_c`, `l_c_theory`, `k_assumed`, `kl_r`, `kl_r_theory` |
-| Gusset plate dimensions | 18 | `l_1t`, `l_2t`, `l_3t`, `l_4t`, `l_5t`, `l_6t`, `l_7t`, `_8t`, `t_t`, `l_1b`, `l_2b`, `l_3b`, `l_4b`, `l_5b`, `l_6b`, `l_7b`, `l_8b`, `t_b` |
+| Gusset plate dimensions | 18 | `l_1t`, `l_2t`, `l_3t`, `l_4t`, `l_5t`, `l_6t`, `l_7t`, `l_8t`, `t_t`, `l_1b`, `l_2b`, `l_3b`, `l_4b`, `l_5b`, `l_6b`, `l_7b`, `l_8b`, `t_b` |
 | Gusset plate material properties | 4 | `steel_gp`, `f_yn_gp`, `f_ym_gp`, `f_um_gp` |
 | Connection detailing | 8 | `weld_type`, `l_weld`, `t_weld`, `stick_space`, `nub_bolts`, `bolt_size`, `bolt_mat`, `reinforcement_pl` |
 | Loading details | 1 | `loading_protocol` |
@@ -122,6 +122,28 @@ it, and `fieldGroups.spec.ts` fails on a column with none.
 | Stiffener details | 10 | `l_s_side`, `l_s_reg`, `l_s_d_pnl_1_f`, `l_s_d_pnl_2_f`, `l_s_d_pnl_1_b`, `l_s_d_pnl_2_b`, `t_s`, `l_s_weld`, `l_s_no_f`, `l_s_no_b` |
 | Loading details | 3 | `l_p_typ`, `n_d_n_pl_ten`, `n_d_n_pl_comp` |
 | Measured response | 1 | `fail_mode` |
+
+## Column bases, 138 columns in 14 groups
+
+The lab sent its own groups with the data (#232). They were renamed or merged
+into the 14 below (resslab-hub-data#133). Only the SI columns are in the Hub.
+
+| Group | n | Columns |
+|---|---:|---|
+| Experimental program details | 11 | `id`, `experimental_program`, `date`, `specimen_designation`, `region`, `connection_type`, `latitude`, `longitude`, `reference`, `link`, `data_curation_status` |
+| Loading details | 5 | `p_kn`, `p_kn_c`, `p_kn_t`, `lateral_loading_direction`, `lateral_loading_protocol` |
+| Column section properties | 17 | `column_section`, `column_shape`, `measured_geo_col`, and every `*_col_mm*` (`l_col_mm`, `d_col_mm`, `a_col_mm2`, `i_x_col_mm4`, ...) |
+| Column material properties | 7 | `steel_grade_col`, `notes_col_mat`, and every `*_col_mpa` |
+| Base plate geometric properties | 5 | `t_p_bp_mm`, `n_bp_mm`, `b_bp_mm`, `g_n_bp_mm`, `g_b_bp_mm` |
+| Base plate material properties | 8 | `steel_grade_bp`, `notes_bp_mat`, `additional_notes_bp`, and every `*_bp_mpa` |
+| Anchor rod geometric properties | 10 | `total_num_ar`, `num_outer_row_ar`, `ar_pattern`, `d_ar_mm`, `a_s_ar_mm2`, `embedment_type`, `l_ar_full_mm`, `l_ar_mm`, `l_b_ar_mm`, `notes_ar_geo` |
+| Anchor rod material properties | 8 | `steel_grade_ar`, `notes_ar_mat`, `additional_notes_ar`, and every `*_ar_mpa` |
+| Concrete footing geometric properties | 6 | `l_cf_mm`, `w_cf_mm`, `d_cf_mm`, `a_2_aci_mm2`, `a_2_ec_mm2`, `notes_cf_geo` |
+| Concrete footing material properties | 6 | `footing_material`, `f_c_n_cf_mpa`, `f_c_m_cf_mpa`, `e_m_cf_mpa`, `notes_cf_mat`, `steel_reinforcement_detail` |
+| Grout layer properties | 5 | every column with `grout` in its name |
+| Nut and washer properties | 13 | `h_nut_mm`, `notes_nut_geo`, `steel_grade_nut`, the `d_w_*`, `h_w_*`, `w_w_*` washer sizes and the `notes_washer_*` |
+| Weld details | 25 | every `weld_*`, `alpha_*`, the `f_`, `s_`, `z_` sizes of the flange, web and HSS welds, and `notes_weld_wf_fla` |
+| Measured response | 12 | `initial_lateral_loading_direction`, `m_ori`, `theta_ori_base`, `beta_m`, `m_y_m`, `theta_y_base`, `m_c_m`, `theta_c_base`, `m_f`, `theta_f_base`, `theta_base_max`, `notes_extracted_parameters` |
 
 ## Cyclic coupons, 76 columns in 7 groups
 

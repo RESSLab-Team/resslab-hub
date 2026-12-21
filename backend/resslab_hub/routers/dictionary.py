@@ -8,6 +8,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from resslab_hub.data.hub_filled import optional_for_contributor
 from resslab_hub.models.api import DatabaseReadmeModel, DictionaryColumnModel
 from resslab_hub.models.database.dictionary import DatabaseReadme, DictionaryColumn
 from resslab_hub.utils.database import get_session
@@ -37,7 +38,7 @@ async def get_dictionary(
                 unit=row.unit,
                 type=row.type,
                 example=row.example,
-                nullable=row.nullable,
+                nullable=optional_for_contributor(row.column_name, row.nullable),
                 group=row.group,
             )
         )

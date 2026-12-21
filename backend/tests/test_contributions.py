@@ -653,6 +653,47 @@ def test_validator_flags_in_batch_duplicates(tmp_path, monkeypatch):
     assert any("more than once" in err.message for err in result.errors)
 
 
+def _no_database_lookup(self):
+    raise AssertionError("the flag is off, the database must not be read")
+
+
+def test_validator_flags_an_id_twice_without_the_flag(tmp_path, monkeypatch):
+    # The data CI keeps check_duplicate_ids off (every repo id is in the
+    # database). An id twice in the same file must still be refused: a bad
+    # merge left 19 brace ids twice and the CI stayed green.
+    stub_db(monkeypatch, set())
+    monkeypatch.setattr(TableValidator, "_existing_ids", _no_database_lookup)
+    columns = list(Brace.__table__.c)
+    row = ",".join("B9" if col.key == "id" else "NR" for col in columns)
+    result = TableValidator(Brace).validate_one(brace_csv(tmp_path, f"{row}\n{row}\n"))
+    errors = [err for err in result.errors if "more than once" in err.message]
+    assert len(errors) == 1
+    assert errors[0].row == 2
+    assert errors[0].column == "id"
+    assert "first on row 1" in errors[0].message
+
+
+def test_validator_without_the_flag_accepts_ids_in_database(tmp_path, monkeypatch):
+    stub_db(monkeypatch, {"B1"})
+    columns = list(Brace.__table__.c)
+    row = ",".join("B1" if col.key == "id" else "NR" for col in columns)
+    result = TableValidator(Brace).validate_one(brace_csv(tmp_path, f"{row}\n"))
+    assert not duplicate_errors(result)
+    assert not [err for err in result.errors if "more than once" in err.message]
+
+
+def test_validator_with_the_flag_reports_the_database_first(tmp_path, monkeypatch):
+    # Same as before the in-file check ran without the flag: an id in the
+    # database and twice in the file is "already exists" on both rows.
+    stub_db(monkeypatch, {"B1"})
+    columns = list(Brace.__table__.c)
+    row = ",".join("B1" if col.key == "id" else "NR" for col in columns)
+    validator = TableValidator(Brace, check_duplicate_ids=True)
+    result = validator.validate_one(brace_csv(tmp_path, f"{row}\n{row}\n"))
+    assert [err.row for err in duplicate_errors(result)] == [1, 2]
+    assert not [err for err in result.errors if "more than once" in err.message]
+
+
 def test_validator_reports_unsafe_ids_on_the_cell(tmp_path, monkeypatch):
     # The submission would refuse the id anyway; the validator flags it first
     # so the editor shows the problem on the id field during the auto-check.

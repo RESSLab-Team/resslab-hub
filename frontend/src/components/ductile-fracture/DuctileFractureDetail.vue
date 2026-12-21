@@ -60,8 +60,8 @@ watch(
 )
 const figureSrc = computed(() =>
   figureFailed.value
-    ? getDuctileFractureSpecimenImage(props.ductileFracture.specimen_type) ??
-      getDuctileFractureImage()
+    ? (getDuctileFractureSpecimenImage(props.ductileFracture.specimen_type) ??
+      getDuctileFractureImage())
     : getDuctileFractureFigure(props.ductileFracture.id)
 )
 </script>
