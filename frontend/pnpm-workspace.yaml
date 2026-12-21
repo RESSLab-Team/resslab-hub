@@ -17,5 +17,6 @@ verifyDepsBeforeRun: warn
 # fixes yet. Remove an override when its parent moves to the patched range.
 overrides:
   shell-quote@<1.11.0: ^1.11.0 # concurrently (via openapi-generator-cli) pins 1.9.0
-  minimatch@>=7.0.0 <11.0.1: ^11.0.1 # glob 10/13 and vue-tsc ask for 9 and 10
+  minimatch@>=7.0.0 <11.0.10: ^11.0.10 # glob 10/13 and vue-tsc ask for 9 and 10
+  cross-spawn@<7.1.1: ^7.1.1 # npm-run-all asks for 6, ESLint 8 for 7.0
   basic-ftp@<6.2.4: ^6.2.4 # get-uri (via openapi-generator-cli) asks for 5
