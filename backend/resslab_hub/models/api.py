@@ -753,7 +753,7 @@ class HSSColumnModel(ApiModel):
     reference: str
     url: Optional[str]
     test_configuration: str
-    stiffness_coefficient: int
+    stiffness_coefficient: float
     test_type: str
     loading_protocol: str
     forming_process: str
