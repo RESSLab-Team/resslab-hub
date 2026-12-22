@@ -40,7 +40,7 @@
     "vue-gtag": "^3.7.1",
     "vue-i18n": "^11.5.2",
     "vue-router": "^4.1.6",
-    "vuetify": "^3.3.15"
+    "vuetify": "^4.4.1"
   },
   "devDependencies": {
     "@intlify/unplugin-vue-i18n": "^11.2.9",
