@@ -155,27 +155,20 @@ def test_the_process_client_has_our_timeout_and_no_cache(monkeypatch):
 
 
 class FakeGit:
-    """The three Git Data calls a commit makes, counting blob uploads."""
+    """The three Git Data calls a commit makes, counting the requests."""
 
     def __init__(self):
         self.blobs: list = []
         self.tree: list = []
-        self.in_flight = 0
-        self.max_in_flight = 0
+        self.trees = 0
 
     async def async_create_blob(self, owner, repo, content, encoding):
-        self.in_flight += 1
-        self.max_in_flight = max(self.max_in_flight, self.in_flight)
-        try:
-            # Yield so overlapping uploads really do overlap.
-            await asyncio.sleep(0)
-            self.blobs.append(content)
-            return SimpleNamespace(parsed_data=SimpleNamespace(sha=blob_sha(content)))
-        finally:
-            self.in_flight -= 1
+        self.blobs.append(content)
+        return SimpleNamespace(parsed_data=SimpleNamespace(sha=blob_sha(content)))
 
     async def async_create_tree(self, owner, repo, base_tree, tree):
         self.tree = tree
+        self.trees += 1
         return SimpleNamespace(parsed_data=SimpleNamespace(sha="tree-sha"))
 
     async def async_create_commit(self, owner, repo, message, tree, parents, author):
@@ -202,13 +195,17 @@ async def test_commit_uploads_every_file_when_nothing_is_known():
     )
 
     assert sha == "commit-sha"
-    assert sorted(git.blobs) == ["one\n", "two\n"]
-    assert [entry["path"] for entry in git.tree] == ["a.csv", "b.csv"]
+    # A text file travels inside the tree request, not in a blob request.
+    assert git.blobs == []
+    assert [(entry["path"], entry["content"]) for entry in git.tree] == [
+        ("a.csv", "one\n"),
+        ("b.csv", "two\n"),
+    ]
 
 
 @pytest.mark.asyncio
 async def test_commit_skips_files_already_on_the_branch():
-    """The curves an edit did not touch cost no upload and no tree entry."""
+    """The curves an edit did not touch cost no tree entry."""
     git = FakeGit()
     files = [
         NewFile("braces/steel_braces.csv", "id,f_y\nB9,450\n"),  # edited
@@ -223,13 +220,14 @@ async def test_commit_skips_files_already_on_the_branch():
         "parent", files, [], "msg", "Ada", "ada@example.edu", existing=existing
     )
 
-    assert git.blobs == ["id,f_y\nB9,450\n"]
     # The untouched curve stays out of the tree: base_tree already carries it.
-    assert [entry["path"] for entry in git.tree] == ["braces/steel_braces.csv"]
+    assert [(entry["path"], entry["content"]) for entry in git.tree] == [
+        ("braces/steel_braces.csv", "id,f_y\nB9,450\n")
+    ]
 
 
 @pytest.mark.asyncio
-async def test_commit_uploads_blobs_in_parallel():
+async def test_commit_sends_the_text_files_in_one_tree_request():
     git = FakeGit()
     files = [NewFile(f"c{n}.csv", f"{n}\n") for n in range(6)]
 
@@ -237,12 +235,13 @@ async def test_commit_uploads_blobs_in_parallel():
         "parent", files, [], "msg", "Ada", "ada@example.edu"
     )
 
-    assert len(git.blobs) == 6
-    assert git.max_in_flight > 1
+    assert git.blobs == []
+    assert git.trees == 1
+    assert len(git.tree) == 6
 
 
 @pytest.mark.asyncio
-async def test_commit_keeps_deletions_after_the_uploads():
+async def test_commit_keeps_deletions_after_the_files():
     git = FakeGit()
     files = [NewFile("a.csv", "one\n")]
 
@@ -251,7 +250,7 @@ async def test_commit_keeps_deletions_after_the_uploads():
     )
 
     assert git.tree == [
-        {"path": "a.csv", "mode": "100644", "type": "blob", "sha": blob_sha("one\n")},
+        {"path": "a.csv", "mode": "100644", "type": "blob", "content": "one\n"},
         {"path": "gone.csv", "mode": "100644", "type": "blob", "sha": None},
     ]
 

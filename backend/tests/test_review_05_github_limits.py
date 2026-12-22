@@ -2,9 +2,9 @@
 Review 05: GitHub's limits against what one submission sends.
 
 GitHub's documented secondary limits for content-creating requests are 80 per
-minute and 500 per hour. A new submission sends one `create blob` per file
-(the merged primary CSV plus every curve file), 8 at a time, then a tree, a
-commit, a ref, a pull request and a review request.
+minute and 500 per hour. A new submission sends its files (the merged primary
+CSV plus every curve file) inside the tree request, then a commit, a ref, a
+pull request and a review request.
 
 githubkit retries a rate-limit answer once, after sleeping `retry_after`,
 inside the request. The Hub keeps the default rule, so the sleep has no cap.
@@ -31,7 +31,6 @@ class CountingGit(FakeGit):
         self.refs.append(ref)
 
 
-@pytest.mark.xfail(strict=True, reason="review 05: 05-11")
 async def test_a_large_batch_stays_under_the_per_minute_content_limit():
     git = CountingGit()
     # 40 specimens with 3 curve files each, plus the merged primary CSV.
@@ -45,9 +44,8 @@ async def test_a_large_batch_stays_under_the_per_minute_content_limit():
         "contrib/x", "base-sha", files, "msg", "Ada", "ada@example.edu"
     )
 
-    content_requests = len(git.blobs) + 1 + 1 + len(git.refs)  # tree, commit
-    # Today: 121 blobs + tree + commit + ref = 124, sent in seconds.
-    # Safe: the file contents go inline in the tree, or the uploads are paced.
+    # The file contents go inline in the tree: tree + commit + ref.
+    content_requests = len(git.blobs) + git.trees + 1 + len(git.refs)
     assert content_requests <= 80
 
 
