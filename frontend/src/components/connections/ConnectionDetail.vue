@@ -34,6 +34,13 @@ const backingBar = computed<string>(() => {
     : t('detail.connection.backing_bar_removed')
 })
 
+// An empty comment comes from the upload as one of these texts (or null).
+const NO_COMMENT = ['', 'Not applicable', 'Not reported']
+const comments = computed<string>(() => {
+  const text = props.connection.comments?.trim() ?? ''
+  return NO_COMMENT.includes(text) ? '' : text
+})
+
 const specimenTypeImageSrc = computed<string>(() =>
   getConnectionSpecimenImage(props.connection.specimen_type)
 )
@@ -152,6 +159,9 @@ watch(
           </property-item>
           <property-item column="backing_bar" :name="$t('detail.connection.backing_bar')">
             {{ backingBar }}
+          </property-item>
+          <property-item v-if="comments" column="comments" :name="$t('detail.connection.comments')">
+            {{ comments }}
           </property-item>
         </div>
         <div class="cd-schematic">
