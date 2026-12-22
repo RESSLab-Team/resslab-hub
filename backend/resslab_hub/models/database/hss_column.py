@@ -41,7 +41,7 @@ class HSSColumn(Base):  # type: ignore
     reference = Column(String, nullable=False)
     url = Column(String, nullable=True)
     test_configuration = Column(String, nullable=False)
-    stiffness_coefficient = Column(SmallInteger, nullable=False)
+    stiffness_coefficient = Column(DecimalFloat, nullable=False)
     test_type = Column(String, nullable=False)
     loading_protocol = Column(String, nullable=False)
     forming_process = Column(String, nullable=False)

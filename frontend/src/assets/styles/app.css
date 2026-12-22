@@ -170,6 +170,8 @@ code.col-name {
 }
 .sidebar-group.is-active .sidebar-group-link {
   color: var(--epfl-red);
+  /* No chevron on the active group: keep its width, so the counts stay aligned. */
+  padding-right: 40px;
 }
 .sidebar-group.is-active .sidebar-group-link::before {
   content: '';

@@ -656,6 +656,7 @@
       "backing_bar": "Backing bar",
       "backing_bar_kept": "kept in place",
       "backing_bar_removed": "removed",
+      "comments": "Comments",
       "caption_connection_schematic": "connection schematic",
       "caption_configuration": "configuration",
       "section_composite_slab": "Composite slab",

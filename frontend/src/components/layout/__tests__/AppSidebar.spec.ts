@@ -2,7 +2,7 @@ import AppSidebar from '@/components/layout/AppSidebar.vue'
 import en from '@/locales/en.json'
 import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createI18n } from 'vue-i18n'
 
 const getFeatures = vi.fn()
@@ -21,9 +21,8 @@ vi.mock('@/stores/counts', () => ({
   })
 }))
 
-vi.mock('vue-router', () => ({
-  useRoute: () => ({ path: '/', fullPath: '/' })
-}))
+const route = vi.hoisted(() => ({ path: '/', fullPath: '/' }))
+vi.mock('vue-router', () => ({ useRoute: () => route }))
 
 // A local instance rather than `@/plugins/i18n`: the plugin reads localStorage at
 // import time, which the test environment does not provide.
@@ -116,6 +115,28 @@ describe('AppSidebar counts (#387)', () => {
     expect(childCount('Database')?.exists()).toBe(false)
     expect(childCount('Cyclic Coupons')?.text()).toBe('1')
     expect(childCount('Ductile Fracture')?.text()).toBe('4')
+  })
+})
+
+describe('AppSidebar group toggle (#501)', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia())
+    vi.clearAllMocks()
+    getMe.mockResolvedValue({ data: { user: null } })
+  })
+  afterEach(() => {
+    route.path = '/'
+  })
+
+  it('has no toggle on the group of the current page, which stays open', async () => {
+    route.path = '/connections/database'
+    const wrapper = mountSidebar(true)
+    await flushPromises()
+    const group = (name: string) =>
+      wrapper.findAll('.sidebar-group').find((node) => node.text().startsWith(name))
+    expect(group('Connections')?.find('.sidebar-group-toggle').exists()).toBe(false)
+    expect(wrapper.findAll('.sidebar-child').length).toBeGreaterThan(0)
+    expect(group('Materials')?.find('.sidebar-group-toggle').exists()).toBe(true)
   })
 })
 

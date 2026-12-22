@@ -35,6 +35,7 @@ from resslab_hub.data.uploader import (
 from resslab_hub.models.database.brace import Brace, BraceDisplacement
 from resslab_hub.models.database.column import ColumnEntity
 from resslab_hub.models.database.ductile_fracture import DuctileFracture
+from resslab_hub.models.database.hss_column import HSSColumn
 from resslab_hub.models.database.residual_stress import (
     ResidualStress,
     ResidualStressQPCoefficient,
@@ -73,6 +74,12 @@ def test_integer_via_decimal():
     assert convert(SmallInteger(), "3") == 3
     assert convert(SmallInteger(), "3.0") == 3
     assert isinstance(convert(SmallInteger(), "3"), int)
+
+
+def test_hss_stiffness_coefficient_keeps_its_decimals():
+    # An integer column cut 3.78 to 3 (resslab-hub-data#140).
+    column = HSSColumn.__table__.c.stiffness_coefficient
+    assert convert(column.type, "3.78") == Decimal("3.78")
 
 
 def test_boolean_yes_no_and_invalid():
