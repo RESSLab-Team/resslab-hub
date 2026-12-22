@@ -1,5 +1,23 @@
 # Changelog
 
+## [2.9.0](https://github.com/RESSLab-Team/resslab-hub/compare/v2.8.0...v2.9.0) (2026-12-22)
+
+
+### Features
+
+* **connections:** show the comments in the detail panel ([#545](https://github.com/RESSLab-Team/resslab-hub/issues/545)) ([04755bf](https://github.com/RESSLab-Team/resslab-hub/commit/04755bf7d4d13e34b118df4c84693d0ba23153d3)), refs [#532](https://github.com/RESSLab-Team/resslab-hub/issues/532)
+
+
+### Bug Fixes
+
+* **deps:** bump the npm-minor-patch group across 1 directory with 10 updates ([#531](https://github.com/RESSLab-Team/resslab-hub/issues/531)) ([f053a77](https://github.com/RESSLab-Team/resslab-hub/commit/f053a7729f99c2dffc5c26367f00bc214ae5d518))
+* **deps:** bump the npm-minor-patch group across 2 directories with 11 updates ([#539](https://github.com/RESSLab-Team/resslab-hub/issues/539)) ([5c7728d](https://github.com/RESSLab-Team/resslab-hub/commit/5c7728d1afe4724b05200be139704a5695065931))
+* **deps:** bump the python-minor-patch group across 1 directory with 9 updates ([#537](https://github.com/RESSLab-Team/resslab-hub/issues/537)) ([5bf33e7](https://github.com/RESSLab-Team/resslab-hub/commit/5bf33e7ce9720dfda9ec57733e3a1ed7fdb38639))
+* **deps:** override cross-spawn and minimatch for the security alerts ([#536](https://github.com/RESSLab-Team/resslab-hub/issues/536)) ([c1a8c0d](https://github.com/RESSLab-Team/resslab-hub/commit/c1a8c0dac4f1f26433f820956b1933e453109e5d))
+* **deps:** override glob for the last security alert ([#542](https://github.com/RESSLab-Team/resslab-hub/issues/542)) ([ca23ed4](https://github.com/RESSLab-Team/resslab-hub/commit/ca23ed4f75b66e17b2ee8689dc01c241e96f3552))
+* **hss-columns:** keep the decimals of stiffness_coefficient ([#543](https://github.com/RESSLab-Team/resslab-hub/issues/543)) ([874b6cc](https://github.com/RESSLab-Team/resslab-hub/commit/874b6cce5e509bc81e2cc68a94a8bcb28c487456))
+* **sidebar:** remove the useless arrow of the open group ([#544](https://github.com/RESSLab-Team/resslab-hub/issues/544)) ([e842d38](https://github.com/RESSLab-Team/resslab-hub/commit/e842d385328f91124dc03e05a45533dffbd6a57c)), refs [#501](https://github.com/RESSLab-Team/resslab-hub/issues/501)
+
 ## [2.8.0](https://github.com/RESSLab-Team/resslab-hub/compare/v2.7.2...v2.8.0) (2026-12-21)
 
 
