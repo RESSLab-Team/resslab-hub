@@ -18699,7 +18699,7 @@
             "title": "Test Configuration"
           },
           "stiffness_coefficient": {
-            "type": "integer",
+            "type": "number",
             "title": "Stiffness Coefficient"
           },
           "test_type": {
