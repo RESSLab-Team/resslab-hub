@@ -147,7 +147,9 @@ function toggleGroup(group: NavGroup) {
             {{ group.name }}
             <span v-if="groupCount(group) != null" class="count">{{ groupCount(group) }}</span>
           </router-link>
+          <!-- The group of the current page is always open, so it has no toggle. -->
           <button
+            v-if="group.id !== activeGroupId"
             class="sidebar-group-toggle"
             :aria-expanded="isExpanded(group)"
             :aria-label="
